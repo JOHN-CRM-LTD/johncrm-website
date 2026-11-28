@@ -4,42 +4,48 @@ import test from 'node:test';
 
 const appSource = await readFile(new URL('../src/app/App.tsx', import.meta.url), 'utf8');
 
-test('enterprise pricing card shows a "from" price scoped by project', () => {
+test('enterprise pricing card shows custom pricing scoped by project', () => {
   assert.match(appSource, /name: 'Enterprise',\s*priceKey: 'enterprise',/);
-  assert.match(appSource, /fromBefore: 'From',/);
+  assert.match(appSource, /customPrice: 'Custom',/);
   assert.match(appSource, /enterpriseNote: 'Scoped by project requirements, milestone-based acceptance',/);
-  assert.match(appSource, /monthly === undefined \? copy\.enterpriseNote : copy\.monthlyLabel/);
+  assert.match(appSource, /displayMonthly !== null[\s\S]*?: copy\.customPrice/);
 });
 
-test('priced plans lead with the monthly fee, then the one-off setup fee', () => {
-  assert.match(appSource, /formatCurrencyPrice\(currency, monthly \?\? setup\)/);
-  assert.match(appSource, /pricing-setup[\s\S]*?\+ \{formatCurrencyPrice\(currency, setup\)\}/);
+test('priced plans support monthly and annual billing without setup fees', () => {
+  assert.match(appSource, /formatCurrencyPrice\(currency, displayMonthly\)/);
+  assert.match(appSource, /billedMonthly: 'Billed monthly · No setup fee'/);
+  assert.match(appSource, /billedAnnually: 'Billed \{amount\} \/ year · No setup fee'/);
+  assert.doesNotMatch(appSource, /setupLabel:|pricing-setup/);
 });
 
 test('every plan states its token limits in every language', () => {
-  const notes = [
-    'Token usage is capped on this plan. Custom limits are available on Enterprise.',
-    '本方案的 Token 用量设有上限。如需自定义额度，请选择企业版。',
-    '本方案的 Token 用量設有上限。如需自訂額度，請選用企業版。',
-  ];
-  for (const note of notes) {
-    assert.equal(appSource.split(`tokenNote: '${note}'`).length - 1, 2, note);
-  }
-  for (const note of ['Custom token limits, set to your project.', '按项目需求自定义 Token 额度。', '按項目需求自訂 Token 額度。']) {
+  for (const note of [
+    'WebChat only. Token usage is capped on this plan; upgrade to Pro or Enterprise anytime.',
+    '仅包含 WebChat。本方案额度设有上限，可随时升级至 PRO 或企业版。',
+    '僅包含 WebChat。本方案額度設有上限，可隨時升級至 PRO 或企業版。',
+    'Token usage is capped on this plan. Custom limits, Users directory, coupons, API endpoints, and custom modules are on Enterprise.',
+    '本方案额度设有上限。自定义额度、用户目录、优惠券活动、自定义 API 端点与定制模块仅在企业版提供。',
+    '本方案額度設有上限。自訂額度、用戶目錄、優惠券活動、自訂 API 端點與度身訂造模組僅於企業版提供。',
+    'Custom token limits, storage, and seats tailored to your project.',
+    '按项目需求自定义 Token 额度、存储与席位。',
+    '按項目需求自訂 Token 額度、儲存空間與席位。',
+  ]) {
     assert.ok(appSource.includes(`tokenNote: '${note}'`), note);
   }
 });
 
-test('plan features carry the current wording in every language', () => {
+test('plan features match the 3-tier Plus, Pro, and Enterprise entitlement matrix in every language', () => {
   const current = [
-    'AI replies in any language', 'AI 可用任何语言回复', 'AI 可用任何語言回覆',
-    'Connect your existing API Endpoints', '连接您现有的 API 端点', '連接您現有的 API 端點',
-    'Internal staff AI assistant', '内部员工 AI 助手', '內部員工 AI 助手',
-    'Website AI chatbot', '网站 AI 聊天机器人', '網站 AI 聊天機械人',
-    'Basic automations, such as birthday reminders', '基础自动化，例如生日提醒', '基礎自動化，例如生日提醒',
-    'Advanced automations in plain language, simulated before going live', '高级自动化：用日常语言编写，上线前可模拟运行', '進階自動化：用日常語言編寫，上線前可模擬運行',
-    'Coupon campaigns: our team helps you set up and send coupons to your customers', '优惠券活动：我们的团队协助您设置并向客户发送优惠券', '優惠券活動：我們的團隊協助您設定並向客戶發送優惠券',
-    'Custom modules built around your business', '为您的业务量身定制模块', '為您的業務度身訂造模組',
+    'Website AI chatbot (WebChat only)', '网站 AI 聊天机器人（仅限 WebChat）', '網站 AI 聊天機械人（僅限 WebChat）',
+    'Guided interactive setup & 24-hour free trial (up to 5 AI replies)', '引导式互动设置与 24 小时免费试用（最多 5 次 AI 回复）', '引導式互動設定與 24 小時免費試用（最多 5 次 AI 回覆）',
+    'Up to 5 team seats & 2 GB workspace storage', '最多 5 个团队席位与 2 GB 工作区存储空间', '最多 5 個團隊席位與 2 GB 工作區儲存空間',
+    'All messaging channels: WhatsApp Business API, Messenger, Instagram & WebChat', '全消息渠道：WhatsApp Business API、Messenger、Instagram 与 WebChat', '全訊息渠道：WhatsApp Business API、Messenger、Instagram 與 WebChat',
+    'John Support AI assistant for your team', 'John Support 内部员工 AI 助手', 'John Support 內部員工 AI 助手',
+    'Up to 25 team seats & 4 GB workspace storage', '最多 25 个团队席位与 4 GB 工作区存储空间', '最多 25 個團隊席位與 4 GB 工作區儲存空間',
+    'Users directory & customer profiles', '用户目录与客户档案管理', '用戶目錄與客戶檔案管理',
+    'Connect your existing custom API endpoints', '连接您现有的自定义 API 端点', '連接您現有的自訂 API 端點',
+    'Coupon campaigns: set up and send coupons to your customers', '优惠券活动：协助您设置并向客户发送优惠券', '優惠券活動：協助您設定並向客戶發送優惠券',
+    'Custom modules & skills built around your business', '为您的业务量身定制模块与技能', '為您的業務度身訂造模組與技能',
   ];
   for (const feature of current) {
     assert.ok(appSource.includes(`'${feature}'`), feature);
@@ -48,8 +54,7 @@ test('plan features carry the current wording in every language', () => {
     'Adds Telegram', '增加 Telegram',
     'Bulk campaigns and templates', '批量营销与模板', '批量行銷與模板',
     'Price sheets and contract templates', '价格表与合同模板', '價格表與合約範本',
-    'Staff calendar and appointments', '员工日历与预约管理', '員工日曆與預約管理',
-    'Website chat leads saved to client profiles', '网页聊天线索自动存入客户档案', '網頁聊天潛在客戶自動存入客戶檔案',
+    'WhatsApp Business API included', '包含 WhatsApp Business API',
   ];
   for (const feature of removed) {
     assert.ok(!appSource.includes(feature), feature);
@@ -80,34 +85,28 @@ test('no page offers or discloses the retired channels, in any language', async 
   }
 });
 
-test('Instagram is on request in every language', () => {
+test('pricing footer explains USD Stripe billing and the 24-hour Plus trial in every language', () => {
   for (const note of [
-    'Instagram can be added on request.',
-    'Instagram 可按需开通。',
-    'Instagram 可按需開通。',
+    'All plans are billed in USD via Stripe (local currency figures are approximate). Start Plus with a guided 24-hour free trial (up to 5 AI replies).',
+    '所有套餐均通过 Stripe 以美元结算（本地货币金额仅供参考）。Plus 提供带引导式设置的 24 小时免费试用（最多 5 次 AI 回复）。',
+    '所有計劃均透過 Stripe 以美元結算（本地貨幣金額僅供參考）。Plus 提供附帶引導式設定的 24 小時免費試用（最多 5 次 AI 回覆）。',
   ]) {
-    assert.ok(appSource.includes(`channelNote: '${note}'`), note);
+    assert.ok(appSource.includes(`'${note}'`), note);
   }
-  assert.ok(appSource.includes('with Instagram on request'));
   assert.match(appSource, /\{copy\.channelNote\}/);
 });
 
-test('Enterprise describes private network access, separate from the PRO API line', () => {
-  for (const feature of [
-    'Read-only access to systems on your private network',
-    '只读访问您私有网络内的系统',
-    '唯讀存取您私有網絡內的系統',
-  ]) {
-    assert.ok(appSource.includes(`'${feature}'`), feature);
-  }
-  assert.doesNotMatch(appSource, /Read access to internal systems/);
-});
-
-test('priced plans explain the setup and monthly fees in every language', () => {
-  for (const label of ['One-off setup & deployment', '一次性设置与部署', '一次性設定與部署']) {
-    assert.ok(appSource.includes(`setupLabel: '${label}'`), label);
-  }
-  for (const label of ['Maintenance & token allowance', '维护与 Token 额度', '維護與 Token 額度']) {
-    assert.ok(appSource.includes(`monthlyLabel: '${label}'`), label);
-  }
+test('Plus, Pro, and Enterprise keep exclusive features in their exact tier', () => {
+  const enPricing = appSource.slice(appSource.indexOf("    pricing: {\r\n      label: 'Pricing'"), appSource.indexOf("    contact: {\r\n      label: 'Contact'"));
+  const enPricingUnix = enPricing || appSource.slice(appSource.indexOf("    pricing: {\n      label: 'Pricing'"), appSource.indexOf("    contact: {\n      label: 'Contact'"));
+  const featuresOf = (block) => block.slice(block.indexOf('features: ['), block.indexOf('tokenNote:'));
+  const plusFeatures = featuresOf(enPricingUnix.slice(enPricingUnix.indexOf("name: 'PLUS'"), enPricingUnix.indexOf("name: 'PRO'")));
+  const proFeatures = featuresOf(enPricingUnix.slice(enPricingUnix.indexOf("name: 'PRO'"), enPricingUnix.indexOf("name: 'Enterprise'")));
+  const entFeatures = featuresOf(enPricingUnix.slice(enPricingUnix.indexOf("name: 'Enterprise'")));
+  assert.doesNotMatch(plusFeatures, /WhatsApp|John Support|Users directory|API endpoint|Coupon|Custom module/i);
+  assert.doesNotMatch(proFeatures, /Users directory|custom API endpoint|Coupon campaign|Custom module/i);
+  assert.match(entFeatures, /Users directory/);
+  assert.match(entFeatures, /custom API endpoints/);
+  assert.match(entFeatures, /Coupon campaigns/);
+  assert.match(entFeatures, /Custom modules/);
 });

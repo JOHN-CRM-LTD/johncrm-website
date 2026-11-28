@@ -103,6 +103,31 @@ html:has(.landing-site) { scroll-behavior: auto; }
 
 /* Round both the track and the active segment, keeping a visible inset. */
 .pricing-heading-layout { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.billing-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--landing-line);
+  border-radius: 12px;
+  background: #fffefa;
+}
+.billing-toggle button {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--landing-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.billing-toggle button:hover { color: var(--landing-ink); }
+.billing-toggle button[data-active='true'] {
+  background: var(--button-background);
+  color: #fff;
+}
 .pricing-grid { gap: 20px; }
 .landing-site .pricing-card { min-width: 0; padding: 36px 30px 30px; border: 1px solid var(--landing-line); border-radius: var(--radius-panel); background: #fffefa; }
 .landing-site .pricing-card.bg-black { border-color: #102a32; background: #102a32; }
@@ -110,14 +135,36 @@ html:has(.landing-site) { scroll-behavior: auto; }
 .landing-site .pricing-name { color: #51666d; font-size: 14px; font-weight: 600; }
 .landing-site .pricing-card.bg-black .pricing-name { color: #c1d0d2; }
 .landing-site .pricing-price { flex-wrap: wrap; column-gap: 7px; row-gap: 10px; }
-/* Shared rows keep each price, blurb, feature list and footer level across the cards. */
+/* Shared rows keep each price, blurb, feature list, footer note and CTA level across the cards. */
 @media (min-width: 1024px) {
-  .pricing-grid { grid-template-rows: repeat(5, auto); row-gap: 0; }
-  .landing-site .pricing-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  .pricing-grid { grid-template-rows: repeat(6, auto); row-gap: 0; }
+  .landing-site .pricing-card { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
 }
 .landing-site .pricing-features, .landing-site .pricing-token-note { border-top: 1px solid var(--landing-line); }
 .landing-site .pricing-card.bg-black .pricing-features, .landing-site .pricing-card.bg-black .pricing-token-note { border-top-color: #2f4a53; }
 .landing-site #pricing .pricing-cost-note { font-size: 12px; line-height: 1.5; }
+.landing-site #pricing .pricing-trial-note { font-size: 12px; line-height: 1.5; color: var(--landing-accent); }
+.landing-site .pricing-cta {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 18px;
+  border-radius: var(--radius-control);
+  background: var(--button-background);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 160ms ease;
+}
+.landing-site .pricing-cta:hover { opacity: 0.86; }
+.landing-site .pricing-cta--inverted {
+  background: #f7f5f0;
+  color: #102a32;
+}
 .landing-site .pricing-price .font-display { font-size: clamp(40px, 4vw, 58px); }
 .landing-site .pricing-price .font-mono { color: var(--landing-muted); font-size: 12px; white-space: nowrap; }
 .landing-site .pricing-card.bg-black .pricing-price .font-mono { color: #b5c8cc; }
