@@ -22,14 +22,14 @@ test('poster supporting copy positions automation as human-feeling customer serv
   assert.match(posterSource.replace(/\s+/g, ' '), /text-\[15px\].*text-white\/50/);
 });
 
-test('poster sends visitors to contact sales and hero highlights the Plus 24-hour free trial', () => {
+test('poster sends visitors to contact sales and hero highlights free workspace setup', () => {
   assert.match(posterSource, /href="#contact"/);
   assert.doesNotMatch(appSource, /tryForFree/);
   for (const section of sections('poster', 'pricing')) {
     assert.doesNotMatch(section, /credit card|信用卡/i);
   }
   for (const section of sections('hero', 'features')) {
-    assert.match(section, /24-hour free trial|24 小时免费试用|24 小時免費試用/);
+    assert.match(section, /Set up for free|免费设置工作区|免費設定工作區/);
   }
 });
 

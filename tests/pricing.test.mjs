@@ -8,19 +8,19 @@ const styles = await readFile(new URL('../src/styles/product-landing.css', impor
 test('price book uses monthly and annual subscription pricing with no setup fees', () => {
   assert.match(
     source,
-    /USD: \{[\s\S]*?starter: \{ monthly: 99, annual: 990, annualMonthly: 82\.5 \}[\s\S]*?growth: \{ monthly: 479, annual: 4788, annualMonthly: 399 \}[\s\S]*?enterprise: \{ custom: true \}/,
+    /USD: \{[\s\S]*?starter: \{ monthly: 59, annual: 590, annualMonthly: 49\.17 \}[\s\S]*?plus: \{ monthly: 79, annual: 790, annualMonthly: 65\.83 \}[\s\S]*?pro: \{ monthly: 479, annual: 4788, annualMonthly: 399 \}[\s\S]*?enterprise: \{ custom: true \}/,
   );
   assert.doesNotMatch(source, /setup:\s*\d+/);
 });
 
-test('every supported currency prices Plus, Pro, and Custom Enterprise', () => {
+test('every supported currency prices Starter, Plus, Pro, and Custom Enterprise', () => {
   for (const currency of ['USD', 'CNY', 'HKD', 'EUR', 'AUD', 'CAD']) {
     assert.match(
       source,
       new RegExp(
-        `  ${currency}: \\{\\s*symbol: '[^']+',\\s*prices: \\{\\s*starter: \\{ monthly: \\d+, annual: \\d+, annualMonthly: [\\d.]+ \\},\\s*growth: \\{ monthly: \\d+, annual: \\d+, annualMonthly: [\\d.]+ \\},\\s*enterprise: \\{ custom: true \\},`,
+        `  ${currency}: \\{\\s*symbol: '[^']+',\\s*prices: \\{\\s*starter: \\{ monthly: \\d+, annual: \\d+, annualMonthly: [\\d.]+ \\},\\s*plus: \\{ monthly: \\d+, annual: \\d+, annualMonthly: [\\d.]+ \\},\\s*pro: \\{ monthly: \\d+, annual: \\d+, annualMonthly: [\\d.]+ \\},\\s*enterprise: \\{ custom: true \\},`,
       ),
-      `${currency} should price all three plans`,
+      `${currency} should price all four plans`,
     );
   }
 });

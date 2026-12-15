@@ -62,7 +62,7 @@ const DocsPage = lazy(() => import('./docs/DocsPage'));
 /* --------------------------------- contact --------------------------------- */
 
 // The `[Demo Request]` subject prefix lets the sales mailbox filter demo requests.
-const APP_LOGIN_URL = 'https://app.johncrm.com/g/login';
+const APP_SIGNUP_URL = 'https://app.johncrm.com/g/login?register=true';
 const SALES_CONTACT_EMAIL = 'biz.johncrm@gmail.com';
 const SALES_SUBJECT = '[Demo Request] JOHN CRM';
 
@@ -223,7 +223,7 @@ function detectInitialLanguage(): LanguageCode {
   return 'EN';
 }
 
-type PricedPlanKey = 'starter' | 'growth' | 'enterprise';
+type PricedPlanKey = 'starter' | 'plus' | 'pro' | 'enterprise';
 type BillingInterval = 'month' | 'year';
 type SelfServePlanPrice = { monthly: number; annual: number; annualMonthly: number };
 type PlanPrice = SelfServePlanPrice | { custom: true };
@@ -237,48 +237,54 @@ const CURRENCY_PRICING: Record<
   USD: {
     symbol: '$',
     prices: {
-      starter: { monthly: 99, annual: 990, annualMonthly: 82.5 },
-      growth: { monthly: 479, annual: 4788, annualMonthly: 399 },
+      starter: { monthly: 59, annual: 590, annualMonthly: 49.17 },
+      plus: { monthly: 79, annual: 790, annualMonthly: 65.83 },
+      pro: { monthly: 479, annual: 4788, annualMonthly: 399 },
       enterprise: { custom: true },
     },
   },
   CNY: {
     symbol: '¥',
     prices: {
-      starter: { monthly: 720, annual: 7200, annualMonthly: 600 },
-      growth: { monthly: 3450, annual: 34560, annualMonthly: 2880 },
+      starter: { monthly: 425, annual: 4250, annualMonthly: 354.17 },
+      plus: { monthly: 570, annual: 5700, annualMonthly: 475.00 },
+      pro: { monthly: 3450, annual: 34560, annualMonthly: 2880 },
       enterprise: { custom: true },
     },
   },
   HKD: {
     symbol: 'HK$',
     prices: {
-      starter: { monthly: 780, annual: 7800, annualMonthly: 650 },
-      growth: { monthly: 3750, annual: 37440, annualMonthly: 3120 },
+      starter: { monthly: 460, annual: 4600, annualMonthly: 383.33 },
+      plus: { monthly: 620, annual: 6200, annualMonthly: 516.67 },
+      pro: { monthly: 3750, annual: 37440, annualMonthly: 3120 },
       enterprise: { custom: true },
     },
   },
   EUR: {
     symbol: '€',
     prices: {
-      starter: { monthly: 92, annual: 912, annualMonthly: 76 },
-      growth: { monthly: 440, annual: 4416, annualMonthly: 368 },
+      starter: { monthly: 54, annual: 540, annualMonthly: 45.00 },
+      plus: { monthly: 73, annual: 730, annualMonthly: 60.83 },
+      pro: { monthly: 440, annual: 4416, annualMonthly: 368 },
       enterprise: { custom: true },
     },
   },
   AUD: {
     symbol: 'A$',
     prices: {
-      starter: { monthly: 150, annual: 1500, annualMonthly: 125 },
-      growth: { monthly: 730, annual: 7296, annualMonthly: 608 },
+      starter: { monthly: 90, annual: 900, annualMonthly: 75.00 },
+      plus: { monthly: 120, annual: 1200, annualMonthly: 100.00 },
+      pro: { monthly: 730, annual: 7296, annualMonthly: 608 },
       enterprise: { custom: true },
     },
   },
   CAD: {
     symbol: 'C$',
     prices: {
-      starter: { monthly: 138, annual: 1380, annualMonthly: 115 },
-      growth: { monthly: 660, annual: 6600, annualMonthly: 550 },
+      starter: { monthly: 82, annual: 820, annualMonthly: 68.33 },
+      plus: { monthly: 110, annual: 1100, annualMonthly: 91.67 },
+      pro: { monthly: 660, annual: 6600, annualMonthly: 550 },
       enterprise: { custom: true },
     },
   },
@@ -332,7 +338,6 @@ type SiteCopy = {
     plans: readonly {
       name: string;
       priceKey: PricedPlanKey;
-      trialTag?: string;
       blurb: string;
       features: readonly string[];
       tokenNote: string;
@@ -393,7 +398,7 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
         '#1 AI Agent Platform for Automating messages. Manage your site, WhatsApp, Messenger and more in one place.',
       primaryAction: 'Get Started',
       secondaryAction: 'Watch Demo',
-      supportNote: 'Start Plus with a guided 24-hour free trial — no setup fee',
+      supportNote: 'Set up for free. Subscribe when you’re ready.',
     },
     features: {
       label: '01 Capabilities',
@@ -434,7 +439,7 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
     pricing: {
       label: 'Pricing',
       heading: ['Transparent', 'Pricing'],
-      mostPopular: 'Most Popular',
+      mostPopular: 'Recommended',
       perMonth: '/ month',
       billingPeriodLabel: 'Billing period',
       monthlyToggle: 'Monthly',
@@ -444,29 +449,40 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
       customPrice: 'Custom',
       enterpriseNote: 'Scoped by project requirements, milestone-based acceptance',
       channelNote:
-        'All plans are billed in USD via Stripe (local currency figures are approximate). Start Plus with a guided 24-hour free trial (up to 5 AI replies).',
+        'Set up for free. Subscribe to activate AI, messaging and live tools. Self-serve plans are billed in USD via Stripe. Local prices are estimates. Enterprise contracts are managed by our team.',
       plans: [
         {
-          name: 'PLUS',
+          name: 'STARTER',
           priceKey: 'starter',
-          trialTag: '24-hour free trial with guided setup',
-          blurb: 'For websites and small teams getting started with AI customer chat.',
+          blurb: 'For a solo business answering customer questions.',
           features: [
-            'Website AI chatbot (WebChat only)',
-            'Guided interactive setup & 24-hour free trial (up to 5 AI replies)',
-            'AI replies in any language',
-            'Build your knowledge base from notes, PDF, Word, Excel, CSV, or website links',
-            'Test AI answers against your knowledge base before going live',
-            'Up to 5 team seats & 2 GB workspace storage',
-            '10,000 monthly AI credits shared across your workspace',
+            'WebChat and WhatsApp Business',
+            'Multilingual AI replies',
+            'Knowledge Base for notes, documents and website links',
+            '1 seat and 1 GB of storage',
           ],
-          tokenNote: 'WebChat only. Token usage is capped on this plan; upgrade to Pro or Enterprise anytime.',
-          ctaLabel: 'Start 24-Hour Free Trial',
-          ctaHref: APP_LOGIN_URL,
+          tokenNote: '2,500 AI credits each month',
+          ctaLabel: 'Set up for free',
+          ctaHref: APP_SIGNUP_URL,
+        },
+        {
+          name: 'PLUS',
+          priceKey: 'plus',
+          blurb: 'For small teams, holiday rentals and restaurants.',
+          features: [
+            'Everything in Starter',
+            'Choose Standard, Airbnb or Kitchen',
+            'Manage homes, house guides and a stay calendar, or take QR table orders on kitchen screens',
+            'Up to 5 team seats & 2 GB workspace storage',
+          ],
+          tokenNote: '10,000 shared AI credits each month',
+          ctaLabel: 'Set up for free',
+          ctaHref: APP_SIGNUP_URL,
+          inverted: true,
         },
         {
           name: 'PRO',
-          priceKey: 'growth',
+          priceKey: 'pro',
           blurb: 'For growing teams automating customer service across every messaging channel.',
           features: [
             'Everything in PLUS',
@@ -476,12 +492,10 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
             'Human handoff: AI pauses on legal threats and flags complaints',
             'Understands voice notes and images',
             'Up to 25 team seats & 4 GB workspace storage',
-            '50,000 monthly AI credits shared across your workspace',
           ],
-          tokenNote: 'Token usage is capped on this plan. Custom limits, Users directory, coupons, API endpoints, and custom modules are on Enterprise.',
-          ctaLabel: 'Get Started',
-          ctaHref: APP_LOGIN_URL,
-          inverted: true,
+          tokenNote: '50,000 shared AI credits each month',
+          ctaLabel: 'Set up for free',
+          ctaHref: APP_SIGNUP_URL,
         },
         {
           name: 'Enterprise',
@@ -566,7 +580,7 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
       description: '领先的 AI 智能助手平台，自动处理消息。在一个地方管理您的网站、WhatsApp、Messenger 等渠道。',
       primaryAction: '立即开始',
       secondaryAction: '观看演示',
-      supportNote: 'Plus 提供引导式 24 小时免费试用，免设置费',
+      supportNote: '免费设置工作区，准备好后再订阅。',
     },
     features: {
       label: '01 核心能力',
@@ -607,7 +621,7 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
     pricing: {
       label: '定价',
       heading: ['透明', '定价'],
-      mostPopular: '最受欢迎',
+      mostPopular: '推荐',
       perMonth: '/ 月',
       billingPeriodLabel: '计费周期',
       monthlyToggle: '按月付',
@@ -617,29 +631,40 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
       customPrice: '定制报价',
       enterpriseNote: '按项目需求报价，按里程碑验收',
       channelNote:
-        '所有套餐均通过 Stripe 以美元结算（本地货币金额仅供参考）。Plus 提供带引导式设置的 24 小时免费试用（最多 5 次 AI 回复）。',
+        '免费设置工作区，订阅后即可启用 AI、消息和实际业务功能。自助套餐通过 Stripe 以美元结算，本地货币价格仅供参考。企业合同由专人管理。',
       plans: [
         {
-          name: 'PLUS',
+          name: 'STARTER',
           priceKey: 'starter',
-          trialTag: '24 小时免费试用 · 附引导式设置',
-          blurb: '适合希望快速上线网站 AI 客服聊天的小型团队。',
+          blurb: '适合独立经营、亲自回复客户的商家。',
           features: [
-            '网站 AI 聊天机器人（仅限 WebChat）',
-            '引导式互动设置与 24 小时免费试用（最多 5 次 AI 回复）',
-            'AI 可用任何语言回复',
-            '用笔记、PDF、Word、Excel、CSV 或网站链接建立知识库',
-            '上线前在知识库中测试 AI 回复效果',
-            '最多 5 个团队席位与 2 GB 工作区存储空间',
-            '每月 10,000 点工作区共享 AI 额度',
+            'WebChat 和 WhatsApp Business',
+            '多语言 AI 回复',
+            '使用笔记、文档和网站链接建立知识库',
+            '1 个席位与 1 GB 存储空间',
           ],
-          tokenNote: '仅包含 WebChat。本方案额度设有上限，可随时升级至 PRO 或企业版。',
-          ctaLabel: '开启 24 小时免费试用',
-          ctaHref: APP_LOGIN_URL,
+          tokenNote: '每月 2,500 点 AI 额度',
+          ctaLabel: '免费设置',
+          ctaHref: APP_SIGNUP_URL,
+        },
+        {
+          name: 'PLUS',
+          priceKey: 'plus',
+          blurb: '适合小型团队、民宿和餐厅。',
+          features: [
+            '包含 Starter 全部功能',
+            '可选标准、Airbnb 民宿或餐厅工作区',
+            '管理房源、入住指南与住宿日历，或使用扫码点餐和厨房显示屏',
+            '最多 5 个团队席位与 2 GB 工作区存储空间',
+          ],
+          tokenNote: '每月 10,000 点共享 AI 额度',
+          ctaLabel: '免费设置',
+          ctaHref: APP_SIGNUP_URL,
+          inverted: true,
         },
         {
           name: 'PRO',
-          priceKey: 'growth',
+          priceKey: 'pro',
           blurb: '适合在全消息渠道自动化客户服务的成长型团队。',
           features: [
             '包含 PLUS 全部功能',
@@ -649,12 +674,10 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
             '人工交接：AI 遇法律威胁即暂停，并标记投诉',
             '听懂语音消息，看懂图片',
             '最多 25 个团队席位与 4 GB 工作区存储空间',
-            '每月 50,000 点工作区共享 AI 额度',
           ],
-          tokenNote: '本方案额度设有上限。自定义额度、用户目录、优惠券活动、自定义 API 端点与定制模块仅在企业版提供。',
-          ctaLabel: '立即开始',
-          ctaHref: APP_LOGIN_URL,
-          inverted: true,
+          tokenNote: '每月 50,000 点共享 AI 额度',
+          ctaLabel: '免费设置',
+          ctaHref: APP_SIGNUP_URL,
         },
         {
           name: '企业版',
@@ -738,7 +761,7 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
       description: '領先的 AI 智慧助手平台，自動處理訊息。在一個地方管理您的網站、WhatsApp、Messenger 等渠道。',
       primaryAction: '立即開始',
       secondaryAction: '觀看示範',
-      supportNote: 'Plus 提供引導式 24 小時免費試用，免設定費',
+      supportNote: '免費設定工作區，準備好後再訂閱。',
     },
     features: {
       label: '01 核心能力',
@@ -779,7 +802,7 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
     pricing: {
       label: '定價',
       heading: ['透明', '定價'],
-      mostPopular: '最受歡迎',
+      mostPopular: '推薦',
       perMonth: '/ 月',
       billingPeriodLabel: '計費週期',
       monthlyToggle: '按月付',
@@ -789,29 +812,40 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
       customPrice: '自訂報價',
       enterpriseNote: '按項目需求報價，按里程碑驗收',
       channelNote:
-        '所有計劃均透過 Stripe 以美元結算（本地貨幣金額僅供參考）。Plus 提供附帶引導式設定的 24 小時免費試用（最多 5 次 AI 回覆）。',
+        '免費設定工作區，訂閱後即可啟用 AI、訊息及實際業務功能。自助計劃透過 Stripe 以美元結算，本地貨幣價格僅供參考。企業合約由專人管理。',
       plans: [
         {
-          name: 'PLUS',
+          name: 'STARTER',
           priceKey: 'starter',
-          trialTag: '24 小時免費試用 · 附引導式設定',
-          blurb: '適合希望快速啟用網站 AI 客服聊天的小型團隊。',
+          blurb: '適合獨立經營、親自回覆客戶的商戶。',
           features: [
-            '網站 AI 聊天機械人（僅限 WebChat）',
-            '引導式互動設定與 24 小時免費試用（最多 5 次 AI 回覆）',
-            'AI 可用任何語言回覆',
-            '用筆記、PDF、Word、Excel、CSV 或網站連結建立知識庫',
-            '上線前在知識庫中測試 AI 回覆效果',
-            '最多 5 個團隊席位與 2 GB 工作區儲存空間',
-            '每月 10,000 點工作區共用 AI 額度',
+            'WebChat 及 WhatsApp Business',
+            '多語言 AI 回覆',
+            '使用筆記、文件及網站連結建立知識庫',
+            '1 個席位及 1 GB 儲存空間',
           ],
-          tokenNote: '僅包含 WebChat。本方案額度設有上限，可隨時升級至 PRO 或企業版。',
-          ctaLabel: '開啟 24 小時免費試用',
-          ctaHref: APP_LOGIN_URL,
+          tokenNote: '每月 2,500 點 AI 額度',
+          ctaLabel: '免費設定',
+          ctaHref: APP_SIGNUP_URL,
+        },
+        {
+          name: 'PLUS',
+          priceKey: 'plus',
+          blurb: '適合小型團隊、民宿及餐廳。',
+          features: [
+            '包含 Starter 全部功能',
+            '可選標準、Airbnb 民宿或餐廳工作區',
+            '管理房源、入住指南及住宿日曆，或使用掃碼落單和廚房顯示屏',
+            '最多 5 個團隊席位與 2 GB 工作區儲存空間',
+          ],
+          tokenNote: '每月 10,000 點共用 AI 額度',
+          ctaLabel: '免費設定',
+          ctaHref: APP_SIGNUP_URL,
+          inverted: true,
         },
         {
           name: 'PRO',
-          priceKey: 'growth',
+          priceKey: 'pro',
           blurb: '適合在全訊息渠道自動化客戶服務的成長型團隊。',
           features: [
             '包含 PLUS 全部功能',
@@ -821,12 +855,10 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
             '人手交接：AI 遇法律威脅即暫停，並標記投訴',
             '聽懂語音訊息，看懂圖片',
             '最多 25 個團隊席位與 4 GB 工作區儲存空間',
-            '每月 50,000 點工作區共用 AI 額度',
           ],
-          tokenNote: '本方案額度設有上限。自訂額度、用戶目錄、優惠券活動、自訂 API 端點與度身訂造模組僅於企業版提供。',
-          ctaLabel: '立即開始',
-          ctaHref: APP_LOGIN_URL,
-          inverted: true,
+          tokenNote: '每月 50,000 點共用 AI 額度',
+          ctaLabel: '免費設定',
+          ctaHref: APP_SIGNUP_URL,
         },
         {
           name: '企業版',
@@ -1842,7 +1874,7 @@ function Reviews() {
 /* --------------------------------- pricing --------------------------------- */
 
 function Pricing({ currency, language }: { currency: CurrencyCode; language: LanguageCode }) {
-  const [interval, setInterval] = useState<BillingInterval>('year');
+  const [interval, setInterval] = useState<BillingInterval>('month');
   const pricing = CURRENCY_PRICING[currency];
   const copy = SITE_COPY[language].pricing;
 
@@ -1885,7 +1917,7 @@ function Pricing({ currency, language }: { currency: CurrencyCode; language: Lan
         </div>
 
         <div className="mt-12">
-          <div className="pricing-grid grid lg:grid-cols-3">
+          <div className="pricing-grid grid md:grid-cols-2 xl:grid-cols-4">
             {copy.plans.map((p, index) => {
               const planPrice = pricing.prices[p.priceKey];
               const isCustom = 'custom' in planPrice;
@@ -1908,8 +1940,8 @@ function Pricing({ currency, language }: { currency: CurrencyCode; language: Lan
               return (
                 <Reveal
                   key={p.name}
-                  delay={index * 320}
-                  distance={220}
+                  delay={index * 90}
+                  distance={48}
                   className={`pricing-card relative flex flex-col p-10 ${
                     inv ? 'bg-black text-white' : 'border border-black/6 bg-white'
                   }`}
@@ -1938,9 +1970,6 @@ function Pricing({ currency, language }: { currency: CurrencyCode; language: Lan
                       )}
                     </div>
                     <p className={`mt-2 ${noteClass}`}>{billingNote}</p>
-                    {p.trialTag && (
-                      <p className="pricing-trial-note mt-2 font-medium text-[#216d89]">{p.trialTag}</p>
-                    )}
                   </div>
                   <p
                     className={`mt-6 text-[12px] leading-relaxed ${
@@ -1968,7 +1997,7 @@ function Pricing({ currency, language }: { currency: CurrencyCode; language: Lan
                   <p className={`pricing-token-note mt-6 pt-5 ${noteClass}`}>{p.tokenNote}</p>
                   <div className="mt-6 pt-2">
                     <a
-                      href={p.ctaHref}
+                      href={isCustom ? p.ctaHref : p.ctaHref + '&plan=' + p.priceKey + '&interval=' + interval}
                       {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       className={`pricing-cta ${inv ? 'pricing-cta--inverted' : ''}`}
                     >

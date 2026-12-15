@@ -19,13 +19,10 @@ test('priced plans support monthly and annual billing without setup fees', () =>
 });
 
 test('every plan states its token limits in every language', () => {
+  for (const monthly of ['2,500', '10,000', '50,000']) {
+    assert.equal(appSource.split(monthly).length - 1, 3);
+  }
   for (const note of [
-    'WebChat only. Token usage is capped on this plan; upgrade to Pro or Enterprise anytime.',
-    '仅包含 WebChat。本方案额度设有上限，可随时升级至 PRO 或企业版。',
-    '僅包含 WebChat。本方案額度設有上限，可隨時升級至 PRO 或企業版。',
-    'Token usage is capped on this plan. Custom limits, Users directory, coupons, API endpoints, and custom modules are on Enterprise.',
-    '本方案额度设有上限。自定义额度、用户目录、优惠券活动、自定义 API 端点与定制模块仅在企业版提供。',
-    '本方案額度設有上限。自訂額度、用戶目錄、優惠券活動、自訂 API 端點與度身訂造模組僅於企業版提供。',
     'Custom token limits, storage, and seats tailored to your project.',
     '按项目需求自定义 Token 额度、存储与席位。',
     '按項目需求自訂 Token 額度、儲存空間與席位。',
@@ -34,10 +31,10 @@ test('every plan states its token limits in every language', () => {
   }
 });
 
-test('plan features match the 3-tier Plus, Pro, and Enterprise entitlement matrix in every language', () => {
+test('plan features match the four-tier entitlement matrix in every language', () => {
   const current = [
-    'Website AI chatbot (WebChat only)', '网站 AI 聊天机器人（仅限 WebChat）', '網站 AI 聊天機械人（僅限 WebChat）',
-    'Guided interactive setup & 24-hour free trial (up to 5 AI replies)', '引导式互动设置与 24 小时免费试用（最多 5 次 AI 回复）', '引導式互動設定與 24 小時免費試用（最多 5 次 AI 回覆）',
+    'WebChat and WhatsApp Business', 'WebChat 和 WhatsApp Business', 'WebChat 及 WhatsApp Business',
+    'Choose Standard, Airbnb or Kitchen', '可选标准、Airbnb 民宿或餐厅工作区', '可選標準、Airbnb 民宿或餐廳工作區',
     'Up to 5 team seats & 2 GB workspace storage', '最多 5 个团队席位与 2 GB 工作区存储空间', '最多 5 個團隊席位與 2 GB 工作區儲存空間',
     'All messaging channels: WhatsApp Business API, Messenger, Instagram & WebChat', '全消息渠道：WhatsApp Business API、Messenger、Instagram 与 WebChat', '全訊息渠道：WhatsApp Business API、Messenger、Instagram 與 WebChat',
     'John Support AI assistant for your team', 'John Support 内部员工 AI 助手', 'John Support 內部員工 AI 助手',
@@ -85,15 +82,16 @@ test('no page offers or discloses the retired channels, in any language', async 
   }
 });
 
-test('pricing footer explains USD Stripe billing and the 24-hour Plus trial in every language', () => {
-  for (const note of [
-    'All plans are billed in USD via Stripe (local currency figures are approximate). Start Plus with a guided 24-hour free trial (up to 5 AI replies).',
-    '所有套餐均通过 Stripe 以美元结算（本地货币金额仅供参考）。Plus 提供带引导式设置的 24 小时免费试用（最多 5 次 AI 回复）。',
-    '所有計劃均透過 Stripe 以美元結算（本地貨幣金額僅供參考）。Plus 提供附帶引導式設定的 24 小時免費試用（最多 5 次 AI 回覆）。',
-  ]) {
-    assert.ok(appSource.includes(`'${note}'`), note);
-  }
-  assert.match(appSource, /\{copy\.channelNote\}/);
+test('self-serve registration leads to free setup with paid activation in each locale', () => {
+  assert.match(appSource, /https:\/\/app\.johncrm\.com\/g\/login\?register=true/);
+  assert.equal(appSource.match(/ctaHref: APP_SIGNUP_URL/g)?.length, 9);
+  assert.ok(appSource.includes("isCustom ? p.ctaHref : p.ctaHref + '&plan=' + p.priceKey + '&interval=' + interval"));
+  assert.match(appSource, /Subscribe to activate AI/);
+  assert.match(appSource, /订阅后即可启用 AI/);
+  assert.match(appSource, /訂閱後即可啟用 AI/);
+  assert.doesNotMatch(appSource, /free trial|免费试用|免費試用/i);
+  assert.equal(appSource.match(/inverted: true/g)?.length, 3);
+  assert.equal(appSource.match(/priceKey: 'plus',(?:(?!priceKey:)[\s\S])*inverted: true/g)?.length, 3);
 });
 
 test('Plus, Pro, and Enterprise keep exclusive features in their exact tier', () => {

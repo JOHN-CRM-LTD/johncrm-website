@@ -128,22 +128,21 @@ html:has(.landing-site) { scroll-behavior: auto; }
   background: var(--button-background);
   color: #fff;
 }
-.pricing-grid { gap: 20px; }
-.landing-site .pricing-card { min-width: 0; padding: 36px 30px 30px; border: 1px solid var(--landing-line); border-radius: var(--radius-panel); background: #fffefa; }
+.pricing-grid { gap: 32px 16px; }
+.landing-site .pricing-card { min-width: 0; padding: 34px 24px 24px; border: 1px solid var(--landing-line); border-radius: var(--radius-panel); background: #fffefa; }
 .landing-site .pricing-card.bg-black { border-color: #102a32; background: #102a32; }
 .landing-site .pricing-badge { left: 28px; border-radius: 8px; border-color: #456069; background: #254650; font-size: 11px; font-weight: 500; line-height: 1.4; }
 .landing-site .pricing-name { color: #51666d; font-size: 14px; font-weight: 600; }
 .landing-site .pricing-card.bg-black .pricing-name { color: #c1d0d2; }
 .landing-site .pricing-price { flex-wrap: wrap; column-gap: 7px; row-gap: 10px; }
 /* Shared rows keep each price, blurb, feature list, footer note and CTA level across the cards. */
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .pricing-grid { grid-template-rows: repeat(6, auto); row-gap: 0; }
   .landing-site .pricing-card { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
 }
 .landing-site .pricing-features, .landing-site .pricing-token-note { border-top: 1px solid var(--landing-line); }
 .landing-site .pricing-card.bg-black .pricing-features, .landing-site .pricing-card.bg-black .pricing-token-note { border-top-color: #2f4a53; }
 .landing-site #pricing .pricing-cost-note { font-size: 12px; line-height: 1.5; }
-.landing-site #pricing .pricing-trial-note { font-size: 12px; line-height: 1.5; color: var(--landing-accent); }
 .landing-site .pricing-cta {
   display: inline-flex;
   width: 100%;
@@ -165,7 +164,7 @@ html:has(.landing-site) { scroll-behavior: auto; }
   background: #f7f5f0;
   color: #102a32;
 }
-.landing-site .pricing-price .font-display { font-size: clamp(40px, 4vw, 58px); }
+.landing-site .pricing-price .font-display { font-size: clamp(36px, 3.2vw, 48px); }
 .landing-site .pricing-price .font-mono { color: var(--landing-muted); font-size: 12px; white-space: nowrap; }
 .landing-site .pricing-card.bg-black .pricing-price .font-mono { color: #b5c8cc; }
 .landing-site #pricing p, .landing-site #pricing li, .landing-site #pricing li span { font-size: 13px; line-height: 1.65; }
