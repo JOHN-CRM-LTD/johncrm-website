@@ -24,7 +24,7 @@ For email problems, open the order history in Global Admin. Retry only a confirm
 
 ## Release checks
 
-* Run the normal CRM migration process on PostgreSQL 16 or newer. Review the legacy restaurant snapshot in `0471_kitchen_access` and order storage in `0472_website_orders`. The latter stores uploads in Postgres. Include them in capacity and backup planning.
+* Run the normal CRM migration process on PostgreSQL 16 or newer. Review the legacy restaurant snapshot in `0472_kitchen_access` and order storage in `0473_website_orders`. The latter stores uploads in Postgres. Include them in capacity and backup planning.
 * Check `APP_URL`, `ADMIN_ORIGIN` and the self signup switch in Global Admin launch controls. Verify `RESEND_API_KEY` and the sender configured by `EMAIL_FROM`. Keep credentials on the server. Confirm that staff can open the links from the correct admin origin.
 * The public build defaults to `https://app.johncrm.com`. Use `VITE_CRM_ORIGIN` only when targeting a different CRM build. The production draft endpoint accepts the HTTPS origins for `johncrm.com` and `www.johncrm.com`. Allow multipart requests up to 21 MB through the proxy to cover the form and its attachments.
 * Check `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` and the signed endpoint `POST /api/billing/webhook`. Keep the existing billing subscriptions and events. Include completed and expired Checkout sessions, delayed success and failure, refunds and disputes as enumerated in `server/routes/billing.ts`. Website Checkout uses a fixed inline price of 79,900 USD cents in payment mode. It requires no new recurring price.

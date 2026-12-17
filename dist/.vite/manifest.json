@@ -1,43 +1,72 @@
 {
-  "_users-Du86pT3f.js": {
-    "file": "assets/users-Du86pT3f.js",
-    "name": "users",
-    "imports": [
-      "index.html"
-    ]
+  "_jsx-runtime-BFgTn5GK.js": {
+    "file": "assets/jsx-runtime-BFgTn5GK.js",
+    "name": "jsx-runtime"
   },
-  "index.html": {
-    "file": "assets/index-CdF_xxuE.js",
-    "name": "index",
-    "src": "index.html",
-    "isEntry": true,
+  "_main-BhckotND.css": {
+    "file": "assets/main-BhckotND.css",
+    "src": "_main-BhckotND.css"
+  },
+  "_main-DdG7y6x-.js": {
+    "file": "assets/main-DdG7y6x-.js",
+    "name": "main",
+    "imports": [
+      "_jsx-runtime-BFgTn5GK.js",
+      "_shield-check-D2i2ugFg.js"
+    ],
     "dynamicImports": [
+      "src/app/services/ServicePage.tsx",
       "src/app/components/IndustryPage.tsx",
       "src/app/docs/DocsPage.tsx"
     ],
     "css": [
-      "assets/index-DHuhwRtC.css"
+      "assets/main-BhckotND.css"
     ],
     "assets": [
-      "assets/johncrm-Cr6Y5gq2.svg",
+      "assets/johncrm-D2uUNfXs.svg",
       "assets/red-sweatshirt-C5CHuOdt.jpg",
       "assets/john-ai-DfQDHFvG.webp",
       "assets/automations-DxXBeqZj.webp",
       "assets/integrations-C5SbvFz0.webp",
-      "assets/webchat-Ch3uZTZ7.png"
+      "assets/webchat-Ch3uZTZ7.png",
+      "assets/seaside-stay-Bfj_0Qkc.webp",
+      "assets/showroom-suv-DR5g3ND_.webp"
+    ]
+  },
+  "_plus-CKfek_fv.js": {
+    "file": "assets/plus-CKfek_fv.js",
+    "name": "plus",
+    "imports": [
+      "_jsx-runtime-BFgTn5GK.js"
+    ]
+  },
+  "_shield-check-D2i2ugFg.js": {
+    "file": "assets/shield-check-D2i2ugFg.js",
+    "name": "shield-check",
+    "imports": [
+      "_jsx-runtime-BFgTn5GK.js"
+    ]
+  },
+  "_users-UAunQGMb.js": {
+    "file": "assets/users-UAunQGMb.js",
+    "name": "users",
+    "imports": [
+      "_jsx-runtime-BFgTn5GK.js"
     ]
   },
   "src/app/components/IndustryPage.tsx": {
-    "file": "assets/IndustryPage-CT2Pdd2Y.js",
+    "file": "assets/IndustryPage-CzNuG0qW.js",
     "name": "IndustryPage",
     "src": "src/app/components/IndustryPage.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_users-Du86pT3f.js",
-      "index.html"
+      "_jsx-runtime-BFgTn5GK.js",
+      "_main-DdG7y6x-.js",
+      "_shield-check-D2i2ugFg.js",
+      "_users-UAunQGMb.js"
     ],
     "css": [
-      "assets/IndustryPage-BxZ1v6Iz.css"
+      "assets/IndustryPage-BbJAbXSh.css"
     ],
     "assets": [
       "assets/retail-Bs14tP8Y.webp",
@@ -47,16 +76,33 @@
     ]
   },
   "src/app/docs/DocsPage.tsx": {
-    "file": "assets/DocsPage-D6NMdRxT.js",
+    "file": "assets/DocsPage-Drs8NZMr.js",
     "name": "DocsPage",
     "src": "src/app/docs/DocsPage.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_users-Du86pT3f.js",
-      "index.html"
+      "_jsx-runtime-BFgTn5GK.js",
+      "_main-DdG7y6x-.js",
+      "_shield-check-D2i2ugFg.js",
+      "_plus-CKfek_fv.js",
+      "_users-UAunQGMb.js"
     ],
     "css": [
-      "assets/DocsPage-Dov3a-Xe.css"
+      "assets/DocsPage-bdNCpcaN.css"
+    ]
+  },
+  "src/app/services/ServicePage.tsx": {
+    "file": "assets/ServicePage-Bj4wKlgr.js",
+    "name": "ServicePage",
+    "src": "src/app/services/ServicePage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_jsx-runtime-BFgTn5GK.js",
+      "_main-DdG7y6x-.js",
+      "_plus-CKfek_fv.js"
+    ],
+    "css": [
+      "assets/ServicePage-LUoC96T0.css"
     ]
   },
   "src/assets/crm-ai-content.png": {
@@ -74,10 +120,6 @@
   "src/assets/crm-dashboard.png": {
     "file": "assets/crm-dashboard-Cn2NsFVU.png",
     "src": "src/assets/crm-dashboard.png"
-  },
-  "src/assets/crm-pipeline.png": {
-    "file": "assets/crm-pipeline-wDOHzWSh.png",
-    "src": "src/assets/crm-pipeline.png"
   },
   "src/assets/industries/education.webp": {
     "file": "assets/education-BIS7bWUV.webp",
@@ -100,12 +142,20 @@
     "src": "src/assets/integrations/webchat.png"
   },
   "src/assets/johncrm.svg": {
-    "file": "assets/johncrm-Cr6Y5gq2.svg",
+    "file": "assets/johncrm-D2uUNfXs.svg",
     "src": "src/assets/johncrm.svg"
   },
   "src/assets/product-demo/red-sweatshirt.jpg": {
     "file": "assets/red-sweatshirt-C5CHuOdt.jpg",
     "src": "src/assets/product-demo/red-sweatshirt.jpg"
+  },
+  "src/assets/product-demo/seaside-stay.webp": {
+    "file": "assets/seaside-stay-Bfj_0Qkc.webp",
+    "src": "src/assets/product-demo/seaside-stay.webp"
+  },
+  "src/assets/product-demo/showroom-suv.webp": {
+    "file": "assets/showroom-suv-DR5g3ND_.webp",
+    "src": "src/assets/product-demo/showroom-suv.webp"
   },
   "src/assets/products/automations.webp": {
     "file": "assets/automations-DxXBeqZj.webp",
