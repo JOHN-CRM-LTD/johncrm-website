@@ -6,6 +6,7 @@
 .industries-menu__bridge { position: absolute; top: 100%; left: -24px; padding-top: 10px; }
 .industries-menu__panel { width: 350px; padding: 10px; border: 1px solid #e8ebe7; border-radius: 18px; background: #fffefa; box-shadow: 0 22px 65px #102a3221, 0 4px 12px #102a3208; animation: industries-menu-enter 220ms cubic-bezier(.2,.7,.2,1) both; }
 .industries-menu__panel[hidden] { display: none; }
+.industries-menu:not(.support-menu) .industries-menu__panel > a + a { margin-top: 6px; }
 .landing-site .site-header .industries-menu__panel a { display: flex; align-items: center; gap: 15px; padding: 16px 12px; border-radius: 10px; color: #102a32; font: 400 14px/1.4 Inter, sans-serif; text-transform: none; letter-spacing: 0; transition: background 180ms ease; }
 .landing-site .site-header .industries-menu__panel a:is(:hover, :focus-visible, [aria-current='page']) { background: #edf3f1; }
 .industries-menu__panel a > svg { flex-shrink: 0; color: #216d89; }
