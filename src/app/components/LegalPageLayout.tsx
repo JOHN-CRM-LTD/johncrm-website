@@ -94,7 +94,7 @@ export default function LegalPageLayout({
         </a>
         <div className="legal-header-actions">
         {languageControl}
-        <a className="legal-back-link" href="/">
+        <a className="legal-back-link site-action site-action--outline" href="/">
           <ArrowLeft size={15} strokeWidth={1.65} aria-hidden="true" />{t("Back to JOHN CRM")}</a>
         </div>
       </header>

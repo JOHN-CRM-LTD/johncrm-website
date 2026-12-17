@@ -15,26 +15,13 @@
 }
 .legal-header img { display: block; width: auto; height: 23px; }
 .legal-header-actions { display: flex; align-items: center; gap: 16px; }
+.legal-header-actions .header-selector__trigger { display: flex; align-items: center; font-size: 14px; }
 .legal-header-actions .header-selector__menu { right: 0; left: auto; translate: none; }
 @media (max-width: 540px) {
-  .legal-header-actions { gap: 6px; }
-  .legal-header-actions .legal-back-link { padding-inline: 6px; font-size: 10px; gap: 5px; }
+  .legal-header-actions { flex-shrink: 0; gap: 10px; }
+  .legal-header-actions .header-selector__trigger { gap: 3px; font-size: 12px; }
+  .legal-header-actions .legal-back-link { padding-inline: 6px; }
 }
-.legal-back-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 40px;
-  padding: 10px 16px;
-  border: 0;
-  border-radius: var(--radius-control);
-  color: var(--landing-ink);
-  font-size: 12px;
-  font-weight: 500;
-  transition: background-color 180ms ease;
-}
-.legal-back-link:hover { background: #e9f1f0; }
 .legal-hero { padding-top: 76px; }
 .legal-hero > .legal-container { padding-bottom: 40px; border-bottom: 1px solid var(--landing-line); }
 .legal-hero h1 {
@@ -151,7 +138,6 @@
   .legal-container { width: calc(100% - 48px); }
   .legal-header { height: 72px; padding-inline: 24px; gap: 16px; }
   .legal-header img { height: 20px; }
-  .legal-back-link { padding: 9px 11px; font-size: 11px; gap: 7px; }
   .legal-hero { padding-top: 48px; }
   .legal-hero > .legal-container { padding-bottom: 28px; }
   .legal-hero h1 { font-size: clamp(38px, 8.7vw, 58px); }
@@ -172,10 +158,9 @@
   .legal-section-body { margin-top: 18px; font-size: 14px; line-height: 1.85; }
   .legal-section-body .border-l-2 { padding: 20px; }
 }
-@media (max-width: 359px) {
-  .legal-header { padding-inline: 20px; }
-  .legal-header img { height: 17px; }
-  .legal-back-link { padding-inline: 8px; font-size: 10px; }
+@media (max-width: 400px) {
+  .legal-header { padding-inline: 12px; gap: 8px; }
+  .legal-header img { width: 37vw; height: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .legal-site a, .legal-tabs::before { transition: none; }

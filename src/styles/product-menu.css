@@ -21,5 +21,12 @@
 .landing-site .site-header .product-menu--mobile .product-menu__panel a { padding: 12px 8px; font-size: 13px; }
 .product-menu--mobile .product-menu__panel small { display: none; }
 .product-menu--mobile .product-menu__heading { margin-left: 8px; }
+.site-header .product-menu:not(.product-menu--mobile) .product-menu__panel { width: 515px; }
+.product-menu--mobile .product-menu__panel { grid-template-columns: 1.08fr 1fr; }
+@media (max-width: 420px) {
+  .landing-site .site-header .product-menu--mobile .product-menu__panel a { padding: 13px 3px; gap: 6px; font-size: 12px; }
+  .product-menu--mobile .product-menu__heading { font-size: 10px; margin-left: 3px; letter-spacing: 0; }
+  .product-menu--mobile .product-menu__panel svg { width: 16px; }
+}
 @keyframes product-menu-enter { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .product-menu__panel { animation: none; } .product-menu__trigger svg { transition: none; } }

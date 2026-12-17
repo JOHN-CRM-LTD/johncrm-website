@@ -34,7 +34,7 @@ test('every plan states its token limits in every language', () => {
 test('plan features match the four-tier entitlement matrix in every language', () => {
   const current = [
     'WebChat and WhatsApp Business', 'WebChat 和 WhatsApp Business', 'WebChat 及 WhatsApp Business',
-    'Choose Standard, Airbnb or Kitchen', '可选标准、Airbnb 民宿或餐厅工作区', '可選標準、Airbnb 民宿或餐廳工作區',
+    'Choose Standard or Airbnb', '可选标准或 Airbnb 民宿工作区', '可選標準或 Airbnb 民宿工作區',
     'Up to 5 team seats & 2 GB workspace storage', '最多 5 个团队席位与 2 GB 工作区存储空间', '最多 5 個團隊席位與 2 GB 工作區儲存空間',
     'All messaging channels: WhatsApp Business API, Messenger, Instagram & WebChat', '全消息渠道：WhatsApp Business API、Messenger、Instagram 与 WebChat', '全訊息渠道：WhatsApp Business API、Messenger、Instagram 與 WebChat',
     'John Support AI assistant for your team', 'John Support 内部员工 AI 助手', 'John Support 內部員工 AI 助手',

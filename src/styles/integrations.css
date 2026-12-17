@@ -9,10 +9,10 @@
 .integration-wire-live { stroke: #86938f; stroke-width: 1.35; }
 .integration-map-destinations { display: contents; }
 .integration-node { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; position: absolute; width: 20%; min-height: 100px; padding: 12px 6px; text-align: center; background: none; border: 0; border-radius: 10px; color: #566660; }
-.integration-node > img, .integration-node > svg { width: 36px; height: 36px; object-fit: contain; transition: transform 450ms cubic-bezier(.2,.7,.2,1); }
+.integration-node > img, .integration-node > svg { width: 36px; height: 36px; object-fit: contain; }
 .integration-node > strong { margin-top: 13px; font-size: 13px; line-height: 1.45; font-weight: 400; }
 button.integration-node { padding-bottom: 23px; }
-button.integration-node:hover > img, button.integration-node:hover > svg { transform: translateY(-3px); }
+button.integration-node:hover { background-color: #edf3f1; color: #216d89; }
 .integration-node--webchat { left: 0; top: 40px; }
 .integration-node--business { right: 0; top: 40px; }
 .integration-node--whatsapp { left: 0; top: 260px; }

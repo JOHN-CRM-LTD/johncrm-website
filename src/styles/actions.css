@@ -1,0 +1,64 @@
+/* Also loaded inside the homepage tour's shadow root. */
+.site-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 15px 22px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: 500 13px/1.5 Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing: normal;
+  text-decoration: none;
+  text-align: center;
+  background-color: #102a32;
+  color: #fffefa;
+  cursor: pointer;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+.site-action > svg { width: 17px; height: 17px; flex-shrink: 0; }
+.site-action--light { background-color: #f7f5f0; color: #102a32; --action-hover: #fffefa; }
+.site-action--outline { background-color: transparent; border-color: #cbd5d2; color: #102a32; --action-hover: #edf3f1; }
+.site-action--text {
+  --action-hover: transparent;
+  width: fit-content;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: #216d89;
+  text-align: left;
+}
+.site-action--text > svg { width: 16px; height: 16px; }
+.site-action:disabled { cursor: not-allowed; opacity: .5; }
+
+@media (max-width: 899px) {
+  .site-action { font-size: 12px; }
+  .site-action:where(:not(.site-action--text)) { min-height: 48px; padding: 13px 17px; }
+}
+
+@media (hover: hover) {
+  .site-action:not(:disabled, [aria-disabled="true"]):hover {
+    background-color: var(--action-hover, #216d89);
+  }
+  .site-action--text:not(:disabled, [aria-disabled="true"]):hover { color: #102a32; }
+}
+
+/* Animate only navigation arrows, never a button's position or its other icons. */
+@media (prefers-reduced-motion: reduce) {
+  .site-action { transition: none; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a, button):not(:disabled, [aria-disabled="true"]):hover
+    > :is(.lucide-arrow-right, .lucide-arrow-up-right, .lucide-arrow-left, .lucide-arrow-down, .lucide-chevron-right, .action-arrow):not(.journey-arrow),
+  :is(.sv-guide, .sv-next):hover > strong > svg {
+    animation: action-nudge 400ms ease-in-out;
+  }
+  .lucide-arrow-left { --arrow-x: -3px; }
+  .lucide-arrow-down, .action-arrow--down { --arrow-x: 0px; --arrow-y: 3px; }
+}
+@keyframes action-nudge {
+  0%, 100% { translate: 0 0; }
+  50% { translate: var(--arrow-x, 3px) var(--arrow-y, 0px); }
+}

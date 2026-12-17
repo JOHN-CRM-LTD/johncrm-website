@@ -36,8 +36,63 @@ export function mountProductStory(root, {host, language: initialLanguage='en', o
  function crmMarkup(internal) {
   const nav = (text, name, active=false) => `<div class="app-nav ${active?'active':''}">${icon(name)}${text}</div>`;
   const threads = internal ? [['SL','Sarah Lee','How many freight cartons…','Now'],['WH','Warehouse','Stock received and checked.','12m'],['OP','Operations','Morning dispatch confirmed.','35m'],['DT','Dispatch team','The pickup is on schedule.','1h']] : [['MC','Maya Chen','Does the sweatshirt come in red?','Now'],['JL','Jamie Lee','Thanks, that is perfect.','12m'],['AT','Alex Taylor','Is this available in navy?','1h'],['SC','Sam Collins','Thank you for your help.','2h']];
-  const reply = internal ? `<div class="john-response" id="inventory-response">${avatar('J','john')}<div class="response-content"><span class="sender">John</span><p class="answer-text">There are <strong>268 freight cartons</strong> in inventory.</p><table class="inventory-table"><thead><tr><th>Carton type</th><th>In stock</th></tr></thead><tbody><tr data-stock="0"><td>Standard</td><td>128</td></tr><tr data-stock="1"><td>Heavy duty</td><td>84</td></tr><tr data-stock="2"><td>Insulated</td><td>56</td></tr><tr class="total" data-stock="3"><td>Total cartons</td><td>268</td></tr></tbody></table><p class="source-line">${icon('code')}Warehouse inventory · custom API</p><div class="automation-receipt" id="automation-receipt"><img src="${tick}" alt="Complete"><span><strong>Stock report scheduled</strong><small>Weekdays · 08:30 · Hong Kong</small></span></div></div></div>` : `<div class="john-response">${avatar('J','john')}<div class="retail-reply"><p>Yes! Red is available in S, M and L.</p>${retailPhoto}<small>09:42 ✓✓</small></div></div><div class="retail-followup">Can I try it in store?</div><div class="retail-note"><img src="${tick}" alt="">A helpful answer. A connected team.</div>`;
-  return `<div class="windowbar"><i></i><i></i><i></i><span>JOHN CRM · ${internal?'Logistics workspace':'Retail workspace'}</span></div><div class="crm-body"><aside class="app-sidebar"><img class="app-logo" src="${logo}" alt="JOHN CRM"><div class="workspace">${avatar(internal?'LW':'RW')}<span>${internal?'Logistics workspace':'Retail workspace'}<small>Workspace admin</small></span></div>${nav('John Support','bot')}<div class="app-divider"></div>${nav('Internal Chat','chat',internal)}${nav('External Chat','chat',!internal)}<div class="app-divider"></div>${nav('Users','users')}${nav('Calendar','calendar')}${nav('Automations','zap')}${nav('Knowledge Base','book')}<div class="app-user">${avatar('JL')}<span>Jordan Lee<small>Workspace admin</small></span></div></aside><div class="thread-list"><div class="thread-title">${internal?'Internal Chat':'External Chat'}${icon('plus')}</div><div class="search">${icon('search')}Search conversations…</div>${threads.map((t,i)=>`<div class="thread ${i===0?'selected':''}">${avatar(t[0],i===0?'sand':'')}<div class="thread-info"><div class="thread-name">${t[1]}<small>${t[3]}</small></div><div class="thread-preview">${t[2]}</div></div></div>`).join('')}</div><div class="chat-area"><div class="chat-header">${avatar(internal?'SL':'MC','sand')}<span><strong>${internal?'Sarah Lee':'Maya Chen'}</strong><small>${internal?'Internal Chat · Operations':'WhatsApp'}</small></span>${icon('more')}</div><div class="chat-messages"><div class="date">Today</div><div class="crm-question">${avatar(internal?'SL':'MC','sand')}<div class="message-body"><span class="sender">${internal?'Sarah Lee · Operations manager':'Maya Chen'}</span>${internal?'How many freight cartons are in inventory?<br>Create a stock report every weekday at 08:30.':'Does the sweatshirt come in red?'}</div></div>${reply}</div><div class="composer">${icon('plus')}<span>Type a message…</span>${icon('clip')}<div class="send">${icon('send')}</div></div></div></div>`;
+  const channel = internal ? 'John Mobile App' : 'WebChat';
+  const reply = internal ? `
+   <div class="john-response" id="inventory-response">
+    ${avatar('J','john')}
+    <div class="response-content">
+     <span class="sender">John</span>
+     <p class="answer-text">There are <strong>268 freight cartons</strong> in inventory.</p>
+     <table class="inventory-table">
+      <thead><tr><th>Carton type</th><th>In stock</th></tr></thead>
+      <tbody>
+       <tr data-stock="0"><td>Standard</td><td>128</td></tr>
+       <tr data-stock="1"><td>Heavy duty</td><td>84</td></tr>
+       <tr data-stock="2"><td>Insulated</td><td>56</td></tr>
+       <tr class="total" data-stock="3"><td>Total cartons</td><td>268</td></tr>
+      </tbody>
+     </table>
+     <p class="source-line">${icon('code')}Warehouse inventory · custom API</p>
+     <div class="automation-receipt" id="automation-receipt">
+      <img src="${tick}" alt="Complete">
+      <span><strong>Stock report scheduled</strong><small>Weekdays · 08:30 · Hong Kong</small></span>
+     </div>
+    </div>
+   </div>` : `
+   <div class="john-response">${avatar('J','john')}<div class="retail-reply"><p>Yes! Red is available in S, M and L.</p>${retailPhoto}<small>09:42 ✓✓</small></div></div>
+   <div class="retail-followup">Can I try it in store?</div>
+   <div class="retail-note"><img src="${tick}" alt="">A helpful answer. A connected team.</div>`;
+  return `
+   <div class="windowbar"><i></i><i></i><i></i><span>JOHN CRM · ${internal?'Logistics workspace':'Retail workspace'}</span></div>
+   <div class="crm-body">
+    <aside class="app-sidebar">
+     <img class="app-logo" src="${logo}" alt="JOHN CRM">
+     <div class="workspace">${avatar(internal?'LW':'RW')}<span>${internal?'Logistics workspace':'Retail workspace'}<small>Workspace admin</small></span></div>
+     ${nav('John Support','bot')}
+     <div class="app-divider"></div>
+     ${nav('John Mobile App','mobile-chat',internal)}
+     ${nav('WebChat','web-chat',!internal)}
+     <div class="app-divider"></div>
+     ${nav('Users','users')}${nav('Calendar','calendar')}${nav('Automations','zap')}${nav('Knowledge Base','book')}
+     <div class="app-user">${avatar('JL')}<span>Jordan Lee<small>Workspace admin</small></span></div>
+    </aside>
+    <div class="thread-list">
+     <div class="thread-title">${channel}${icon('plus')}</div>
+     <div class="search">${icon('search')}Search conversations…</div>
+     ${threads.map((t,i)=>`<div class="thread ${i===0?'selected':''}">${avatar(t[0],i===0?'sand':'')}<div class="thread-info"><div class="thread-name">${t[1]}<small>${t[3]}</small></div><div class="thread-preview">${t[2]}</div></div></div>`).join('')}
+    </div>
+    <div class="chat-area">
+     <div class="chat-header">${avatar(internal?'SL':'MC','sand')}<span><strong>${internal?'Sarah Lee':'Maya Chen'}</strong><small>${channel}${internal?' · Operations':''}</small></span>${icon('more')}</div>
+     <div class="chat-messages">
+      <div class="crm-request">
+       <div class="date">Today</div>
+       <div class="crm-question">${avatar(internal?'SL':'MC','sand')}<div class="message-body"><span class="sender">${internal?'Sarah Lee · Operations manager':'Maya Chen'}</span>${internal?'How many freight cartons are in inventory?<br>Create a stock report every weekday at 08:30.':'Does the sweatshirt come in red?'}</div></div>
+      </div>
+      ${reply}
+     </div>
+     <div class="composer">${icon('plus')}<span>Type a message…</span>${icon('clip')}<div class="send">${icon('send')}</div></div>
+    </div>
+   </div>`;
  }
  $('retail-phone').classList.add('john-phone-frame');
  $('staff-phone').classList.add('john-phone-frame');
@@ -69,8 +124,6 @@ export function mountProductStory(root, {host, language: initialLanguage='en', o
   ['Logistics workspace','物流工作空間','物流工作空间'],
   ['Workspace admin','工作空間管理員','工作空间管理员'],
   ['John Support','John 支援','John 支持'],
-  ['Internal Chat','內部對話','内部对话'],
-  ['External Chat','客戶對話','客户对话'],
   ['Users','用戶','用户'],
   ['Calendar','日曆','日历'],
   ['Automations','自動化','自动化'],
@@ -117,7 +170,7 @@ export function mountProductStory(root, {host, language: initialLanguage='en', o
   ['Morning dispatch confirmed.','上午出貨已確認','上午发货已确认'],
   ['Dispatch team','出貨團隊','发货团队'],
   ['The pickup is on schedule.','提貨按計劃進行','提货按计划进行'],
-  ['Internal Chat · Operations','內部對話 · 營運','内部对话 · 运营'],
+  ['John Mobile App · Operations','John Mobile App · 營運','John Mobile App · 运营'],
   ['Sarah Lee · Operations manager','Sarah Lee · 營運經理','Sarah Lee · 运营经理'],
   ['There are','目前庫存有','目前库存有'],
   ['268 freight cartons','268 個貨運紙箱','268 个货运纸箱'],
@@ -151,7 +204,7 @@ export function mountProductStory(root, {host, language: initialLanguage='en', o
   ['Illustrative demo using fictional businesses, conversations and inventory. These interface scenes are based on the current JOHN CRM, with cinematic framing and simplified content. No messages, imports or automations are executed by this brochure.','本示範使用虛構商戶、對話同庫存介面以現有 JOHN CRM 為基礎，配合動畫構圖同簡化內容呢份簡介唔會實際傳送訊息、匯入文件或執行自動化','本演示使用虚构商户、对话和库存界面以现有 JOHN CRM 为基础，配合动画构图和简化内容本简介不会实际发送消息、导入文件或执行自动化'],
   ['Animated JOHN CRM product brochure','JOHN CRM 動態產品簡介','JOHN CRM 动态产品简介'],
   ['JOHN CRM · return to the beginning','JOHN CRM · 返回開場','JOHN CRM · 返回开场'],
-  ['Illustrative John CRM External Chat interface','JOHN CRM 客戶對話介面示範','JOHN CRM 客户对话界面演示'],
+  ['Illustrative John CRM WebChat interface','JOHN CRM WebChat 介面示範','JOHN CRM WebChat 界面演示'],
   ['Retail customer messages with JOHN AI','零售客戶與 JOHN AI 嘅對話','零售客户与 JOHN AI 的对话'],
   ['An operations manager asks JOHN AI (Internal) about inventory and a weekday automation','營運經理向 JOHN AI（內部）查詢庫存同工作日自動化','运营经理向 JOHN AI（内部）查询库存和工作日自动化'],
   ['John CRM replies with inventory from a configured API and a weekday stock report automation','JOHN CRM 透過已設定 API 回覆庫存，並展示工作日庫存報告自動化','JOHN CRM 通过已配置 API 回复库存，并展示工作日库存报告自动化'],
@@ -301,6 +354,7 @@ export function mountProductStory(root, {host, language: initialLanguage='en', o
  // The kb wires are rebuilt inside makeNetwork, so they are bound there, not here.
  let kbWireGhost=null,kbWire=null;
  const staffPhone=$('staff-phone'),staffTyping=staffPhone.querySelector('.typing'),teamCrm=$('team-crm'),teamChat=teamCrm.querySelector('.chat-messages');
+ const teamRequest=teamChat.querySelector('.crm-request');
  const inventoryResponse=$('inventory-response'),automationReceipt=$('automation-receipt'),workflowNote=$('workflow-note'),demoEl=$('demo');
  const pageProgress=$('page-progress'),chapterNumber=$('chapter-number'),chapterDots=all('.chapter-dots button');
  const brandLight=root.querySelector('.brand .light'),brandDark=root.querySelector('.brand .dark');
@@ -403,9 +457,18 @@ export function mountProductStory(root, {host, language: initialLanguage='en', o
   dimensions.appBottom=h-104;
   dimensions.staffScale=Math.min((w-60)/306,(dimensions.appBottom-dimensions.appTop)/612,.94);
   dimensions.staffPush=staffMessages[1].offsetHeight+(parseFloat(getComputedStyle($('staff-phone').querySelector('.phone-thread-inner')).rowGap)||0);
- dimensions.appScale=mobile?Math.min((w-28)/366,1.06):Math.min((w-100)/1120,1.1);
- $('team-crm').style.height=`${(dimensions.appBottom-dimensions.appTop)/dimensions.appScale}px`;
- dimensions.chatRange=Math.max(0,teamChat.scrollHeight-teamChat.clientHeight);
+  // Size from the untransformed messages so an in-progress reveal can't change the fit.
+  const appSpace=dimensions.appBottom-dimensions.appTop;
+  const widthScale=mobile?Math.min((w-28)/366,1.06):Math.min((w-100)/1120,1.1);
+  const chatStyle=getComputedStyle(teamChat);
+  const replyHeight=teamCrm.offsetHeight-teamChat.clientHeight+parseFloat(chatStyle.paddingTop)+parseFloat(chatStyle.paddingBottom)+inventoryResponse.offsetHeight;
+  const threadHeight=replyHeight+teamRequest.offsetHeight;
+  // On short phones scroll the request away instead of shrinking the text by more than 10%.
+  const scrollRequest=mobile && appSpace < threadHeight*widthScale*.9;
+  dimensions.appScale=Math.min(widthScale,appSpace/(scrollRequest?replyHeight:threadHeight));
+  const appHeight=appSpace/dimensions.appScale;
+  teamCrm.style.height=`${appHeight}px`;
+  dimensions.chatRange=scrollRequest?Math.max(0,threadHeight-appHeight):0;
  dimensions.netScale=mobile?Math.min((w-24)/420,(h-228)/(compact?610:690)):Math.min((w-90)/1100,(h-232)/650,1.02);
  if(preserve)window.scrollTo({top:dimensions.top+lastProgress/100*dimensions.total,behavior:'instant'});
  update();
@@ -479,7 +542,9 @@ export function mountProductStory(root, {host, language: initialLanguage='en', o
  accessibility(teamCrm,p>=75&&p<94);
  const response=ease(77.5,80,p);show(inventoryResponse,response);inventoryResponse.style.transform=`translateY(${14*(1-response)}px)`;
  stockCells.forEach((el,i)=>{const a=ease(79+i*1.1,80.5+i*1.1,p);show(el,a);el.style.transform=`translateY(${8*(1-a)}px)`;});
- const chatTarget=dimensions.chatRange*ease(79,87,p);
+ const chatProgress=ease(79,87,p);
+ show(teamRequest,dimensions.chatRange?1-chatProgress:1);
+ const chatTarget=dimensions.chatRange*chatProgress;
  if(Math.abs(teamChat.scrollTop-chatTarget)>.25)teamChat.scrollTop=chatTarget;
  const confirmation=ease(84,86.5,p);show(automationReceipt,confirmation);automationReceipt.style.transform=`translateY(${12*(1-confirmation)}px)`;
  show(workflowNote,staffIn*(1-ending));

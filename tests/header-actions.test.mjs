@@ -27,11 +27,11 @@ test('desktop header places login before the far-right contact sales button', ()
 
   assert.match(
     desktopActions,
-    /href="https:\/\/app\.johncrm\.com\/"[\s\S]*?>\s*\{copy\.actions\.login\}[\s\S]*?<\/a>\s*<a\s+href=\{productPage \? '\/#contact' : '#contact'\}\s+className="bg-black[^"]*"\s*>\s*\{copy\.actions\.contactSales\}/,
+    /href="https:\/\/app\.johncrm\.com\/"[\s\S]*?>\s*\{copy\.actions\.login\}[\s\S]*?<\/a>\s*<a\s+href=\{productPage \? '\/#contact' : '#contact'\}\s+className="site-action"\s*>\s*\{copy\.actions\.contactSales\}/,
   );
 });
 
-test('desktop header navigation uses a more legible 11px label size', () => {
+test('desktop navigation and login retain their label size alongside the shared contact action', () => {
   const desktopHeader = navSource.slice(
     navSource.indexOf('<nav className="hidden items-center gap-10 md:flex">'),
     navSource.indexOf('<button'),
@@ -39,8 +39,8 @@ test('desktop header navigation uses a more legible 11px label size', () => {
 
   const desktopLabelClasses = desktopHeader.match(/className="([^"]*)"/g) ?? [];
   assert.ok(
-    desktopLabelClasses.filter((className) => className.includes('text-[11px]')).length >= 3,
-    'expected primary navigation and desktop actions to use 11px labels',
+    desktopLabelClasses.filter((className) => className.includes('text-[11px]')).length >= 2,
+    'expected navigation and login to use 11px labels',
   );
 });
 

@@ -4,7 +4,11 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
-  build: { manifest: true },
+  build: {
+    manifest: true,
+    // A separate document keeps the live chat embed off the signup demo.
+    rollupOptions: { input: ['index.html', 'webchat/index.html'] },
+  },
   plugins: [
     react(),
     tailwindcss(),

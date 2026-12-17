@@ -12,20 +12,20 @@
 .support-menu .industries-menu__panel a[aria-current] { background: #edf3f1; }
 .industries-menu__panel strong { display: block; font-weight: 500; }
 .industries-menu__panel small { display: block; margin-top: 4px; color: #62747b; font-size: 11px; }
-.industries-menu__arrow { margin-left: auto; opacity: 0; transform: translate(-3px, 3px); transition: opacity 180ms ease, transform 180ms ease; }
-.industries-menu__panel a:is(:hover, :focus-visible) .industries-menu__arrow { opacity: 1; transform: none; }
+.industries-menu__arrow { margin-left: auto; opacity: 0; transition: opacity 180ms ease; }
+.industries-menu__panel a:is(:hover, :focus-visible) .industries-menu__arrow { opacity: 1; }
 .industries-menu--mobile { border-bottom: 1px solid #e9eae4; }
 .site-header .industries-menu--mobile .industries-menu__trigger { width: 100%; justify-content: space-between; padding: 16px 0; font-size: 16px; }
 .industries-menu--mobile .industries-menu__bridge { position: static; padding: 0; }
 .industries-menu--mobile .industries-menu__panel { width: 100%; padding: 0 0 12px; border: 0; background: transparent; box-shadow: none; }
-.industries-menu--mobile .industries-menu__arrow { opacity: 1; transform: none; }
+.industries-menu--mobile .industries-menu__arrow { opacity: 1; }
 @keyframes industries-menu-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 /* Keep both dropdowns and the sales action comfortable on small laptops. */
 @media (min-width: 768px) and (max-width: 1050px) {
   .landing-site .site-header nav { gap: 20px; }
   .landing-site .site-header nav + div { gap: 14px; }
   .landing-site .site-header > div { padding-inline: 24px; }
-  .landing-site .site-header a.bg-black { padding-inline: 14px; }
+  .landing-site .site-header nav + div .site-action { padding-inline: 14px; }
 }
 @media (min-width: 768px) and (max-width: 899px) {
   .landing-site .site-header > div:first-child > .md\:flex { display: none; }

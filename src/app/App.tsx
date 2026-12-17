@@ -37,11 +37,14 @@ import DemoSlotPicker from './components/DemoSlotPicker';
 import ProductStory from './components/ProductStory';
 import ProductMenu, { PRODUCTS, type ProductSlug } from './components/ProductMenu';
 import ProductPage from './components/ProductPage';
+import { SERVICES, wording } from './services/catalog';
+const ServicePage = lazy(() => import('./services/ServicePage'));
 import IndustriesMenu from './components/IndustriesMenu';
 import SupportMenu from './components/SupportMenu';
 import { INDUSTRIES, type IndustrySlug } from './industries/catalog';
 import LegalPageLayout, { type LegalPage } from './components/LegalPageLayout';
 import '../styles/product-landing.css';
+import WebchatWelcome from './components/WebchatWelcome';
 import { MotionLines, MotionPage, Reveal } from './components/SectionMotion';
 import {
   detectInitialCurrency,
@@ -471,8 +474,8 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
           blurb: 'For small teams, holiday rentals and restaurants.',
           features: [
             'Everything in Starter',
-            'Choose Standard, Airbnb or Kitchen',
-            'Manage homes, house guides and a stay calendar, or take QR table orders on kitchen screens',
+            'Choose Standard or Airbnb',
+            'Manage homes, guest guides and a stay calendar',
             'Up to 5 team seats & 2 GB workspace storage',
           ],
           tokenNote: '10,000 shared AI credits each month',
@@ -507,6 +510,7 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
             'Connect your existing custom API endpoints',
             'Coupon campaigns: set up and send coupons to your customers',
             'Custom modules & skills built around your business',
+            'Kitchen orders and displays in Australia and Hong Kong',
             'Phone voice AI & internal Workspace Chat',
             'Role-based access, custom groups, identity verification & audit logs',
             'Custom storage quota, seats, private cloud deployment & NDA',
@@ -653,8 +657,8 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
           blurb: '适合小型团队、民宿和餐厅。',
           features: [
             '包含 Starter 全部功能',
-            '可选标准、Airbnb 民宿或餐厅工作区',
-            '管理房源、入住指南与住宿日历，或使用扫码点餐和厨房显示屏',
+            '可选标准或 Airbnb 民宿工作区',
+            '管理房源、入住指南与住宿日历',
             '最多 5 个团队席位与 2 GB 工作区存储空间',
           ],
           tokenNote: '每月 10,000 点共享 AI 额度',
@@ -689,6 +693,7 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
             '连接您现有的自定义 API 端点',
             '优惠券活动：协助您设置并向客户发送优惠券',
             '为您的业务量身定制模块与技能',
+            '澳大利亚和香港提供厨房订单和显示屏服务',
             '电话语音 AI 与内部团队聊天',
             '基于角色的权限、自定义群组、身份验证与审计日志',
             '自定义存储空间、席位、私有云部署与保密协议',
@@ -834,8 +839,8 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
           blurb: '適合小型團隊、民宿及餐廳。',
           features: [
             '包含 Starter 全部功能',
-            '可選標準、Airbnb 民宿或餐廳工作區',
-            '管理房源、入住指南及住宿日曆，或使用掃碼落單和廚房顯示屏',
+            '可選標準或 Airbnb 民宿工作區',
+            '管理房源、入住指南及住宿日曆',
             '最多 5 個團隊席位與 2 GB 工作區儲存空間',
           ],
           tokenNote: '每月 10,000 點共用 AI 額度',
@@ -870,6 +875,7 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
             '連接您現有的自訂 API 端點',
             '優惠券活動：協助您設定並向客戶發送優惠券',
             '為您的業務度身訂造模組與技能',
+            '澳洲及香港提供廚房訂單及顯示屏服務',
             '電話語音 AI 與內部團隊聊天',
             '基於角色的權限、自訂群組、身份驗證與審計記錄',
             '自訂儲存空間、席位、私有雲部署與保密協議',
@@ -938,6 +944,7 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
 function HeaderSelector<Code extends string>({
   id,
   label,
+  icon,
   options,
   value,
   onChange,
@@ -946,6 +953,7 @@ function HeaderSelector<Code extends string>({
 }: {
   id: string;
   label: string;
+  icon?: ReactNode;
   options: readonly HeaderSelectorOption<Code>[];
   value: Code;
   onChange: (option: Code) => void;
@@ -1027,6 +1035,7 @@ function HeaderSelector<Code extends string>({
           fullWidth ? 'w-full justify-between text-left' : 'gap-2'
         }`}
       >
+        {icon}
         <span>{fullWidth ? `${label}: ${selectedOption.code}` : selectedOption.code}</span>
         <ChevronDown
           size={13}
@@ -1298,7 +1307,7 @@ function Nav({
           </a>
           <a
             href={productPage ? '/#contact' : '#contact'}
-            className="bg-black px-5 py-2.5 font-mono text-[11px] tracking-[0.25em] uppercase text-white transition-opacity hover:opacity-80"
+            className="site-action"
           >
             {copy.actions.contactSales}
           </a>
@@ -1394,7 +1403,7 @@ function Nav({
                 href={productPage ? '/#contact' : '#contact'}
                 onClick={closeMenu}
                 style={{ '--i': 6 } as React.CSSProperties}
-                className="mobile-nav-item mt-6 bg-black px-5 py-4 text-center font-mono text-[11px] tracking-[0.25em] uppercase text-white"
+                className="mobile-nav-item mt-6 site-action"
               >
                 {copy.actions.contactSales}
               </a>
@@ -1474,14 +1483,14 @@ function Hero({ language }: { language: LanguageCode }) {
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <a
                   href="#pricing"
-                  className="inline-flex items-center gap-3 bg-black px-8 py-4 font-mono text-[10px] tracking-[0.25em] uppercase text-white transition-opacity hover:opacity-80"
+                  className="site-action"
                 >
                   {copy.hero.primaryAction} <ArrowRight size={12} />
                 </a>
                 {SHOWCASE_ENABLED && (
                   <a
                     href="#showcase"
-                    className="inline-flex items-center gap-3 border border-black/15 px-8 py-4 font-mono text-[10px] tracking-[0.25em] uppercase text-black/70 transition-colors hover:border-black/40"
+                    className="site-action site-action--outline"
                   >
                     <Play size={11} /> {copy.hero.secondaryAction}
                   </a>
@@ -1603,7 +1612,7 @@ function Poster({ language }: { language: LanguageCode }) {
       <Reveal kind="action">
         <a
           href="#contact"
-          className="mt-10 inline-flex items-center gap-3 bg-white px-10 py-4 font-mono text-[10px] tracking-[0.25em] uppercase text-black transition-opacity hover:opacity-80"
+          className="mt-10 site-action site-action--light"
         >
           {copy.cta} <ArrowRight size={12} />
         </a>
@@ -1999,7 +2008,7 @@ function Pricing({ currency, language }: { currency: CurrencyCode; language: Lan
                     <a
                       href={isCustom ? p.ctaHref : p.ctaHref + '&plan=' + p.priceKey + '&interval=' + interval}
                       {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      className={`pricing-cta ${inv ? 'pricing-cta--inverted' : ''}`}
+                      className={`pricing-cta site-action${inv ? ' site-action--light' : ''}`}
                     >
                       <span>{p.ctaLabel}</span>
                       <ArrowRight size={13} aria-hidden="true" />
@@ -2079,6 +2088,9 @@ function Contact({ language }: { language: LanguageCode }) {
   const [bookedSlot, setBookedSlot] = useState<string | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const copy = SITE_COPY[language].contact;
+  const t = wording(language);
+  const service = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('service');
+  const kitchen = service === 'kitchens';
   const locale = BOOKING_LOCALES[language];
 
   const loadSlots = useCallback(async () => {
@@ -2122,6 +2134,8 @@ function Contact({ language }: { language: LanguageCode }) {
     event.preventDefault();
     const form = event.currentTarget;
     const fields = Object.fromEntries(new FormData(form));
+    if (kitchen) fields.message = 'Kitchens · Enterprise · ' + fields.country + '\n' + fields.message;
+    if (service === 'custom-website') fields.message = 'Custom Website · Existing customer\n' + fields.message;
     setDevError(null);
 
     if (slotsStatus === 'ready' && !selectedSlot) {
@@ -2233,6 +2247,14 @@ function Contact({ language }: { language: LanguageCode }) {
                     autoComplete="off"
                     aria-hidden="true"
                   />
+                  {kitchen && <label className="grid gap-2">
+                    <span>{t('Kitchens · Operating location', '餐厅厨房 · 营业地点', '餐廳廚房 · 營業地點')}</span>
+                    <select name="country" required defaultValue="" className="border-b border-black/15 py-3">
+                      <option disabled value="">{t('Select a location', '选择地点', '選擇地點')}</option>
+                      <option value="AU">{t('Australia', '澳大利亚', '澳洲')}</option>
+                      <option value="HK">{t('Hong Kong', '香港', '香港')}</option>
+                    </select>
+                  </label>}
                   {copy.form.fields.map((f) => (
                     <label key={f.id} className="block">
                       <span className="font-mono text-[9px] tracking-[0.25em] uppercase text-black/30">
@@ -2339,7 +2361,7 @@ function Contact({ language }: { language: LanguageCode }) {
                   <button
                     type="submit"
                     disabled={status === 'sending' || slotsStatus === 'loading'}
-                    className="mt-2 w-full bg-black py-5 font-mono text-[10px] tracking-[0.3em] uppercase text-white transition-opacity hover:opacity-80 disabled:opacity-40"
+                    className="mt-2 w-full site-action site-action--light"
                   >
                     {status === 'sending' ? copy.form.sending : copy.form.submit}
                   </button>
@@ -2867,6 +2889,21 @@ function useSiteLanguage() {
   return { language, handleLanguageChange };
 }
 
+export function WebchatPage() {
+  const { language, handleLanguageChange } = useSiteLanguage();
+  const label = SITE_COPY[language].selectors.language;
+  return (
+    <LanguageContext.Provider value={language}>
+      <WebchatWelcome signupUrl={APP_SIGNUP_URL}>
+        <HeaderSelector
+          id="language" label={label} ariaLabel={label} options={LANGUAGE_OPTIONS} icon={<Globe aria-hidden="true" />}
+          value={language} onChange={handleLanguageChange}
+        />
+      </WebchatWelcome>
+    </LanguageContext.Provider>
+  );
+}
+
 function LandingPage({ product, industry }: { product?: ProductSlug; industry?: IndustrySlug }) {
   const { language, handleLanguageChange } = useSiteLanguage();
   const [currency, setCurrency] = useState<CurrencyCode>(detectInitialCurrency);
@@ -2933,9 +2970,14 @@ function DocumentationPage({ path }: { path: string }) {
 
 export default function App() {
   const path = currentPath();
+  if (path === '/webchat' || path === '/webchat/index.html') return <WebchatPage />;
   if (path === '/docs' || path.startsWith('/docs/')) return <DocumentationPage path={path} />;
   if (path === '/privacy-policy') return <PrivacyPolicyPage />;
   if (path === '/terms-of-service') return <TermsOfServicePage />;
+  const service = SERVICES.find(({ slug }) => path === `/services/${slug}` || path === `/services/${slug}/index.html`);
+  if (service) return <DocumentationShell><Suspense fallback={<main aria-busy="true" className="min-h-screen" />}>
+    <ServicePage service={service.slug} />
+  </Suspense></DocumentationShell>;
   const product = PRODUCTS.find(({ slug }) => path === `/product/${slug}`);
   if (product) return <LandingPage product={product.slug} />;
   const industry = INDUSTRIES.find(({ slug }) => path === `/industries/${slug}`);

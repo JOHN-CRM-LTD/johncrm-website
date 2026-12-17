@@ -109,8 +109,8 @@ export default function IndustryPage({ industry }: { industry: IndustrySlug }) {
         <h1><span>{t(content.title[0])}</span><span>{t(content.title[1])}</span></h1>
         <p>{t(content.description)}</p>
         <div className="industry-hero__actions">
-          <a className="industry-button" href="/#contact">{t("See JOHN in action")}<ArrowRight size={17} aria-hidden="true" /></a>
-          <a className="industry-text-link" href="#industry-story">{t("Explore the story")}<ArrowDown size={16} aria-hidden="true" /></a>
+          <a className="industry-button site-action" href="/#contact">{t("See JOHN in action")}<ArrowRight size={17} aria-hidden="true" /></a>
+          <a className="industry-text-link site-action site-action--text" href="#industry-story">{t("Explore the story")}<ArrowDown size={16} aria-hidden="true" /></a>
         </div>
       </div>
       <figure className="industry-hero__art">
@@ -133,14 +133,14 @@ export default function IndustryPage({ industry }: { industry: IndustrySlug }) {
     <IndustryStory key={industry} industry={industry} />
     <section className="industry-connections industry-reveal">
       <div className="industry-connections__copy"><h2>{t(content.connectionTitle[0])}<br />{t(content.connectionTitle[1])}</h2><p>{t(content.connectionBody)}</p>
-        <a className="industry-text-link" href="/product/integrations">{t("Explore integrations")}<ArrowRight size={16} aria-hidden="true" /></a>
+        <a className="industry-text-link site-action site-action--text" href="/product/integrations">{t("Explore integrations")}<ArrowRight size={16} aria-hidden="true" /></a>
       </div>
       <ol className="industry-connection-path">{content.connections.map(({ icon: Icon, title, detail }, index) => <li key={title}>
         <span className={`industry-connection-icon${index === 1 ? ' industry-connection-icon--john' : ''}`}><Icon size={25} strokeWidth={1.4} aria-hidden="true" /></span>
         <div><h3>{t(title)}</h3><p>{t(detail)}</p></div><span className="industry-connection-check"><Check size={14} aria-hidden="true" /></span>
       </li>)}</ol>
     </section>
-    <section className="industry-closing industry-reveal"><div><h2>{t(content.closing[0])}</h2><p>{t(content.closing[1])}</p></div><a className="industry-button industry-button--light" href="/#contact">{t("Talk to our team")}<ArrowRight size={17} aria-hidden="true" /></a></section>
-    <nav className="industry-explore" aria-label={t("Explore other industries")}><span>{t("More ways to work with JOHN")}</span><div>{INDUSTRIES.filter(item => item.slug !== industry).map(({ slug, name }) => <a key={slug} href={`/industries/${slug}`}>{t(name)}<ArrowRight size={14} aria-hidden="true" /></a>)}</div></nav>
+    <section className="industry-closing industry-reveal"><div><h2>{t(content.closing[0])}</h2><p>{t(content.closing[1])}</p></div><a className="industry-button site-action site-action--light" href="/#contact">{t("Talk to our team")}<ArrowRight size={17} aria-hidden="true" /></a></section>
+    <nav className="industry-explore" aria-label={t("Explore other industries")}><span>{t("More ways to work with JOHN")}</span><div>{INDUSTRIES.filter(item => item.slug !== industry).map(({ slug, name }) => <a key={slug} className="site-action site-action--text" href={`/industries/${slug}`}>{t(name)}<ArrowRight size={14} aria-hidden="true" /></a>)}</div></nav>
   </main>;
 }

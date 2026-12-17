@@ -46,7 +46,7 @@ try {
     await mkdir(directory, { recursive: true });
     await writeFile(resolve(directory, 'index.html'), html);
   }
-  const { PrivacyPolicyPage, TermsOfServicePage, DocumentationShell } = await server.ssrLoadModule('/src/app/App.tsx');
+  const { PrivacyPolicyPage, TermsOfServicePage, DocumentationShell, WebchatPage } = await server.ssrLoadModule('/src/app/App.tsx');
   const { default: logoUrl } = await server.ssrLoadModule('/src/assets/johncrm.svg');
   const template = await readFile(resolve(distDirectory, 'index.html'), 'utf8');
   for (const [path, title, Component] of [
@@ -71,6 +71,15 @@ try {
   const { DOC_ARTICLES } = await server.ssrLoadModule('/src/app/docs/content.ts');
   const { default: DocsPage } = await server.ssrLoadModule('/src/app/docs/DocsPage.tsx');
   const manifest = JSON.parse(await readFile(resolve(distDirectory, '.vite/manifest.json'), 'utf8'));
+  // The two sign-in links should work even before the app starts.
+  const welcomePath = resolve(distDirectory, 'webchat/index.html');
+  const { default: photoUrl } = await server.ssrLoadModule('/src/assets/product-demo/red-sweatshirt.jpg');
+  const welcomeMarkup = renderToStaticMarkup(createElement(WebchatPage))
+    .replaceAll(logoUrl, '/' + manifest['src/assets/johncrm.svg'].file)
+    .replaceAll(photoUrl, '/' + manifest['src/assets/product-demo/red-sweatshirt.jpg'].file);
+  const welcomeHtml = await readFile(welcomePath, 'utf8');
+  await writeFile(welcomePath, welcomeHtml.replace('<div id="root"></div>', () => `<div id="root">${welcomeMarkup}</div>`));
+
   const docsEntry = Object.keys(manifest).find(key => key === 'src/app/docs/DocsPage.tsx' || manifest[key].src === 'src/app/docs/DocsPage.tsx');
   if (!docsEntry) throw new Error('The production manifest is missing the documentation bundle.');
   const docsStyles = new Set();
@@ -86,6 +95,26 @@ try {
   const styleLinks = [...docsStyles].filter(href => !template.includes(`href="${href}"`))
     .map(href => `<link rel="stylesheet" href="${href}" />`).join('\n    ');
   const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+  // Service links and their editorial layouts work on a direct static request.
+  const { SERVICES } = await server.ssrLoadModule('/src/app/services/catalog.ts');
+  const { default: ServicePage } = await server.ssrLoadModule('/src/app/services/ServicePage.tsx');
+  docsStyles.clear();
+  visited.clear();
+  collectStyles('src/app/services/ServicePage.tsx');
+  const serviceStyles = [...docsStyles].filter(href => !template.includes(`href="${href}"`))
+    .map(href => `<link rel="stylesheet" href="${href}" />`).join('\n    ');
+  for (const { slug, names, description } of SERVICES) {
+    const markup = renderToStaticMarkup(createElement(DocumentationShell, null, createElement(ServicePage, { service: slug })))
+      .replaceAll(logoUrl, '/' + manifest['src/assets/johncrm.svg'].file);
+    const html = template
+      .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(names[0])} · JOHN CRM</title>`)
+      .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeHtml(description)}" />`)
+      .replace('</head>', `    ${serviceStyles}\n    <link rel="preload" href="/services/inter-v20-latin.woff2" as="font" type="font/woff2" crossorigin />\n  </head>`)
+      .replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`);
+    const directory = resolve(distDirectory, 'services', slug);
+    await mkdir(directory, { recursive: true });
+    await writeFile(resolve(directory, 'index.html'), html);
+  }
   const docsDirectory = resolve(distDirectory, 'docs');
   await mkdir(docsDirectory, { recursive: true });
   await copyFile(resolve(projectRoot, 'src/assets/johncrm.svg'), resolve(docsDirectory, 'johncrm.svg'));

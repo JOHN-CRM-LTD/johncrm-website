@@ -47,7 +47,40 @@ test('production build emits a GitHub Pages fallback for deep links', async () =
   assert.equal(schema.email, 'info@hkboss.com.hk');
   assert.equal(schema.telephone, '+85224852033');
 
+  for (const [slug, heading] of [['john-crm', 'John CRM'], ['custom-website', 'Custom Website'], ['airbnb', 'Airbnb'], ['kitchens', 'Kitchens']]) {
+    const url = 'https://www.johncrm.com/services/' + slug + '/';
+    assert.ok(urls.includes(url), url);
+    const html = await readFile(new URL('../dist/services/' + slug + '/index.html', import.meta.url), 'utf8');
+    assert.ok(html.includes('<title>' + heading + ' · JOHN CRM</title>'));
+    assert.match(html, /<h1[^>]*>/);
+    assert.ok(html.includes('href="/services/' + slug + '/"'));
+    for (const link of ['/product/john-ai','/product/automations','/product/integrations','/webchat/']) {
+      assert.ok(html.includes('href="' + link + '"'), link);
+    }
+    if (slug === 'custom-website') assert.doesNotMatch(html, /USD 799/);
+    if (slug === 'kitchens') assert.match(html, /Enterprise only in Australia and Hong Kong/);
+    if (slug === 'airbnb') assert.match(html, /profile=hospitality&amp;plan=plus&amp;interval=month/);
+  }
   const manifest = JSON.parse(await readFile(new URL('../dist/.vite/manifest.json', import.meta.url), 'utf8'));
+  const welcome = await readFile(new URL('../dist/webchat/index.html', import.meta.url), 'utf8');
+  assert.match(welcome, /<title>WebChat · JOHN CRM<\/title>/);
+  assert.ok(urls.includes('https://www.johncrm.com/webchat/'));
+  assert.match(welcome, /<h1[^>]*>Your website, <span>ready to reply\.<\/span>/);
+  assert.match(welcome, /href="https:\/\/app\.johncrm\.com\/g\/login\?register=true"/);
+  assert.match(welcome, /href="https:\/\/app\.johncrm\.com\/api\/auth\/google"/);
+  assert.match(welcome, /href="https:\/\/app\.johncrm\.com\/g\/login"/);
+  assert.match(welcome, /Continue with email<svg[^>]*lucide-chevron-right/);
+  assert.match(welcome, /class="wc-divider">OR<\/span>/);
+  assert.match(welcome, /<\/svg>Continue with Google<\/a>/);
+  for (const label of ['Fashion', 'Airbnb', 'Car dealers']) assert.ok(welcome.includes(label));
+  assert.doesNotMatch(welcome, /Microsoft|widget\/chat\.js|data-site-key|(?:src|href)="\/src\//i);
+  assert.match(indexHtml, /widget\/chat\.js/);
+  for (const key of ['src/assets/johncrm.svg', 'src/assets/product-demo/red-sweatshirt.jpg']) {
+    assert.ok(welcome.includes(`src="/${manifest[key].file}"`));
+  }
+  for (const image of ['seaside-stay', 'showroom-suv']) {
+    assert.ok(manifest[`src/assets/product-demo/${image}.webp`]?.file);
+  }
   const docsEntry = Object.values(manifest).find(entry => entry.src === 'src/app/docs/DocsPage.tsx');
   assert.ok(docsEntry?.css?.length, 'the lazy documentation entry must include its production styles');
   for (const [path, title] of [

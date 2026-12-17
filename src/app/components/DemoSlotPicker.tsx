@@ -245,7 +245,7 @@ export default function DemoSlotPicker({
                 ? formatSlotDateTime(draftSlot, timeZone, locale)
                 : `${activeDay.weekday}, ${activeDay.date}`}
             </p>
-            <button type="button" disabled={!draftSlot} onClick={confirm} className="demo-slot-confirm">
+            <button type="button" disabled={!draftSlot} onClick={confirm} className="demo-slot-confirm site-action">
               {confirmLabel}
             </button>
           </footer>

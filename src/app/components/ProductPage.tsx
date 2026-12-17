@@ -30,7 +30,7 @@ const CONTENT = {
 } as const;
 
 function TextLink({ href, children }: { href: string; children: ReactNode }) {
-  return <a className="product-text-link" href={href}>{children}<ArrowRight size={17} aria-hidden="true" /></a>;
+  return <a className="product-text-link site-action site-action--text" href={href}>{children}<ArrowRight size={17} aria-hidden="true" /></a>;
 }
 
 function JohnMark() {
@@ -159,7 +159,7 @@ export default function ProductPage({ product }: { product: ProductSlug }) {
   }, [product, t]);
   return <main className={`product-page product-page--${product}`} ref={ref} lang={lang}>
     <section className="product-hero">
-      <div className="product-hero-copy"><h1>{content.title.map(line => <span key={line}>{t(line)}</span>)}</h1><p>{t(content.description)}</p><div className="product-hero-actions"><a className="product-button" href="/#contact">{t("See JOHN in action")}<ArrowRight size={18} /></a><TextLink href="#possibilities">{t("Explore the possibilities")}</TextLink></div></div>
+      <div className="product-hero-copy"><h1>{content.title.map(line => <span key={line}>{t(line)}</span>)}</h1><p>{t(content.description)}</p><div className="product-hero-actions"><a className="product-button site-action" href="/#contact">{t("See JOHN in action")}<ArrowRight size={18} /></a><TextLink href="#possibilities">{t("Explore the possibilities")}</TextLink></div></div>
       <div className="product-hero-art"><img className="product-cinema" src={content.image} alt={t(content.alt)} width="1376" height="1152" loading="eager" /><HeroPreview product={product} /></div>
     </section>
     {product === 'john-ai' ? <AiDetails /> : product === 'automations' ? <AutomationDetails /> : <IntegrationDetails />}

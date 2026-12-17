@@ -147,8 +147,8 @@ export default function DocsPage({ path }: { path: string }) {
             {articleIndex > 0 ? <a href={DOC_ARTICLES[articleIndex - 1].path}><ArrowLeft size={17} aria-hidden="true" /><span><small>{l(DOCS_UI.previous)}</small><strong>{l(DOC_ARTICLES[articleIndex - 1].title)}</strong></span></a> : <span />}
             {articleIndex < DOC_ARTICLES.length - 1 && <a className="docs-pagination-next" href={DOC_ARTICLES[articleIndex + 1].path}><span><small>{l(DOCS_UI.next)}</small><strong>{l(DOC_ARTICLES[articleIndex + 1].title)}</strong></span><ArrowRight size={17} aria-hidden="true" /></a>}
           </nav>
-        </> : <div className="docs-not-found"><a className="docs-return" href="/docs"><ArrowLeft size={16} />{l(DOCS_UI.back)}</a><nav aria-label={l(DOCS_UI.browse)}>{topicLinks}</nav></div>}
-        <aside className="docs-help"><div><h2>{l(DOCS_UI.help)}</h2><p>{l(DOCS_UI.helpBody)}</p></div><a href="/#contact">{l(DOCS_UI.contact)}<ArrowRight size={15} aria-hidden="true" /></a></aside>
+        </> : <div className="docs-not-found"><a className="docs-return site-action site-action--text" href="/docs"><ArrowLeft size={16} />{l(DOCS_UI.back)}</a><nav aria-label={l(DOCS_UI.browse)}>{topicLinks}</nav></div>}
+        <aside className="docs-help"><div><h2>{l(DOCS_UI.help)}</h2><p>{l(DOCS_UI.helpBody)}</p></div><a className="site-action site-action--text" href="/#contact">{l(DOCS_UI.contact)}<ArrowRight size={15} aria-hidden="true" /></a></aside>
       </article>
       {article && <aside className="docs-toc"><p><ArrowDown size={13} aria-hidden="true" />{l(DOCS_UI.onPage)}</p>{contents}</aside>}
     </div>
