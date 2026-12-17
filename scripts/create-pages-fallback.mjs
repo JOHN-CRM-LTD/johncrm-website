@@ -96,7 +96,7 @@ try {
     .map(href => `<link rel="stylesheet" href="${href}" />`).join('\n    ');
   const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
   // Service links and their editorial layouts work on a direct static request.
-  const { SERVICES } = await server.ssrLoadModule('/src/app/services/catalog.ts');
+  const { SERVICES, serviceTitle } = await server.ssrLoadModule('/src/app/services/catalog.ts');
   const { default: ServicePage } = await server.ssrLoadModule('/src/app/services/ServicePage.tsx');
   docsStyles.clear();
   visited.clear();
@@ -107,7 +107,7 @@ try {
     const markup = renderToStaticMarkup(createElement(DocumentationShell, null, createElement(ServicePage, { service: slug })))
       .replaceAll(logoUrl, '/' + manifest['src/assets/johncrm.svg'].file);
     const html = template
-      .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(names[0])} · JOHN CRM</title>`)
+      .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(serviceTitle(names[0]))}</title>`)
       .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeHtml(description)}" />`)
       .replace('</head>', `    ${serviceStyles}\n    <link rel="preload" href="/services/inter-v20-latin.woff2" as="font" type="font/woff2" crossorigin />\n  </head>`)
       .replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`);

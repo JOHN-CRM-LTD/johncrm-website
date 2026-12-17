@@ -459,7 +459,7 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
           priceKey: 'starter',
           blurb: 'For a solo business answering customer questions.',
           features: [
-            'WebChat and WhatsApp Business',
+            'WhatsApp Business',
             'Multilingual AI replies',
             'Knowledge Base for notes, documents and website links',
             '1 seat and 1 GB of storage',
@@ -474,6 +474,7 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
           blurb: 'For small teams, holiday rentals and restaurants.',
           features: [
             'Everything in Starter',
+            'WebChat for your website',
             'Choose Standard or Airbnb',
             'Manage homes, guest guides and a stay calendar',
             'Up to 5 team seats & 2 GB workspace storage',
@@ -642,7 +643,7 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
           priceKey: 'starter',
           blurb: '适合独立经营、亲自回复客户的商家。',
           features: [
-            'WebChat 和 WhatsApp Business',
+            'WhatsApp Business',
             '多语言 AI 回复',
             '使用笔记、文档和网站链接建立知识库',
             '1 个席位与 1 GB 存储空间',
@@ -657,6 +658,7 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
           blurb: '适合小型团队、民宿和餐厅。',
           features: [
             '包含 Starter 全部功能',
+            '网站在线聊天（WebChat）',
             '可选标准或 Airbnb 民宿工作区',
             '管理房源、入住指南与住宿日历',
             '最多 5 个团队席位与 2 GB 工作区存储空间',
@@ -824,7 +826,7 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
           priceKey: 'starter',
           blurb: '適合獨立經營、親自回覆客戶的商戶。',
           features: [
-            'WebChat 及 WhatsApp Business',
+            'WhatsApp Business',
             '多語言 AI 回覆',
             '使用筆記、文件及網站連結建立知識庫',
             '1 個席位及 1 GB 儲存空間',
@@ -839,6 +841,7 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
           blurb: '適合小型團隊、民宿及餐廳。',
           features: [
             '包含 Starter 全部功能',
+            '網站即時聊天（WebChat）',
             '可選標準或 Airbnb 民宿工作區',
             '管理房源、入住指南及住宿日曆',
             '最多 5 個團隊席位與 2 GB 工作區儲存空間',
@@ -2486,7 +2489,7 @@ function PrivacyPolicyContent() {
   return (
     <>
       <LegalSection id="who-we-are" title="1. Who we are">
-        <p>{t("John CRM (\"")}<strong>John CRM</strong>{t('", "')}<strong>{t("we")}</strong>{t('", "')}<strong>{t("us")}</strong>{t("\") is a retail focused AI assistant chatbot that can help you close deals, operated by")}{' '}{LEGAL_COMPANY}{t(", a company registered in Hong Kong (\"")}<strong>{t("the Service")}</strong>{t('").')}
+        <p>{t("JOHN CRM (\"")}<strong>JOHN CRM</strong>{t('", "')}<strong>{t("we")}</strong>{t('", "')}<strong>{t("us")}</strong>{t("\") is a retail focused AI assistant chatbot that can help you close deals, operated by")}{' '}{LEGAL_COMPANY}{t(", a company registered in Hong Kong (\"")}<strong>{t("the Service")}</strong>{t('").')}
         </p>
         <p>{t("This policy explains what personal data we collect, why we collect it, how we use and share it, and the choices available to you.")}</p>
         <p>
@@ -2499,7 +2502,7 @@ function PrivacyPolicyContent() {
       </LegalSection>
 
       <LegalSection id="roles" title="2. Our two roles: controller and processor">
-        <p>{t("John CRM handles personal data in two distinct capacities:")}</p>
+        <p>{t("JOHN CRM handles personal data in two distinct capacities:")}</p>
         <ul className="list-disc space-y-3 pl-5 marker:text-black/35">
           <li><strong className="text-black">{t("As a data controller")}</strong>{' '}{t("for")}{' '}<strong className="text-black">{t("Account Data")}</strong>{t(": information about you as a user of the Service (your login email, name, password hash, workspace settings, billing records, activity records). We decide how and why this data is processed.")}</li>
           <li><strong className="text-black">{t("As a data processor")}</strong>{' '}{t("for")}{' '}<strong className="text-black">{t("Customer Content")}</strong>{t(": the data that you and your organization enter into or route through the Service about")}{' '}<em>{t("your")}</em>{' '}{t("clients and contacts (names, phone numbers, messages, uploaded documents, policy details, and similar). For Customer Content,")}{' '}<strong className="text-black">{t("you or your organization are the data controller")}</strong>{t(", and we process it only to provide the Service under your instructions and our agreement with you. You are responsible for having a lawful basis (and, where required, consent) to collect and process your clients' data, and for responding to your clients' privacy requests.")}</li>
@@ -2516,7 +2519,7 @@ function PrivacyPolicyContent() {
           <li><strong className="text-black">{t("Connected account credentials:")}</strong>{' '}{t("if you connect WhatsApp, Facebook Messenger, Instagram, or an AI provider key, we store the tokens/keys needed to operate that connection. These credentials are encrypted at rest (AES 256 GCM).")}</li>
           <li><strong className="text-black">{t("Usage and activity records:")}</strong>{' '}{t("authenticated requests to the Service (endpoint, timestamp, status, IP address, active workspace) are logged for security and administration. Request bodies (message text, passwords, tokens) are")}{' '}<strong className="text-black">{t("never")}</strong>{' '}{t("stored in these logs. Activity records are retained for a short rolling window (currently 14 days) before deletion.")}</li>
           <li><strong className="text-black">{t("AI usage records:")}</strong>{' '}{t("model used, token counts, and billing attribution for AI features.")}</li>
-          <li><strong className="text-black">{t("Support access records:")}</strong>{' '}{t("if John CRM staff access your workspace in view as mode (see section 6), the session is recorded in an append only audit log, and an access log is visible to your organization's administrators.")}</li>
+          <li><strong className="text-black">{t("Support access records:")}</strong>{' '}{t("if JOHN CRM staff access your workspace in view as mode (see section 6), the session is recorded in an append only audit log, and an access log is visible to your organization's administrators.")}</li>
         </ul>
         <h3 className="pt-4 font-display text-2xl font-bold uppercase leading-none text-black">{t("3.2 Customer Content (data about your clients, controlled by you)")}</h3>
         <ul className="list-disc space-y-3 pl-5 marker:text-black/35">
@@ -2561,11 +2564,11 @@ function PrivacyPolicyContent() {
       </LegalSection>
 
       <LegalSection id="support-access" title="6. Support access (view as) and transparency">
-        <p>{t("John CRM support staff may, with a stated reason, access your workspace in a")}{' '}<strong className="text-black">{t("read only \"view as\" mode")}</strong>{' '}{t("to troubleshoot issues. Safeguards:")}</p>
+        <p>{t("JOHN CRM support staff may, with a stated reason, access your workspace in a")}{' '}<strong className="text-black">{t("read only \"view as\" mode")}</strong>{' '}{t("to troubleshoot issues. Safeguards:")}</p>
         <ul className="list-disc space-y-3 pl-5 marker:text-black/35">
           <li>{t("Your organization can")}{' '}<strong className="text-black">{t("disable support access")}</strong>{' '}{t("at any time in its settings; when disabled, new support sessions cannot start.")}</li>
           <li>{t("View as sessions are read only (no changes can be made), time limited (maximum 30 minutes), and every session is recorded in an append only audit log.")}</li>
-          <li>{t("Your organization's administrators can see a log of John CRM staff access to your organization.")}</li>
+          <li>{t("Your organization's administrators can see a log of JOHN CRM staff access to your organization.")}</li>
         </ul>
       </LegalSection>
 
@@ -2675,14 +2678,14 @@ function TermsOfServiceContent() {
   return (
     <>
       <LegalSection id="the-service" title="1. The Service">
-        <p>{t("These Terms of Service (\"")}<strong>{t("Terms")}</strong>{t("\") govern access to and use of the John CRM platform and related services (the \"")}<strong>{t("Service")}</strong>{t("\"), operated by")}{' '}{LEGAL_COMPANY}{t(' ("')}<strong>John CRM</strong>{t('", "')}<strong>{t("we")}</strong>{t('", "')}<strong>{t("us")}</strong>{t("\"). By creating an account, accepting an invitation, or using the Service, you agree to these Terms. If you use the Service on behalf of an organization, you represent that you have authority to bind that organization, and \"")}<strong>{t("Customer")}</strong>{t("\" or \"")}<strong>{t("you")}</strong>{t("\" refers to that organization.")}</p>
-        <p>{t("John CRM is a retail focused AI assistant chatbot that can help you close deals. It includes client management, multi channel messaging (WhatsApp, Facebook Messenger, Instagram, and an embeddable website chat widget), AI assisted message classification and reply drafting, document storage and AI powered document retrieval, meeting scheduling, and reporting.")}</p>
+        <p>{t("These Terms of Service (\"")}<strong>{t("Terms")}</strong>{t("\") govern access to and use of the JOHN CRM platform and related services (the \"")}<strong>{t("Service")}</strong>{t("\"), operated by")}{' '}{LEGAL_COMPANY}{t(' ("')}<strong>JOHN CRM</strong>{t('", "')}<strong>{t("we")}</strong>{t('", "')}<strong>{t("us")}</strong>{t("\"). By creating an account, accepting an invitation, or using the Service, you agree to these Terms. If you use the Service on behalf of an organization, you represent that you have authority to bind that organization, and \"")}<strong>{t("Customer")}</strong>{t("\" or \"")}<strong>{t("you")}</strong>{t("\" refers to that organization.")}</p>
+        <p>{t("JOHN CRM is a retail focused AI assistant chatbot that can help you close deals. It includes client management, multi channel messaging (WhatsApp, Facebook Messenger, Instagram, and an embeddable website chat widget), AI assisted message classification and reply drafting, document storage and AI powered document retrieval, meeting scheduling, and reporting.")}</p>
         <p>{t("We may improve, add, or remove features of the Service over time. We will not materially reduce the core functionality of the Service during a paid subscription term without notice.")}</p>
       </LegalSection>
 
       <LegalSection id="accounts" title="2. Accounts and access">
         <ul className="list-disc space-y-3 pl-5 marker:text-black/35">
-          <li><strong className="text-black">{t("Invitation based provisioning.")}</strong>{' '}{t("Accounts are currently created by invitation from an organization administrator or by John CRM. You must provide accurate information and keep your credentials secure. You are responsible for all activity under your account.")}</li>
+          <li><strong className="text-black">{t("Invitation based provisioning.")}</strong>{' '}{t("Accounts are currently created by invitation from an organization administrator or by JOHN CRM. You must provide accurate information and keep your credentials secure. You are responsible for all activity under your account.")}</li>
           <li><strong className="text-black">{t("Roles.")}</strong>{' '}{t("Organization owners and administrators control membership, roles, and permissions within their organization, and are responsible for the actions of their members.")}</li>
           <li><strong className="text-black">{t("Eligibility.")}</strong>{' '}{t("The Service is for business use by users aged 18 or over. You may not use the Service if you are barred from doing so under applicable law.")}</li>
           <li><strong className="text-black">{t("Security.")}</strong>{' '}{t("Notify us promptly at")}{' '}<a className="underline decoration-black/20 underline-offset-4 hover:text-black" href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a>{' '}{t("if you suspect unauthorized access to your account.")}</li>
@@ -2693,7 +2696,7 @@ function TermsOfServiceContent() {
         <ul className="list-disc space-y-3 pl-5 marker:text-black/35">
           <li><strong className="text-black">{t("Your content, your responsibility.")}</strong>{' '}{t("\"Customer Content\" means data you or your users submit to or route through the Service, including client records, messages, and uploaded documents. You retain all rights to Customer Content. You grant us a limited license to host, process, transmit, and display Customer Content solely to provide and support the Service.")}</li>
           <li><strong className="text-black">{t("Lawful basis and consent.")}</strong>{' '}{t("You are solely responsible for ensuring you have the legal right, including any required notices and consents from your clients, to collect, store, and message the contacts you manage in the Service, and to process their data through the AI and messaging features you enable.")}</li>
-          <li><strong className="text-black">{t("Privacy.")}</strong>{' '}{t("Our processing of personal data is described in the")}{' '}<a className="underline decoration-black/20 underline-offset-4 hover:text-black" href="/privacy-policy">{t("John CRM Privacy Policy")}</a>{t(", which forms part of these Terms.")}</li>
+          <li><strong className="text-black">{t("Privacy.")}</strong>{' '}{t("Our processing of personal data is described in the")}{' '}<a className="underline decoration-black/20 underline-offset-4 hover:text-black" href="/privacy-policy">{t("JOHN CRM Privacy Policy")}</a>{t(", which forms part of these Terms.")}</li>
           <li><strong className="text-black">{t("Regulated professionals.")}</strong>{' '}{t("If you are subject to professional or regulatory obligations, you are responsible for ensuring your use of the Service, including AI generated communications, complies with those obligations.")}</li>
         </ul>
       </LegalSection>

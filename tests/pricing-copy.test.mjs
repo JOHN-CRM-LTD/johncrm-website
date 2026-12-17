@@ -33,7 +33,7 @@ test('every plan states its token limits in every language', () => {
 
 test('plan features match the four-tier entitlement matrix in every language', () => {
   const current = [
-    'WebChat and WhatsApp Business', 'WebChat 和 WhatsApp Business', 'WebChat 及 WhatsApp Business',
+    'WebChat for your website', '网站在线聊天（WebChat）', '網站即時聊天（WebChat）',
     'Choose Standard or Airbnb', '可选标准或 Airbnb 民宿工作区', '可選標準或 Airbnb 民宿工作區',
     'Up to 5 team seats & 2 GB workspace storage', '最多 5 个团队席位与 2 GB 工作区存储空间', '最多 5 個團隊席位與 2 GB 工作區儲存空間',
     'All messaging channels: WhatsApp Business API, Messenger, Instagram & WebChat', '全消息渠道：WhatsApp Business API、Messenger、Instagram 与 WebChat', '全訊息渠道：WhatsApp Business API、Messenger、Instagram 與 WebChat',
@@ -56,6 +56,19 @@ test('plan features match the four-tier entitlement matrix in every language', (
   for (const feature of removed) {
     assert.ok(!appSource.includes(feature), feature);
   }
+});
+
+test('Starter only offers WhatsApp Business and Plus adds WebChat in each language', () => {
+  const cards = (key) => [...appSource.matchAll(new RegExp(`priceKey: '${key}',([\\s\\S]*?)tokenNote:`, 'g'))].map(match => match[1]);
+  const starter = cards('starter');
+  const plus = cards('plus');
+  assert.equal(starter.length, 3);
+  assert.equal(plus.length, 3);
+  for (const card of starter) {
+    assert.match(card, /'WhatsApp Business'/);
+    assert.doesNotMatch(card, /web ?chat|网站聊天|網站聊天|Messenger|Instagram/i);
+  }
+  for (const card of plus) assert.match(card, /WebChat/);
 });
 
 test('WeChat stays out of the marketing copy', () => {

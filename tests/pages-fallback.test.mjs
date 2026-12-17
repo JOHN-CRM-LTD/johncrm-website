@@ -47,11 +47,38 @@ test('production build emits a GitHub Pages fallback for deep links', async () =
   assert.equal(schema.email, 'info@hkboss.com.hk');
   assert.equal(schema.telephone, '+85224852033');
 
-  for (const [slug, heading] of [['john-crm', 'John CRM'], ['custom-website', 'Custom Website'], ['airbnb', 'Airbnb'], ['kitchens', 'Kitchens']]) {
+  const services = [
+    ['john-crm', 'JOHN CRM'],
+    ['custom-website', 'Custom Website'],
+    ['airbnb', 'Airbnb'],
+    ['kitchens', 'Kitchens'],
+  ];
+  for (const [index, [slug, heading]] of services.entries()) {
     const url = 'https://www.johncrm.com/services/' + slug + '/';
     assert.ok(urls.includes(url), url);
     const html = await readFile(new URL('../dist/services/' + slug + '/index.html', import.meta.url), 'utf8');
-    assert.ok(html.includes('<title>' + heading + ' · JOHN CRM</title>'));
+    const title = slug === 'john-crm' ? heading : heading + ' · JOHN CRM';
+    assert.ok(html.includes('<title>' + title + '</title>'));
+    assert.doesNotMatch(html, /John CRM/);
+    assert.ok(html.includes('EXPLORE JOHN CRM'));
+    assert.ok(html.includes('AI answers guests while you’re away'));
+    assert.ok(html.includes('AI menu help and self-service ordering'));
+
+    const [nextSlug, nextName] = services[(index + 1) % services.length];
+    const next = html.match(/<a [^>]*class="sv-next"[^>]*>.*?<\/a>/s)?.[0] ?? '';
+    assert.ok(next.includes(`href="/services/${nextSlug}/"`));
+    assert.ok(next.includes('NEXT SERVICE'));
+    assert.ok(next.includes(`<span class="sr-only">${nextName.toUpperCase()}</span>`));
+    assert.match(next, /<svg [^>]*class="sv-next-name"[^>]*aria-hidden="true"/);
+    const letters = [...next.matchAll(/<g fill="none">(.*?)<\/g>/gs)];
+    assert.equal(letters.length, nextName.replaceAll(' ', '').length);
+    const strokes = letters.flatMap(([, letter]) => [...letter.matchAll(/<path d="([^"]+)" pathLength="1"/g)]);
+    for (const [i, char] of [...nextName.toUpperCase().replaceAll(' ', '')].entries()) {
+      const count = (letters[i][1].match(/pathLength="1"/g) ?? []).length;
+      assert.ok(count >= (/[ABDOPQR]/.test(char) ? 2 : 1), `trace the outline and counters of ${char}`);
+    }
+    assert.ok(strokes.every(([, d]) => /^M[^M]+Z$/.test(d)), 'one closed contour per stroke');
+    assert.ok(next.includes(`d="${strokes.map(([, d]) => d).join('')}"`), 'hover fill must match every outline');
     assert.match(html, /<h1[^>]*>/);
     assert.ok(html.includes('href="/services/' + slug + '/"'));
     for (const link of ['/product/john-ai','/product/automations','/product/integrations','/webchat/']) {

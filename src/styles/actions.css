@@ -52,7 +52,7 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   :is(a, button):not(:disabled, [aria-disabled="true"]):hover
     > :is(.lucide-arrow-right, .lucide-arrow-up-right, .lucide-arrow-left, .lucide-arrow-down, .lucide-chevron-right, .action-arrow):not(.journey-arrow),
-  :is(.sv-guide, .sv-next):hover > strong > svg {
+  .sv-guide:hover > strong > .lucide-chevron-right {
     animation: action-nudge 400ms ease-in-out;
   }
   .lucide-arrow-left { --arrow-x: -3px; }

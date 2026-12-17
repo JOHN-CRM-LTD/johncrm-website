@@ -271,9 +271,9 @@ export function Website() {
               <b>{t('One payment after approval.', '审核通过后一次付款。', '審批通過後一次付款。')}</b>
               <p>
                 {t(
-                  '14 days of free John CRM Starter website chat from delivery. No automatic charge.',
-                  '交付起免费使用 14 天 John CRM 入门版网站聊天，不会自动扣费。',
-                  '交付起免費使用 14 天 John CRM 入門版網站聊天，不會自動扣費。',
+                  'Your 14-day WebChat trial starts at delivery. Choose Plus or higher to keep WebChat. No automatic charge.',
+                  '交付后可免费试用 WebChat 14 天，不会自动扣费。如需继续使用，请选择 Plus 或更高方案。',
+                  '交付後可免費試用 WebChat 14 天，不會自動扣費。如需繼續使用，請選擇 Plus 或以上計劃。',
                 )}
               </p>
               <small>
@@ -310,9 +310,9 @@ export function Website() {
               <>
                 <p>
                   {t(
-                    'Tell us how to reach you. Use an email that is new to John CRM.',
-                    '请留下联系方式，使用未注册 John CRM 的邮箱。',
-                    '請留下聯絡資料，使用未註冊 John CRM 的電郵地址。',
+                    'Tell us how to reach you. Use an email that is new to JOHN CRM.',
+                    '请留下联系方式，使用未注册 JOHN CRM 的邮箱。',
+                    '請留下聯絡資料，使用未註冊 JOHN CRM 的電郵地址。',
                   )}
                 </p>
                 <label>

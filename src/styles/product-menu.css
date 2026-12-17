@@ -18,13 +18,13 @@
 .site-header .product-menu--mobile .product-menu__trigger { width: 100%; justify-content: space-between; padding: 16px 0; font-size: 16px; }
 .product-menu--mobile .product-menu__bridge { position: static; padding: 0; }
 .product-menu--mobile .product-menu__panel { width: 100%; border: 0; padding: 16px 0; box-shadow: none; background: transparent; }
-.landing-site .site-header .product-menu--mobile .product-menu__panel a { padding: 12px 8px; font-size: 13px; }
+#mobile-navigation .product-menu__panel a { padding: 12px 8px; font-size: 14px; }
 .product-menu--mobile .product-menu__panel small { display: none; }
-.product-menu--mobile .product-menu__heading { margin-left: 8px; }
+.product-menu--mobile .product-menu__heading { margin-inline: 8px 2px; text-wrap: balance; }
 .site-header .product-menu:not(.product-menu--mobile) .product-menu__panel { width: 515px; }
 .product-menu--mobile .product-menu__panel { grid-template-columns: 1.08fr 1fr; }
 @media (max-width: 420px) {
-  .landing-site .site-header .product-menu--mobile .product-menu__panel a { padding: 13px 3px; gap: 6px; font-size: 12px; }
+  #mobile-navigation .product-menu__panel a { padding: 13px 3px; gap: 6px; font-size: clamp(13px, 4vw, 14px); }
   .product-menu--mobile .product-menu__heading { font-size: 10px; margin-left: 3px; letter-spacing: 0; }
   .product-menu--mobile .product-menu__panel svg { width: 16px; }
 }

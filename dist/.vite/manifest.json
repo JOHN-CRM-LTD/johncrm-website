@@ -3,12 +3,8 @@
     "file": "assets/jsx-runtime-BFgTn5GK.js",
     "name": "jsx-runtime"
   },
-  "_main-BhckotND.css": {
-    "file": "assets/main-BhckotND.css",
-    "src": "_main-BhckotND.css"
-  },
-  "_main-DdG7y6x-.js": {
-    "file": "assets/main-DdG7y6x-.js",
+  "_main-M9Bje9-L.js": {
+    "file": "assets/main-M9Bje9-L.js",
     "name": "main",
     "imports": [
       "_jsx-runtime-BFgTn5GK.js",
@@ -20,7 +16,7 @@
       "src/app/docs/DocsPage.tsx"
     ],
     "css": [
-      "assets/main-BhckotND.css"
+      "assets/main-dZI4bi3w.css"
     ],
     "assets": [
       "assets/johncrm-D2uUNfXs.svg",
@@ -32,6 +28,10 @@
       "assets/seaside-stay-Bfj_0Qkc.webp",
       "assets/showroom-suv-DR5g3ND_.webp"
     ]
+  },
+  "_main-dZI4bi3w.css": {
+    "file": "assets/main-dZI4bi3w.css",
+    "src": "_main-dZI4bi3w.css"
   },
   "_plus-CKfek_fv.js": {
     "file": "assets/plus-CKfek_fv.js",
@@ -55,13 +55,13 @@
     ]
   },
   "src/app/components/IndustryPage.tsx": {
-    "file": "assets/IndustryPage-CzNuG0qW.js",
+    "file": "assets/IndustryPage-CaQH8wGb.js",
     "name": "IndustryPage",
     "src": "src/app/components/IndustryPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BFgTn5GK.js",
-      "_main-DdG7y6x-.js",
+      "_main-M9Bje9-L.js",
       "_shield-check-D2i2ugFg.js",
       "_users-UAunQGMb.js"
     ],
@@ -76,13 +76,13 @@
     ]
   },
   "src/app/docs/DocsPage.tsx": {
-    "file": "assets/DocsPage-Drs8NZMr.js",
+    "file": "assets/DocsPage-C4kCRaWJ.js",
     "name": "DocsPage",
     "src": "src/app/docs/DocsPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BFgTn5GK.js",
-      "_main-DdG7y6x-.js",
+      "_main-M9Bje9-L.js",
       "_shield-check-D2i2ugFg.js",
       "_plus-CKfek_fv.js",
       "_users-UAunQGMb.js"
@@ -92,17 +92,17 @@
     ]
   },
   "src/app/services/ServicePage.tsx": {
-    "file": "assets/ServicePage-Bj4wKlgr.js",
+    "file": "assets/ServicePage-BHsUTFXp.js",
     "name": "ServicePage",
     "src": "src/app/services/ServicePage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BFgTn5GK.js",
-      "_main-DdG7y6x-.js",
+      "_main-M9Bje9-L.js",
       "_plus-CKfek_fv.js"
     ],
     "css": [
-      "assets/ServicePage-LUoC96T0.css"
+      "assets/ServicePage-BzzG4UKd.css"
     ]
   },
   "src/assets/crm-ai-content.png": {

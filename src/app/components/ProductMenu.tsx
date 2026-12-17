@@ -124,7 +124,7 @@ export default function ProductMenu({
             ))}
           </div>
           <div className="product-menu__channels">
-            <p className="product-menu__heading">{t('Explore John CRM', '探索 John CRM', '探索 John CRM')}</p>
+            <p className="product-menu__heading">{t('EXPLORE JOHN CRM', '探索 JOHN CRM', '探索 JOHN CRM')}</p>
             {PRODUCTS.map(({ slug, icon: Icon }, index) => (
               <a key={slug} href={`/product/${slug}`}>
                 <Icon size={18} strokeWidth={1.6} aria-hidden="true" />

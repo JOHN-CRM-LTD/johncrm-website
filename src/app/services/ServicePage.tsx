@@ -1,7 +1,8 @@
-import { useContext, useEffect, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowDownRight, ArrowUpRight, Check, ChevronRight, Minus, Plus } from 'lucide-react';
 import { LANGUAGE_TAGS, LanguageContext } from '../translations/language';
-import { SERVICES, languages, type ServiceSlug } from './catalog';
+import { SERVICES, languages, serviceTitle, type ServiceSlug } from './catalog';
+import outlines from './service-outlines.json';
 import { Action, Photo, crmOrigin, useScenes, useWords, useGallerySwipe } from './presentation';
 import { Website } from './Website';
 import '../../styles/services.css';
@@ -66,9 +67,9 @@ function CRM() {
     <>
       <section className="sv-hero sv-crm" data-scene>
         <Photo name="refract" className="sv-back" eager />
-        <h1>John CRM</h1>
+        <h1>JOHN CRM</h1>
         <div className="sv-glass" aria-hidden="true">
-          <span>John CRM</span>
+          <span>JOHN CRM</span>
         </div>
         <div className="sv-intro">
           <p>{t('Bring AI to the systems you already use.', '让现有系统用上 AI。', '為現有系統加入 AI。')}</p>
@@ -144,9 +145,9 @@ function CRM() {
           </h2>
           <p>
             {t(
-              'Reply in WebChat and WhatsApp Business. Pro adds Instagram and Messenger. Keep email addresses and SMS numbers on each customer record. Ask Sales about voice for Enterprise.',
-              '使用 WebChat 和 WhatsApp Business 回复客户。专业版还包括 Instagram 和 Messenger。客户档案可保存邮箱及短信号码。企业版语音服务请联系销售团队。',
-              '透過 WebChat 和 WhatsApp Business 回覆客戶。專業版亦支援 Instagram 及 Messenger。客戶檔案可保存電郵地址及短訊號碼。企業版語音服務請聯絡銷售團隊。',
+              'Starter includes WhatsApp Business. Plus adds WebChat, and Pro adds Instagram and Messenger. Keep email addresses and SMS numbers on each customer record. Ask Sales about voice for Enterprise.',
+              'Starter 支持 WhatsApp Business，Plus 增加 WebChat，Pro 还支持 Instagram 和 Messenger。客户档案可保存邮箱及短信号码。企业版语音服务请联系销售团队。',
+              'Starter 支援 WhatsApp Business，Plus 加入 WebChat，Pro 亦支援 Instagram 及 Messenger。客戶檔案可保存電郵地址及短訊號碼。企業版語音服務請聯絡銷售團隊。',
             )}
           </p>
           <Action href="/webchat/" light>
@@ -282,9 +283,9 @@ function Stays() {
         ))}
         <small>
           {t(
-            'Hospitality is included in both John CRM plans. Complete setup, then pay securely with Stripe.',
-            '两种 John CRM 方案均包含民宿管理。完成设置后，通过 Stripe 安全付款。',
-            '兩種 John CRM 方案均包含民宿管理。完成設定後，透過 Stripe 安全付款。',
+            'Hospitality is included in both JOHN CRM plans. Complete setup, then pay securely with Stripe.',
+            '两种 JOHN CRM 方案均包含民宿管理。完成设置后，通过 Stripe 安全付款。',
+            '兩種 JOHN CRM 方案均包含民宿管理。完成設定後，透過 Stripe 安全付款。',
           )}
         </small>
       </section>
@@ -365,6 +366,78 @@ function Kitchens() {
   );
 }
 
+function NextServiceName({ name }: { name: keyof typeof outlines }) {
+  const ref = useRef<SVGSVGElement>(null);
+  const { width, letters } = outlines[name];
+  // Stagger by distance across the word, including spaces. Cap the wait for long names.
+  const msPerUnit = Math.min(0.23, 1120 / width);
+  useEffect(() => {
+    const svg = ref.current!;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches || !('IntersectionObserver' in window)) return;
+
+    // Leave the complete outline visible in static HTML and after the first entrance.
+    svg.dataset.trace = 'waiting';
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio < 0.5) return;
+        observer.disconnect();
+        svg.dataset.trace = 'drawing';
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(svg);
+    const finish = () => {
+      observer.disconnect();
+      delete svg.dataset.trace;
+    };
+    motion.addEventListener('change', finish, { once: true });
+    return () => {
+      motion.removeEventListener('change', finish);
+      finish();
+    };
+  }, [name]);
+
+  return (
+    <>
+      <span className="sr-only">{name.toUpperCase()}</span>
+      <svg
+        ref={ref}
+        className="sv-next-name"
+        aria-hidden="true"
+        viewBox={`0 0 ${width} 1000`}
+        width={`${width / 1000}em`}
+        height="1em"
+        onAnimationEnd={({ target, currentTarget }) => {
+          if (target === currentTarget.lastElementChild?.firstElementChild) delete currentTarget.dataset.trace;
+        }}
+      >
+        {/* The solid uses the same coordinates as the individual strokes, including holes. */}
+        <path d={letters.flatMap(({ contours }) => contours).join('')} fillRule="evenodd" stroke="none" />
+        {letters.map(({ x, contours }) => (
+          <g key={x} fill="none">
+            {contours.map((d, i) => {
+              // Let the main contour lead. Smaller details finish just before it closes.
+              const lag = i === 0 ? 0 : Math.round(180 + (240 * i) / contours.length);
+              return (
+                <path
+                  key={i}
+                  d={d}
+                  pathLength={1}
+                  style={{
+                    animationDelay: `${Math.round(x * msPerUnit) + lag}ms`,
+                    animationDuration: `${i === 0 ? 1000 : 900 - lag}ms`,
+                  }}
+                />
+              );
+            })}
+          </g>
+        ))}
+      </svg>
+    </>
+  );
+}
+
 export default function ServicePage({ service }: { service: ServiceSlug }) {
   const language = useContext(LanguageContext);
   const ref = useScenes();
@@ -373,7 +446,7 @@ export default function ServicePage({ service }: { service: ServiceSlug }) {
   const next = SERVICES[(index + 1) % SERVICES.length];
   const name = SERVICES[index].names[languages[language]];
   useEffect(() => {
-    document.title = name + ' · JOHN CRM';
+    document.title = serviceTitle(name);
   }, [name]);
   useEffect(() => {
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
@@ -389,12 +462,13 @@ export default function ServicePage({ service }: { service: ServiceSlug }) {
       ) : (
         <Kitchens />
       )}
-      <a href={'/services/' + next.slug + '/'} className="sv-next" data-scene>
+      <a href={'/services/' + next.slug + '/'} className="sv-next">
         <span>
-          {t('Next service', '下一个服务', '下一項服務')} <ArrowDownRight />
+          {t('NEXT SERVICE', '下一个服务', '下一項服務')} <ArrowDownRight aria-hidden="true" />
         </span>
         <strong>
-          {next.names[languages[language]]} <ArrowUpRight />
+          <NextServiceName name={next.names[languages[language]]} />
+          <ArrowUpRight aria-hidden="true" />
         </strong>
       </a>
     </main>
