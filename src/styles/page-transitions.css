@@ -4,6 +4,19 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Filter the root so fixed navigation and the content move into focus together. */
+  html[data-page-blur='pending'] {
+    filter: blur(12px);
+  }
+
+  html[data-page-blur='leaving'] {
+    animation: page-focus 120ms ease-in reverse both;
+  }
+
+  html[data-page-blur='revealing'] {
+    animation: page-focus 420ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+
   .landing-site > .site-header {
     view-transition-name: site-header;
   }
@@ -27,6 +40,11 @@
   ::view-transition-new(site-header) {
     animation-duration: 240ms;
   }
+}
+
+@keyframes page-focus {
+  from { filter: blur(12px); }
+  to { filter: blur(0); }
 }
 
 @keyframes page-leave {

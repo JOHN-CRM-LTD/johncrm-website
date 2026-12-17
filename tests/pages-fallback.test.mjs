@@ -47,6 +47,14 @@ test('production build emits a GitHub Pages fallback for deep links', async () =
   assert.equal(schema.email, 'info@hkboss.com.hk');
   assert.equal(schema.telephone, '+85224852033');
 
+  const manifest = JSON.parse(await readFile(new URL('../dist/.vite/manifest.json', import.meta.url), 'utf8'));
+  function checkBlurPage(html, entry) {
+    const page = manifest[entry];
+    assert.ok(html.includes(`rel="modulepreload" href="/${page.file}"`), 'preload the matching page bundle');
+    for (const style of page.css) assert.ok(html.includes(`href="/${style}"`), 'include page CSS before the first paint');
+    assert.match(html, /<main\b[^>]*>[\s\S]*?<h1\b[^>]*>[\s\S]+?<\/h1>/, 'render real content while the page bundle loads');
+    assert.doesNotMatch(html, /(?:src|href)="\/src\/|Loading industry story|正在加载行业案例|正在載入行業案例/);
+  }
   const services = [
     ['john-crm', 'JOHN CRM'],
     ['custom-website', 'Custom Website'],
@@ -57,6 +65,7 @@ test('production build emits a GitHub Pages fallback for deep links', async () =
     const url = 'https://www.johncrm.com/services/' + slug + '/';
     assert.ok(urls.includes(url), url);
     const html = await readFile(new URL('../dist/services/' + slug + '/index.html', import.meta.url), 'utf8');
+    checkBlurPage(html, 'src/app/services/ServicePage.tsx');
     const title = slug === 'john-crm' ? heading : heading + ' · JOHN CRM';
     assert.ok(html.includes('<title>' + title + '</title>'));
     assert.doesNotMatch(html, /John CRM/);
@@ -70,6 +79,13 @@ test('production build emits a GitHub Pages fallback for deep links', async () =
     assert.ok(next.includes('NEXT SERVICE'));
     assert.ok(next.includes(`<span class="sr-only">${nextName.toUpperCase()}</span>`));
     assert.match(next, /<svg [^>]*class="sv-next-name"[^>]*aria-hidden="true"/);
+    const titleHeight = next.match(/class="sv-next-name"[^>]*viewBox="0 \d+ \d+ (\d+)"/)?.[1];
+    assert.ok(titleHeight, 'the viewBox must fit the visible lettering');
+    const arrow = next.match(/<svg [^>]*class="sv-next-arrow".*?<\/svg>/s)?.[0] ?? '';
+    assert.ok(arrow.includes(`viewBox="0 0 ${titleHeight} ${titleHeight}"`), 'arrow must match the letter height');
+    const [hitArea, mark] = [...arrow.matchAll(/<path d="([^"]+)"/g)];
+    assert.ok(hitArea && mark);
+    assert.equal(hitArea[1], mark[1], 'the stationary target follows the shape of the resting arrow');
     const letters = [...next.matchAll(/<g fill="none">(.*?)<\/g>/gs)];
     assert.equal(letters.length, nextName.replaceAll(' ', '').length);
     const strokes = letters.flatMap(([, letter]) => [...letter.matchAll(/<path d="([^"]+)" pathLength="1"/g)]);
@@ -88,7 +104,6 @@ test('production build emits a GitHub Pages fallback for deep links', async () =
     if (slug === 'kitchens') assert.match(html, /Enterprise only in Australia and Hong Kong/);
     if (slug === 'airbnb') assert.match(html, /profile=hospitality&amp;plan=plus&amp;interval=month/);
   }
-  const manifest = JSON.parse(await readFile(new URL('../dist/.vite/manifest.json', import.meta.url), 'utf8'));
   const welcome = await readFile(new URL('../dist/webchat/index.html', import.meta.url), 'utf8');
   assert.match(welcome, /<title>WebChat · JOHN CRM<\/title>/);
   assert.ok(urls.includes('https://www.johncrm.com/webchat/'));
@@ -139,6 +154,9 @@ test('production build emits a GitHub Pages fallback for deep links', async () =
     ['education', 'Education', 'payment updates'],
   ]) {
     const html = await readFile(new URL(`../dist/industries/${slug}/index.html`, import.meta.url), 'utf8');
+    checkBlurPage(html, 'src/app/components/IndustryPage.tsx');
+    assert.ok(html.includes(`class="industry-cinema" src="/${manifest[`src/assets/industries/${slug}.webp`].file}"`));
+    assert.ok(html.includes(`href="/industries/${slug}/"`), 'links must open the static directory index');
     assert.ok(html.includes(`<title>${title} · JOHN CRM</title>`), `${slug} must have a dedicated page title`);
     assert.ok(html.includes(topic), `${slug} must have its own search description`);
     assert.match(html, /<script\b[^>]*type="module"[^>]*src="\/assets\//,

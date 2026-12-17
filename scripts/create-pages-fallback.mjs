@@ -34,19 +34,7 @@ const server = await createServer({
 });
 
 try {
-  const { INDUSTRIES } = await server.ssrLoadModule('/src/app/industries/catalog.ts');
-  const { INDUSTRY_CONTENT } = await server.ssrLoadModule('/src/app/industries/content.ts');
-  // Emit real industry routes so shared links and refreshes return HTTP 200.
-  for (const { slug, name } of INDUSTRIES) {
-    const directory = resolve(distDirectory, 'industries', slug);
-    const description = INDUSTRY_CONTENT[slug].description.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
-    const html = productTemplate
-      .replace(/<title>.*?<\/title>/, `<title>${name} · JOHN CRM</title>`)
-      .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${description}" />`);
-    await mkdir(directory, { recursive: true });
-    await writeFile(resolve(directory, 'index.html'), html);
-  }
-  const { PrivacyPolicyPage, TermsOfServicePage, DocumentationShell, WebchatPage } = await server.ssrLoadModule('/src/app/App.tsx');
+  const { PrivacyPolicyPage, TermsOfServicePage, DocumentationShell, WebchatPage, getBlurPageLoader } = await server.ssrLoadModule('/src/app/App.tsx');
   const { default: logoUrl } = await server.ssrLoadModule('/src/assets/johncrm.svg');
   const template = await readFile(resolve(distDirectory, 'index.html'), 'utf8');
   for (const [path, title, Component] of [
@@ -82,38 +70,48 @@ try {
 
   const docsEntry = Object.keys(manifest).find(key => key === 'src/app/docs/DocsPage.tsx' || manifest[key].src === 'src/app/docs/DocsPage.tsx');
   if (!docsEntry) throw new Error('The production manifest is missing the documentation bundle.');
-  const docsStyles = new Set();
-  const visited = new Set();
-  function collectStyles(key) {
-    if (visited.has(key)) return;
-    visited.add(key);
-    const entry = manifest[key];
-    for (const dependency of entry.imports ?? []) collectStyles(dependency);
-    for (const stylesheet of entry.css ?? []) docsStyles.add(`/${stylesheet}`);
+  function stylesFor(page) {
+    const styles = new Set();
+    const visited = new Set();
+    function collectStyles(key) {
+      if (visited.has(key)) return;
+      visited.add(key);
+      const entry = manifest[key];
+      for (const dependency of entry.imports ?? []) collectStyles(dependency);
+      for (const stylesheet of entry.css ?? []) styles.add(`/${stylesheet}`);
+    }
+    collectStyles(page);
+    return [...styles].filter(href => !template.includes(`href="${href}"`))
+      .map(href => `<link rel="stylesheet" href="${href}" />`).join('\n    ');
   }
-  collectStyles(docsEntry);
-  const styleLinks = [...docsStyles].filter(href => !template.includes(`href="${href}"`))
-    .map(href => `<link rel="stylesheet" href="${href}" />`).join('\n    ');
+  const styleLinks = stylesFor(docsEntry);
   const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-  // Service links and their editorial layouts work on a direct static request.
-  const { SERVICES, serviceTitle } = await server.ssrLoadModule('/src/app/services/catalog.ts');
-  const { default: ServicePage } = await server.ssrLoadModule('/src/app/services/ServicePage.tsx');
-  docsStyles.clear();
-  visited.clear();
-  collectStyles('src/app/services/ServicePage.tsx');
-  const serviceStyles = [...docsStyles].filter(href => !template.includes(`href="${href}"`))
-    .map(href => `<link rel="stylesheet" href="${href}" />`).join('\n    ');
-  for (const { slug, names, description } of SERVICES) {
-    const markup = renderToStaticMarkup(createElement(DocumentationShell, null, createElement(ServicePage, { service: slug })))
+
+  // Paint the destination behind the blur while the browser loads its page module.
+  async function writeBlurPage(path, title, description, entry, image) {
+    const load = getBlurPageLoader('/' + path);
+    let markup = renderToStaticMarkup(await load())
       .replaceAll(logoUrl, '/' + manifest['src/assets/johncrm.svg'].file);
+    if (image) markup = markup.replaceAll(image, '/' + manifest[image.slice(1)].file);
+    const links = [stylesFor(entry), `<link rel="modulepreload" href="/${manifest[entry].file}" />`];
     const html = template
-      .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(serviceTitle(names[0]))}</title>`)
+      .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
       .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeHtml(description)}" />`)
-      .replace('</head>', `    ${serviceStyles}\n    <link rel="preload" href="/services/inter-v20-latin.woff2" as="font" type="font/woff2" crossorigin />\n  </head>`)
+      .replace('</head>', `  ${links.join('\n    ')}\n  </head>`)
       .replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`);
-    const directory = resolve(distDirectory, 'services', slug);
+    const directory = resolve(distDirectory, path);
     await mkdir(directory, { recursive: true });
     await writeFile(resolve(directory, 'index.html'), html);
+  }
+  const { INDUSTRIES } = await server.ssrLoadModule('/src/app/industries/catalog.ts');
+  const { INDUSTRY_CONTENT } = await server.ssrLoadModule('/src/app/industries/content.ts');
+  for (const { slug, name } of INDUSTRIES) {
+    const { description, image } = INDUSTRY_CONTENT[slug];
+    await writeBlurPage(`industries/${slug}`, `${name} · JOHN CRM`, description, 'src/app/components/IndustryPage.tsx', image);
+  }
+  const { SERVICES, serviceTitle } = await server.ssrLoadModule('/src/app/services/catalog.ts');
+  for (const { slug, names, description } of SERVICES) {
+    await writeBlurPage(`services/${slug}`, serviceTitle(names[0]), description, 'src/app/services/ServicePage.tsx');
   }
   const docsDirectory = resolve(distDirectory, 'docs');
   await mkdir(docsDirectory, { recursive: true });

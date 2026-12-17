@@ -38,10 +38,9 @@ import ProductStory from './components/ProductStory';
 import ProductMenu, { PRODUCTS, type ProductSlug } from './components/ProductMenu';
 import ProductPage from './components/ProductPage';
 import { SERVICES, wording } from './services/catalog';
-const ServicePage = lazy(() => import('./services/ServicePage'));
 import IndustriesMenu from './components/IndustriesMenu';
 import SupportMenu from './components/SupportMenu';
-import { INDUSTRIES, type IndustrySlug } from './industries/catalog';
+import { INDUSTRIES } from './industries/catalog';
 import LegalPageLayout, { type LegalPage } from './components/LegalPageLayout';
 import '../styles/product-landing.css';
 import WebchatWelcome from './components/WebchatWelcome';
@@ -59,7 +58,6 @@ import {
 } from '../lib/demo-slots';
 
 const heroAsciiWithoutBackgroundDots = heroAscii.replaceAll('.', ' ');
-const IndustryPage = lazy(() => import('./components/IndustryPage'));
 const DocsPage = lazy(() => import('./docs/DocsPage'));
 
 /* --------------------------------- contact --------------------------------- */
@@ -2907,7 +2905,7 @@ export function WebchatPage() {
   );
 }
 
-function LandingPage({ product, industry }: { product?: ProductSlug; industry?: IndustrySlug }) {
+function LandingPage({ product, industry }: { product?: ProductSlug; industry?: ReactNode }) {
   const { language, handleLanguageChange } = useSiteLanguage();
   const [currency, setCurrency] = useState<CurrencyCode>(detectInitialCurrency);
 
@@ -2929,7 +2927,7 @@ function LandingPage({ product, industry }: { product?: ProductSlug; industry?: 
         onLanguageChange={handleLanguageChange}
         productPage={Boolean(product || industry)}
       />
-      {industry ? <Suspense fallback={<main className="min-h-screen pt-40 text-center" role="status">{language === 'EN' ? 'Loading industry story…' : language === 'CN' ? '正在加载行业案例…' : '正在載入行業案例…'}</main>}><IndustryPage industry={industry} /></Suspense> : product ? <ProductPage product={product} /> : <main className="landing-main">
+      {industry ? industry : product ? <ProductPage product={product} /> : <main className="landing-main">
         <ProductStory language={language} />
         <div className="landing-details">
           <Pricing currency={currency} language={language} />
@@ -2971,19 +2969,29 @@ function DocumentationPage({ path }: { path: string }) {
   );
 }
 
+// Keep the static page on screen until its code and styles are ready to mount.
+// The build uses the same route and shell as the browser.
+export function getBlurPageLoader(pathname: string) {
+  const path = pathname.replace(/\/+$/, '').replace(/\/index\.html$/, '');
+  const service = SERVICES.find(({ slug }) => path === `/services/${slug}`);
+  if (service) return async () => {
+    const { default: ServicePage } = await import('./services/ServicePage');
+    return <DocumentationShell><ServicePage service={service.slug} /></DocumentationShell>;
+  };
+  const industry = INDUSTRIES.find(({ slug }) => path === `/industries/${slug}`);
+  if (industry) return async () => {
+    const { default: IndustryPage } = await import('./components/IndustryPage');
+    return <LandingPage industry={<IndustryPage industry={industry.slug} />} />;
+  };
+}
+
 export default function App() {
   const path = currentPath();
   if (path === '/webchat' || path === '/webchat/index.html') return <WebchatPage />;
   if (path === '/docs' || path.startsWith('/docs/')) return <DocumentationPage path={path} />;
   if (path === '/privacy-policy') return <PrivacyPolicyPage />;
   if (path === '/terms-of-service') return <TermsOfServicePage />;
-  const service = SERVICES.find(({ slug }) => path === `/services/${slug}` || path === `/services/${slug}/index.html`);
-  if (service) return <DocumentationShell><Suspense fallback={<main aria-busy="true" className="min-h-screen" />}>
-    <ServicePage service={service.slug} />
-  </Suspense></DocumentationShell>;
   const product = PRODUCTS.find(({ slug }) => path === `/product/${slug}`);
   if (product) return <LandingPage product={product.slug} />;
-  const industry = INDUSTRIES.find(({ slug }) => path === `/industries/${slug}`);
-  if (industry) return <LandingPage industry={industry.slug} />;
   return <LandingPage />;
 }

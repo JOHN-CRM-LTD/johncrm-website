@@ -1,15 +1,44 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { flushSync } from 'react-dom'
-import App from './app/App'
+import App, { getBlurPageLoader } from './app/App'
+import { installPageTransition } from './lib/pageTransition'
+import { installTransientScrollbars } from './lib/transient-scrollbars'
 import './styles/index.css'
 
-// Commit the initial view before the render-blocking entry script completes,
-// so a returning page's transition captures the content instead of an empty root.
-flushSync(() => {
-  ReactDOM.createRoot(document.getElementById('root')!).render(
-    <React.StrictMode>
-      <App />
-    </React.StrictMode>,
-  )
-})
+const disposeScrollbars = installTransientScrollbars()
+if (import.meta.hot) import.meta.hot.dispose(disposeScrollbars)
+
+const transition = installPageTransition(path => Boolean(getBlurPageLoader(path)))
+if (import.meta.hot) import.meta.hot.dispose(transition.dispose)
+
+function mount(page: React.ReactElement) {
+  const root = document.getElementById('root')!
+  // The static hero may already be mid-animation. Keep its timeline when
+  // React replaces it, so the heading and photo don't disappear and restart.
+  const heroAnimations = () =>
+    root.querySelector('.industry-hero, .sv-hero')?.getAnimations({ subtree: true }) ?? []
+  const started = heroAnimations()[0]?.startTime
+  flushSync(() => {
+    ReactDOM.createRoot(root).render(
+      <React.StrictMode>{page}</React.StrictMode>,
+    )
+  })
+  if (started != null) {
+    for (const animation of heroAnimations()) animation.startTime = started
+  }
+}
+
+const loadPage = getBlurPageLoader(location.pathname)
+if (loadPage) {
+  void loadPage().then(page => {
+    mount(page)
+    transition.ready()
+  }, error => {
+    // Keep the static document usable if the page bundle is unavailable.
+    transition.ready()
+    console.error('Could not load the interactive page', error)
+  })
+} else {
+  mount(<App />)
+}

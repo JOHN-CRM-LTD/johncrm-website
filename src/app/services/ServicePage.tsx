@@ -9,19 +9,31 @@ import '../../styles/services.css';
 
 type Chapter = [string, string, Parameters<typeof Photo>[0]['name'], string?];
 function Story({ title, chapters, children }: { title: string; chapters: Chapter[]; children?: ReactNode }) {
-  const [{ current, previous }, setPhoto] = useState({ current: 0, previous: 0 });
+  const [{ current, expanded }, setChapter] = useState({ current: 0, expanded: true });
+  const [loaded, setLoaded] = useState<Record<number, boolean>>({});
   const choose = (index: number) => {
-    if (index !== current) setPhoto({ current: index, previous: current });
+    setChapter((state) => ({ current: index, expanded: index !== state.current || !state.expanded }));
   };
   const gestures = useGallerySwipe((delta) => choose((current + delta + chapters.length) % chapters.length));
   const t = useWords();
   return (
     <section className="sv-story" data-scene id="explore">
       <figure className="sv-stack" {...gestures}>
-        <Photo name={chapters[previous][2]} sizes="(max-width: 767px) 100vw, 50vw" />
-        <div className="sv-stack-top" key={current}>
-          <Photo name={chapters[current][2]} sizes="(max-width: 767px) 100vw, 50vw" />
-        </div>
+        {/* Clipped images may never lazy-load. Load the rest when the first photo arrives. */}
+        {chapters.map(([, , photo], index) => (
+          <div
+            key={photo}
+            className="sv-stack-layer"
+            data-revealed={index === 0 || (index <= current && !!loaded[index])}
+            onLoad={() => setLoaded((ready) => ({ ...ready, [index]: true }))}
+          >
+            <Photo
+              name={photo}
+              eager={index > 0 && (loaded[0] || index === current)}
+              sizes="(max-width: 767px) 100vw, 50vw"
+            />
+          </div>
+        ))}
         <span aria-hidden="true">
           0{current + 1} / 0{chapters.length}
         </span>
@@ -29,14 +41,13 @@ function Story({ title, chapters, children }: { title: string; chapters: Chapter
       <div className="sv-chapters">
         <h2>{title}</h2>
         {chapters.map(([name, body, , href], index) => {
-          const active = current === index;
+          const active = expanded && current === index;
           return (
             <div key={index} className="sv-chapter">
               <button
                 type="button"
                 onClick={() => choose(index)}
                 aria-expanded={active}
-                aria-disabled={active}
                 aria-controls={'chapter' + index}
               >
                 <span>0{index + 1}</span>
@@ -366,9 +377,9 @@ function Kitchens() {
   );
 }
 
-function NextServiceName({ name }: { name: keyof typeof outlines }) {
+function NextServiceTitle({ name }: { name: keyof typeof outlines }) {
   const ref = useRef<SVGSVGElement>(null);
-  const { width, letters } = outlines[name];
+  const { width, top, height, arrow, letters } = outlines[name];
   // Stagger by distance across the word, including spaces. Cap the wait for long names.
   const msPerUnit = Math.min(0.23, 1120 / width);
   useEffect(() => {
@@ -405,9 +416,8 @@ function NextServiceName({ name }: { name: keyof typeof outlines }) {
         ref={ref}
         className="sv-next-name"
         aria-hidden="true"
-        viewBox={`0 0 ${width} 1000`}
+        viewBox={`0 ${top} ${width} ${height}`}
         width={`${width / 1000}em`}
-        height="1em"
         onAnimationEnd={({ target, currentTarget }) => {
           if (target === currentTarget.lastElementChild?.firstElementChild) delete currentTarget.dataset.trace;
         }}
@@ -433,6 +443,16 @@ function NextServiceName({ name }: { name: keyof typeof outlines }) {
             })}
           </g>
         ))}
+      </svg>
+      <svg
+        className="sv-next-arrow"
+        aria-hidden="true"
+        viewBox={`0 0 ${height} ${height}`}
+        width={`${height / 1000}em`}
+      >
+        {/* Keep the resting arrow clickable while the visible arrow moves. */}
+        <path d={arrow} fill="transparent" stroke="none" pointerEvents="fill" />
+        <path d={arrow} className="sv-next-arrow-mark" pointerEvents="visiblePainted" />
       </svg>
     </>
   );
@@ -462,13 +482,23 @@ export default function ServicePage({ service }: { service: ServiceSlug }) {
       ) : (
         <Kitchens />
       )}
-      <a href={'/services/' + next.slug + '/'} className="sv-next">
+      <a
+        href={'/services/' + next.slug + '/'}
+        className="sv-next"
+        onPointerDown={({ currentTarget, pointerType, clientX, clientY }) => {
+          // Mobile browsers can redirect taps in the gap to the nearest link.
+          const missed = pointerType === 'touch' && !currentTarget.contains(document.elementFromPoint(clientX, clientY));
+          currentTarget.toggleAttribute('data-missed', missed);
+        }}
+        onClick={(event) => {
+          if (event.detail && event.currentTarget.hasAttribute('data-missed')) event.preventDefault();
+        }}
+      >
         <span>
           {t('NEXT SERVICE', '下一个服务', '下一項服務')} <ArrowDownRight aria-hidden="true" />
         </span>
         <strong>
-          <NextServiceName name={next.names[languages[language]]} />
-          <ArrowUpRight aria-hidden="true" />
+          <NextServiceTitle name={next.names[languages[language]]} />
         </strong>
       </a>
     </main>

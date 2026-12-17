@@ -37,8 +37,8 @@ export default function ProductStory({ language }: { language: keyof typeof lang
       language: initialLanguage.current,
       onNavigate: (section) => transition.run(() => navigateTo(section)),
       onSectionTransition: transition.run,
-      // Share the scene tone without re-rendering React on every scroll frame.
-      onToneChange: (dark) => landing?.style.setProperty('--story-dark', String(dark)),
+      // The header and the viewport scrollbar share the scene's tone.
+      onToneChange: (dark) => document.documentElement.style.setProperty('--story-dark', String(dark)),
     });
     controllerRef.current = controller;
     const destroyEntrance = createHomePageEntrance(host.closest('main') ?? host);
@@ -46,7 +46,7 @@ export default function ProductStory({ language }: { language: keyof typeof lang
       destroyEntrance();
       transition.destroy();
       controller.destroy();
-      landing?.style.removeProperty('--story-dark');
+      document.documentElement.style.removeProperty('--story-dark');
       controllerRef.current = null;
       root.replaceChildren();
     };

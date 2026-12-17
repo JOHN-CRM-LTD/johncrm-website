@@ -1,0 +1,51 @@
+/* The thumb inherits its scroller's color. Reset it at every element so
+   scrolling a page never reveals the thumb of a nested panel. */
+@property --johncrm-scrollbar-thumb {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@media not (forced-colors: active) {
+  /* Chromium paints the viewport scrollbar using body, even though the
+     document scroll event belongs to html. Let body inherit that color. */
+  :where(:not(body)) {
+    --johncrm-scrollbar-thumb: transparent;
+  }
+
+  [data-scrollbar-active] {
+    --johncrm-scrollbar-thumb: color-mix(in srgb, #62747bb3, #a0b7bab3 calc(var(--story-dark, 0) * 100%));
+  }
+
+  /* Keep the native hit area at 10px, with just a 4px pill visible. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--johncrm-scrollbar-thumb);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+  }
+
+  /* Standard scrollbar properties override custom geometry in Chromium. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--johncrm-scrollbar-thumb) transparent;
+    }
+  }
+}

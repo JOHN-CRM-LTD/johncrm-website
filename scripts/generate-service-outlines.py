@@ -8,6 +8,7 @@ uv run scripts/generate-service-outlines.py GoogleSans-VariableFont_GRAD,opsz,wg
 
 import ast
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -42,11 +43,26 @@ def trace_contour(contour, transform):
     return pen.getCommands()
 
 
+def arrow(size):
+    # Use the uppercase I's stem for every language, in the same 1000-unit grid.
+    stem = 166
+    # The diagonal is as thick as the vertical stem, measured perpendicular to it.
+    bevel = round(stem / math.sqrt(2))
+    inset = round(size * 0.2)
+    elbow = size - stem
+    return (
+        f"M0 {size - bevel}L{elbow - bevel} {stem}H{inset}V0H{size}"
+        f"V{size - inset}H{elbow}V{stem + bevel}L{bevel} {size}Z"
+    )
+
+
 def outline(name):
     latin = name.isascii()
     font = latin_font if latin else chinese_font
     glyphs = font.getGlyphSet(location={"wght": 700, "GRAD": 170, "opsz": 18} if latin else None)
     scale = 1000 / font["head"].unitsPerEm
+    baseline = 858 if latin else 847
+    top, bottom = 1000, 0
     letters = []
     x = 0
     for i, char in enumerate(name):
@@ -57,15 +73,24 @@ def outline(name):
         glyphs[font.getBestCmap()[ord(char)]].draw(raw.getPen(glyphs))
         # Variable fonts can contain overlapping pieces. Trace only the exterior and counters.
         shape = pathops.simplify(raw)
-        left, _, right, _ = shape.bounds
+        left, low, right, high = shape.bounds
+        top = min(top, round(baseline - high * scale))
+        bottom = max(bottom, round(baseline - low * scale))
         if i:
             pair = name[i - 1:i + 1]
             x += {"JO": 42, "ST": 36, "TO": 0, "TC": 0, "CR": 46}.get(pair, 58 if latin else 80)
-        transform = (scale, 0, 0, -scale, x - left * scale, 858 if latin else 847)
+        transform = (scale, 0, 0, -scale, x - left * scale, baseline)
         contours = sorted(shape.contours, key=lambda c: abs(c.area), reverse=True)
         letters.append({"x": round(x), "contours": [trace_contour(c, transform) for c in contours]})
         x += (right - left) * scale
-    return {"width": round(x), "letters": letters}
+    height = bottom - top
+    return {
+        "width": round(x),
+        "top": top,
+        "height": height,
+        "arrow": arrow(height),
+        "letters": letters,
+    }
 
 
 catalog = (services / "catalog.ts").read_text(encoding="utf-8")

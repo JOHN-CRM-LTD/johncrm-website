@@ -50,7 +50,7 @@ export default function IndustriesMenu({ language, mobile = false, onNavigate }:
     </button>
     <div className="industries-menu__bridge">
       <div id={id} className="industries-menu__panel" hidden={!open}>
-        {INDUSTRIES.map(({ slug, name, icon: Icon, description, cn, hk }) => <a key={slug} href={`/industries/${slug}`}
+        {INDUSTRIES.map(({ slug, name, icon: Icon, description, cn, hk }) => <a key={slug} href={`/industries/${slug}/`}
           aria-current={typeof window !== 'undefined' && window.location.pathname.replace(/\/$/, '') === `/industries/${slug}` ? 'page' : undefined}
           onClick={() => { close(); onNavigate?.(); }}>
           <Icon size={22} strokeWidth={1.5} aria-hidden="true" />

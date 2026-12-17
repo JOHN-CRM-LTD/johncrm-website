@@ -2,6 +2,11 @@
 /* History and deep links jump directly too; story playback controls its own motion. */
 html:has(.landing-site) { scroll-behavior: auto; }
 
+/* The transparent viewport scrollbar exposes the page canvas at its edge. */
+html:has(.landing-site, .legal-site) {
+  background-color: color-mix(in srgb, #f7f5f0, #102a32 calc(var(--story-dark, 0) * 100%));
+}
+
 .landing-site, .legal-site {
   --button-background: #102a32;
   --radius-control: 10px;
@@ -219,9 +224,6 @@ html:has(.demo-slot-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; 
 .demo-slot-day { background: #102a320d; color: var(--landing-ink); font-weight: 600; transition: background-color 160ms ease, color 160ms ease; }
 .demo-slot-day:hover { background: #102a321f; }
 .demo-slot-times { display: grid; min-height: 0; flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 8px; margin: -2px; padding: 2px; overflow-y: auto; animation: demo-slot-fade-in 200ms ease both; }
-.demo-slot-times::-webkit-scrollbar { width: 6px; }
-.demo-slot-times::-webkit-scrollbar-thumb { border-radius: 3px; background: #102a3233; }
-@supports not selector(::-webkit-scrollbar) { .demo-slot-times { scrollbar-width: thin; } }
 .demo-slot-time { min-height: 42px; padding: 8px; border: 1px solid #d9dfdc; border-radius: var(--radius-control); background: white; color: var(--landing-ink); font-size: 13px; font-weight: 500; line-height: 1.35; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
 .demo-slot-time:hover { border-color: #9aafb2; }
 .demo-slot-day:focus-visible, .demo-slot-time:focus-visible, .demo-slot-close:focus-visible, .demo-slot-confirm:focus-visible { outline: 2px solid var(--landing-accent); outline-offset: 1px; }

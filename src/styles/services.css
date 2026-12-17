@@ -2,7 +2,29 @@
   font-family: ServiceInter;
   src: url('/services/inter-v20-latin.woff2') format('woff2');
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 400 780;
+  font-display: swap;
+}
+
+/* WebKit can paint the variable font at its default weight even when it reports 800. */
+@font-face {
+  font-family: ServiceInter;
+  src: url('/services/inter-v20-latin-800.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+/* Static subsets of the Chinese hero titles, with regional character forms. */
+@font-face {
+  font-family: ServiceHanSC;
+  src: url('/services/noto-sans-sc-hero-900.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: ServiceHanHK;
+  src: url('/services/noto-sans-hk-hero-900.woff2') format('woff2');
+  font-weight: 900;
   font-display: swap;
 }
 
@@ -289,29 +311,32 @@
 }
 
 .sv-story {
+  --stack-height: max(46vw, 530px);
   display: grid;
   grid-template-columns: 46% 1fr;
-  align-items: center;
+  align-items: start;
   gap: 8vw;
   padding: 9vw var(--gutter);
 }
 .sv-stack {
   touch-action: pan-y pinch-zoom;
   position: relative;
-  height: max(46vw, 530px);
+  height: var(--stack-height);
   overflow: hidden;
   background: #d2d9d6;
   clip-path: inset(calc((1 - var(--enter)) * 22%) calc((1 - var(--enter)) * 13%) 0 0);
 }
-.sv-stack > img,
-.sv-stack-top {
+/* Keep each crop in place so an interrupted wipe can reverse from its current edge. */
+.sv-stack-layer {
   position: absolute;
   inset: 0;
+  clip-path: inset(0);
+  transition: clip-path 900ms cubic-bezier(0.42, 0, 0.22, 1);
 }
-.sv-stack-top {
-  animation: sv-wipe 0.8s var(--ease);
+.sv-stack-layer[data-revealed='false'] {
+  clip-path: inset(0 100% 0 0);
 }
-.sv-stack-top img {
+.sv-stack img {
   transform: scale(calc(1.18 - var(--enter) * 0.11 + var(--exit) * 0.12));
 }
 .sv-stack span {
@@ -324,12 +349,14 @@
 }
 .sv-chapters {
   transform: translateY(calc((1 - var(--enter)) * 4vw));
+  /* Anchor the heading to the photo instead of centering a variable-height panel. */
+  padding-top: max(0px, var(--stack-height) / 2 - 16rem);
   padding-right: 2vw;
 }
 .sv-chapters h2 {
   margin-bottom: 3.5vw;
 }
-.sv-chapter {
+.sv-chapter + .sv-chapter {
   border-top: 1px solid #b5beba;
 }
 .sv-chapter button {
@@ -452,6 +479,8 @@
   gap: 2.6vw;
   padding: 6.5vw var(--gutter);
   border-top: 1px solid #d2d7d4;
+  /* One keyboard link. Only its label, lettering and arrow accept pointer input. */
+  pointer-events: none;
 }
 .sv .sv-next:focus-visible {
   outline-offset: -4px;
@@ -463,12 +492,14 @@
   align-items: center;
 }
 .sv-next > span {
+  width: fit-content;
+  pointer-events: auto;
   letter-spacing: 0.045em;
   font-weight: 600;
 }
 .sv-next strong {
-  gap: 0.6em;
-  justify-content: space-between;
+  gap: 0.38em;
+  min-height: 1em;
   font-size: 9.4vw;
   line-height: 1;
 }
@@ -476,15 +507,14 @@
   stroke-linecap: butt;
   stroke-linejoin: miter;
 }
-.sv-next strong .lucide {
-  flex: none;
-  width: 0.95em;
-  height: 0.95em;
-  stroke-width: 1.25;
-  transition: transform 400ms var(--ease);
-}
 .sv-next-name {
+  pointer-events: auto;
+}
+.sv-next-name,
+.sv-next-arrow {
+  /* The two viewBoxes share the same cap height and shrink proportionally. */
   min-width: 0;
+  height: auto;
   overflow: visible;
   stroke: currentColor;
   /* Keep dashes in the same coordinate system as the 1000-unit artwork.
@@ -506,24 +536,34 @@
   from { stroke-dasharray: 1 1.06; stroke-dashoffset: 1.03; }
   to { stroke-dasharray: 1 1.06; stroke-dashoffset: 0; }
 }
-.sv-next:is(:focus-visible, :active) .sv-next-name {
+.sv-next:is(:focus-visible, :active:not([data-missed])) :is(.sv-next-name, .sv-next-arrow) {
   fill-opacity: 1;
 }
 @media (hover: hover) {
   /* Scrolling the link under a stationary pointer should still show the trace first. */
-  .sv-next:hover .sv-next-name:not([data-trace]) {
+  .sv-next:hover .sv-next-name:not([data-trace]),
+  .sv-next:hover .sv-next-name:not([data-trace]) + .sv-next-arrow {
     fill-opacity: 1;
   }
-  .sv-next:hover strong .lucide {
-    transform: translate(8%, -8%);
+  .sv-next:hover .sv-next-arrow-mark {
+    animation: sv-next-lift 520ms ease-in-out;
   }
+}
+@keyframes sv-next-lift {
+  0%, 100% { transform: translate(0, 0); }
+  45% { transform: translate(10%, -10%); }
+}
+@media (pointer: coarse) {
+  .sv-next-arrow { pointer-events: auto; }
 }
 @media (forced-colors: active) {
   .sv-next-name {
     display: none;
   }
   .sv-next strong .sr-only {
+    pointer-events: auto;
     position: static;
+    font-size: 8vw;
     width: auto;
     height: auto;
     clip: auto;
@@ -904,14 +944,35 @@
   justify-content: space-between;
   flex-wrap: wrap;
 }
-.sv:lang(zh) .sv-lettering {
-  line-height: 1.06;
-  font-size: 13vw;
-  letter-spacing: -0.07em;
+.sv:lang(zh-HK) {
+  --sv-han: ServiceHanHK;
 }
-.sv:lang(zh) .sv-kitchen h1 {
-  font-size: 15vw;
-  letter-spacing: -0.05em;
+.sv:lang(zh) :is(.sv-stays h1 span, .sv-kitchen h1, .sv-gallery[data-slide='0'] .sv-lettering) {
+  font-family: var(--sv-han, ServiceHanSC), sans-serif;
+  font-weight: 900;
+  letter-spacing: normal;
+  line-height: 1.03;
+}
+.sv:lang(zh) .sv-stays h1 span {
+  font-size: 0.84em;
+}
+/* Keep the dark first line above the inset photo and the white second line on the bottle. */
+.sv:lang(zh) .sv-gallery[data-slide='0'] .sv-lettering span + span {
+  margin-left: 31vw;
+}
+@media (min-width: 768px) {
+  .sv:lang(zh) .sv-gallery[data-slide='0'] .sv-lettering {
+    top: 6%;
+  }
+  .sv:lang(zh) .sv-gallery[data-slide='0'] .sv-side {
+    top: max(36%, 6% + 16.5vw);
+    height: auto;
+    bottom: 29%;
+  }
+  .sv:lang(zh) .sv-kitchen h1 {
+    top: 7%;
+    left: max(16%, 144px);
+  }
 }
 
 @keyframes sv-type {
@@ -1069,6 +1130,9 @@
     line-height: 0.94;
     white-space: nowrap;
   }
+  .sv:lang(zh) .sv-stays h1 {
+    font-size: min(21vw, 109px);
+  }
   .sv-stays .sv-window {
     top: clamp(32%, 41vw, 44%);
     width: 64%;
@@ -1114,6 +1178,9 @@
     left: 6vw;
     top: 27%;
   }
+  .sv:lang(zh) .sv-ticket {
+    top: max(27%, 30vw);
+  }
   .sv-dish {
     bottom: 6%;
     left: 0;
@@ -1128,7 +1195,7 @@
   .sv-stack {
     height: 72vw;
   }
-  .sv-stack-top img {
+  .sv-stack img {
     object-position: 50% 42%;
   }
   .sv-chapters {
@@ -1174,8 +1241,8 @@
     padding: 12vw var(--gutter);
     gap: 6vw;
   }
-  .sv-next-name {
-    font-size: 1.2em;
+  .sv-next strong {
+    font-size: 11.28vw;
   }
   .sv-campaign {
     bottom: 148px;
@@ -1199,10 +1266,13 @@
     top: 13%;
     font-size: min(22.3vw, 132px);
   }
+  .sv:lang(zh) .sv-gallery[data-slide='0'] .sv-lettering {
+    top: min(13%, 48% - 1.14em);
+  }
   .sv-lettering span + span {
     margin-left: 10%;
   }
-  .sv-gallery[data-slide='0'] .sv-lettering span + span,
+  .sv-gallery[data-slide='0']:not(:lang(zh)) .sv-lettering span + span,
   .sv-gallery[data-slide='1'] .sv-lettering span + span {
     background: linear-gradient(to right, var(--ink) 20vw, var(--paper) 20vw);
     background-clip: text;
@@ -1266,12 +1336,6 @@
   }
   .sv-form {
     padding: 9vw var(--gutter) 12vw;
-  }
-  .sv:lang(zh) .sv-lettering {
-    font-size: 20vw;
-  }
-  .sv:lang(zh) .sv-kitchen h1 {
-    font-size: 21vw;
   }
 }
 @media (max-width: 370px) {

@@ -41,7 +41,7 @@
 .docs-search-results a strong { font-weight: 500; font-size: 13px; }
 .docs-search-results a svg { position: absolute; top: 22px; right: 12px; color: var(--docs-accent); }
 .docs-layout { display: grid; grid-template-columns: 220px minmax(0, 680px) 180px; justify-content: space-between; gap: 36px; max-width: 1240px; margin-inline: auto; padding-top: 46px; align-items: start; }
-.docs-sidebar, .docs-toc { position: sticky; top: calc(var(--docs-header-height) + 26px); max-height: calc(100dvh - var(--docs-header-height) - 52px); overflow-y: auto; scrollbar-width: thin; }
+.docs-sidebar, .docs-toc { position: sticky; top: calc(var(--docs-header-height) + 26px); max-height: calc(100dvh - var(--docs-header-height) - 52px); overflow-y: auto; }
 .docs-sidebar { padding-right: 20px; }
 .docs-nav-group { margin-bottom: 28px; }
 .docs-nav-group > p { margin: 0 0 9px 11px; font-size: 11px; font-weight: 500; color: var(--docs-muted); letter-spacing: .035em; }

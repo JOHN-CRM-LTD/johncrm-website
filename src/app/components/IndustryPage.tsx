@@ -141,6 +141,6 @@ export default function IndustryPage({ industry }: { industry: IndustrySlug }) {
       </li>)}</ol>
     </section>
     <section className="industry-closing industry-reveal"><div><h2>{t(content.closing[0])}</h2><p>{t(content.closing[1])}</p></div><a className="industry-button site-action site-action--light" href="/#contact">{t("Talk to our team")}<ArrowRight size={17} aria-hidden="true" /></a></section>
-    <nav className="industry-explore" aria-label={t("Explore other industries")}><span>{t("More ways to work with JOHN")}</span><div>{INDUSTRIES.filter(item => item.slug !== industry).map(({ slug, name }) => <a key={slug} className="site-action site-action--text" href={`/industries/${slug}`}>{t(name)}<ArrowRight size={14} aria-hidden="true" /></a>)}</div></nav>
+    <nav className="industry-explore" aria-label={t("Explore other industries")}><span>{t("More ways to work with JOHN")}</span><div>{INDUSTRIES.filter(item => item.slug !== industry).map(({ slug, name }) => <a key={slug} className="site-action site-action--text" href={`/industries/${slug}/`}>{t(name)}<ArrowRight size={14} aria-hidden="true" /></a>)}</div></nav>
   </main>;
 }
