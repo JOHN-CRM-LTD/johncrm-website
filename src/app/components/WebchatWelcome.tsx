@@ -5,6 +5,7 @@ import sweatshirt from '../../assets/product-demo/red-sweatshirt.jpg';
 import apartment from '../../assets/product-demo/seaside-stay.webp';
 import car from '../../assets/product-demo/showroom-suv.webp';
 import { nextExchange, stories } from './webchat-stories';
+import SlidingToggle from './SlidingToggle';
 import { prefersReducedMotion } from '../../lib/useAsciiTextRipple';
 import { readWebchatAppearance } from '../../lib/webchat-appearance';
 import { usePageTranslation, type TranslationCatalog } from '../translations/language';
@@ -105,17 +106,17 @@ function ConversationDemo() {
         </div>
       </div>
       <figcaption className="wc-controls">
-        <div className="wc-stories">
+        <SlidingToggle className="wc-stories" index={story} role="group" aria-label={t('WebChat demo')}>
           {stories.map((item, index) => (
             <button type="button" key={item.id} aria-pressed={story === index}
               onClick={() => setPosition({ story: index, turn: 0 })}>
               {item[language].label}
-              {story === index && <span className="wc-steps" aria-hidden="true">
-                {current.exchanges.map((_, step) => <i key={step} data-active={step <= turn} />)}
-              </span>}
             </button>
           ))}
-        </div>
+          <span className="wc-steps" aria-hidden="true">
+            {current.exchanges.map((_, step) => <i key={step} data-active={step <= turn} />)}
+          </span>
+        </SlidingToggle>
         <div className="wc-playback">
           <button type="button" aria-label={t('Replay demo')} title={t('Replay demo')} onClick={restart}>
             <RotateCcw aria-hidden="true" />

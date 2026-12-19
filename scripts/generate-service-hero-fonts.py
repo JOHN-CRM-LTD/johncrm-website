@@ -16,7 +16,10 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 output = Path(__file__).resolve().parents[1] / "public" / "services"
-headings = {"SC": "定制网站轻松管理餐厅厨房", "HK": "訂製網站輕鬆管理餐廳廚房"}
+headings = {
+    "SC": "定制网站轻松管理餐厅厨房零售住宿医疗保险教育汽车",
+    "HK": "訂製網站輕鬆管理餐廳廚房零售住宿醫療保險教育汽車",
+}
 
 for (region, text), source in zip(headings.items(), sys.argv[1:], strict=True):
     font = TTFont(source, recalcTimestamp=False)

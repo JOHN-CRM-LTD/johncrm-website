@@ -1,0 +1,81 @@
+@media (prefers-reduced-motion: no-preference) {
+  :root { --toggle-slide: 320ms cubic-bezier(.22, 1, .36, 1); }
+}
+
+.site-toggle {
+  --toggle-gap: 4px;
+  --toggle-step: calc(var(--toggle-index) * (100% + var(--toggle-gap)));
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--toggle-gap);
+  isolation: isolate;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid var(--landing-line);
+  border-radius: 12px;
+  background: #fffefa;
+}
+
+/* Sharing the first cell keeps the highlight aligned as labels wrap or fonts load. */
+.site-toggle::before,
+.site-toggle > :first-child {
+  grid-area: 1 / 1;
+}
+.site-toggle::before {
+  content: '';
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 8px;
+  background: var(--button-background);
+  transform: translateX(var(--toggle-step));
+  transition: transform var(--toggle-slide, 0s);
+}
+.site-toggle[aria-orientation='vertical'] {
+  display: grid;
+  grid-auto-flow: row;
+  grid-auto-rows: 1fr;
+}
+.site-toggle[aria-orientation='vertical']::before {
+  transform: translateY(var(--toggle-step));
+}
+
+.site-toggle > :where(button, a) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--landing-muted);
+  font: 500 13px/1.4 Inter, "Segoe UI", Arial, sans-serif;
+  text-align: center;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .site-toggle > :where(button, a):hover { color: var(--landing-ink); }
+}
+.site-toggle > :is([aria-pressed='true'], [aria-selected='true'], [aria-current='page']) {
+  color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-toggle > :where(button, a) { transition: color 160ms ease; }
+}
+
+.toggle-marker {
+  position: absolute;
+  pointer-events: none;
+  visibility: hidden;
+  background: var(--button-background);
+}
+[aria-pressed='true'] .toggle-marker {
+  visibility: visible;
+  animation: toggle-slide-in var(--toggle-slide, 0s);
+}
+@keyframes toggle-slide-in {
+  from { transform: var(--toggle-from, none); }
+}

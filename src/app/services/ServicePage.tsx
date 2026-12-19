@@ -1,6 +1,7 @@
 import { useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowDownRight, ArrowUpRight, Check, ChevronRight, Minus, Plus } from 'lucide-react';
 import { LANGUAGE_TAGS, LanguageContext } from '../translations/language';
+import BillingToggle, { type BillingInterval } from '../components/BillingToggle';
 import { SERVICES, languages, serviceTitle, type ServiceSlug } from './catalog';
 import outlines from './service-outlines.json';
 import { Action, Photo, crmOrigin, useScenes, useWords, useGallerySwipe } from './presentation';
@@ -172,7 +173,8 @@ function CRM() {
 
 function Stays() {
   const t = useWords();
-  const [annual, setAnnual] = useState(false);
+  const [interval, setInterval] = useState<BillingInterval>('month');
+  const annual = interval === 'year';
   return (
     <>
       <section className="sv-hero sv-stays" data-scene>
@@ -251,13 +253,7 @@ function Stays() {
       <section className="sv-rates" id="plans" data-scene>
         <div>
           <h2>{t('Hosting plans', '房东方案', '房東方案')}</h2>
-          <div className="sv-switch">
-            {[t('Monthly', '按月', '按月'), t('Yearly', '按年', '按年')].map((label, i) => (
-              <button key={i} type="button" aria-pressed={annual === !!i} onClick={() => setAnnual(!!i)}>
-                {label}
-              </button>
-            ))}
-          </div>
+          <BillingToggle interval={interval} onChange={setInterval} />
         </div>
         {(['Plus', 'Pro'] as const).map((plan, i) => (
           <article key={plan}>
@@ -285,7 +281,7 @@ function Stays() {
                 '/g/login?register=true&profile=hospitality&plan=' +
                 plan.toLowerCase() +
                 '&interval=' +
-                (annual ? 'year' : 'month')
+                interval
               }
             >
               {t('Choose', '选择', '選擇')} {plan}

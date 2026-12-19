@@ -19,18 +19,18 @@
   font-weight: 400;
   letter-spacing: normal;
 }
-.industry-features h2, :where(.product-page) h3, .sv-chapter button, .sv-rates h3 {
+:where(.product-page) h3, .sv-chapter button, .sv-rates h3 {
   font-size: 18px;
   line-height: 1.4;
   font-weight: 500;
   letter-spacing: -.025em;
 }
-.industry-features p, .product-capabilities p {
+.product-capabilities p {
   font-size: 13px;
   line-height: 1.8;
 }
 @media (max-width: 899px) {
-  :is(.industry-connections, .product-page, .sv) h2 { font-size: 34px; }
+  :is(.product-page, .sv) h2 { font-size: 34px; }
   .industry-story__intro h2, .sv-step h2 { font-size: clamp(32px, 8.2vw, 43px); }
   .industry-hero__copy > p, .product-hero-copy > p, .sv-intro p, .wc-intro { font-size: 16px; }
 }

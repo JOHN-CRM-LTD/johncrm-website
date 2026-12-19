@@ -30,7 +30,7 @@ const server = await createServer({
   // The postbuild SSR server must not invalidate a running dev server's deps.
   cacheDir: resolve(projectRoot, 'node_modules/.vite-pages-ssr'),
   appType: 'custom',
-  server: { middlewareMode: true, hmr: false, watch: null },
+  server: { middlewareMode: true, hmr: false, ws: false, watch: null },
 });
 
 try {
@@ -88,11 +88,11 @@ try {
   const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
   // Paint the destination behind the blur while the browser loads its page module.
-  async function writeBlurPage(path, title, description, entry, image) {
+  async function writeBlurPage(path, title, description, entry) {
     const load = getBlurPageLoader('/' + path);
-    let markup = renderToStaticMarkup(await load())
-      .replaceAll(logoUrl, '/' + manifest['src/assets/johncrm.svg'].file);
-    if (image) markup = markup.replaceAll(image, '/' + manifest[image.slice(1)].file);
+    // A page can show the current hero, the next industry and product photos.
+    const markup = renderToStaticMarkup(await load())
+      .replace(/src="\/(src\/assets\/[^"]+)"/g, (_, key) => `src="/${manifest[key].file}"`);
     const links = [stylesFor(entry), `<link rel="modulepreload" href="/${manifest[entry].file}" />`];
     const html = template
       .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
@@ -106,8 +106,8 @@ try {
   const { INDUSTRIES } = await server.ssrLoadModule('/src/app/industries/catalog.ts');
   const { INDUSTRY_CONTENT } = await server.ssrLoadModule('/src/app/industries/content.ts');
   for (const { slug, name } of INDUSTRIES) {
-    const { description, image } = INDUSTRY_CONTENT[slug];
-    await writeBlurPage(`industries/${slug}`, `${name} · JOHN CRM`, description, 'src/app/components/IndustryPage.tsx', image);
+    const { description } = INDUSTRY_CONTENT[slug];
+    await writeBlurPage(`industries/${slug}`, `${name} · JOHN CRM`, description[0], 'src/app/components/IndustryPage.tsx');
   }
   const { SERVICES, serviceTitle } = await server.ssrLoadModule('/src/app/services/catalog.ts');
   for (const { slug, names, description } of SERVICES) {

@@ -1,7 +1,6 @@
 import { LEGAL_COPY } from './translations/legal';
 import { LanguageContext, usePageTranslation, translate } from './translations/language';
 import {
-  Fragment,
   lazy,
   Suspense,
   useCallback,
@@ -34,6 +33,8 @@ import { useAsciiIntro } from '../lib/useAsciiIntro';
 import johnCrmLogo from '../assets/johncrm.svg';
 import { prefersReducedMotion, useAsciiTextRipple } from '../lib/useAsciiTextRipple';
 import DemoSlotPicker from './components/DemoSlotPicker';
+import BillingToggle, { type BillingInterval } from './components/BillingToggle';
+import SlidingToggle from './components/SlidingToggle';
 import ProductStory from './components/ProductStory';
 import ProductMenu, { PRODUCTS, type ProductSlug } from './components/ProductMenu';
 import ProductPage from './components/ProductPage';
@@ -225,7 +226,6 @@ function detectInitialLanguage(): LanguageCode {
 }
 
 type PricedPlanKey = 'starter' | 'plus' | 'pro' | 'enterprise';
-type BillingInterval = 'month' | 'year';
 type SelfServePlanPrice = { monthly: number; annual: number; annualMonthly: number };
 type PlanPrice = SelfServePlanPrice | { custom: true };
 type CurrencyPriceBook = Record<PricedPlanKey, PlanPrice>;
@@ -328,9 +328,6 @@ type SiteCopy = {
     heading: readonly string[];
     mostPopular: string;
     perMonth: string;
-    billingPeriodLabel: string;
-    monthlyToggle: string;
-    annualToggle: string;
     billedMonthly: string;
     billedAnnually: string;
     customPrice: string;
@@ -442,9 +439,6 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
       heading: ['Transparent', 'Pricing'],
       mostPopular: 'Recommended',
       perMonth: '/ month',
-      billingPeriodLabel: 'Billing period',
-      monthlyToggle: 'Monthly',
-      annualToggle: 'Annual',
       billedMonthly: 'Billed monthly · No setup fee',
       billedAnnually: 'Billed {amount} / year · No setup fee',
       customPrice: 'Custom',
@@ -626,9 +620,6 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
       heading: ['透明', '定价'],
       mostPopular: '推荐',
       perMonth: '/ 月',
-      billingPeriodLabel: '计费周期',
-      monthlyToggle: '按月付',
-      annualToggle: '按年付',
       billedMonthly: '按月计费 · 免设置费',
       billedAnnually: '按年计费 {amount} / 年 · 免设置费',
       customPrice: '定制报价',
@@ -809,9 +800,6 @@ const SITE_COPY: Record<LanguageCode, SiteCopy> = {
       heading: ['透明', '定價'],
       mostPopular: '推薦',
       perMonth: '/ 月',
-      billingPeriodLabel: '計費週期',
-      monthlyToggle: '按月付',
-      annualToggle: '按年付',
       billedMonthly: '按月計費 · 免設定費',
       billedAnnually: '按年計費 {amount} / 年 · 免設定費',
       customPrice: '自訂報價',
@@ -1351,27 +1339,25 @@ function Nav({
             className="mobile-nav-drawer absolute right-0 top-16 z-10 h-[calc(100dvh-4rem)] w-[min(21rem,88vw)] overflow-y-auto overscroll-contain border-l border-black/8 bg-white md:hidden"
           >
             <div className="flex flex-col px-6 py-6">
-              <div
+              <SlidingToggle
                 className="mobile-nav-item mobile-nav-languages"
+                index={LANGUAGE_OPTIONS.findIndex(option => option.code === language)}
                 style={{ '--i': 0 } as React.CSSProperties}
                 role="group"
                 aria-label={copy.selectors.language}
               >
-                {LANGUAGE_OPTIONS.map((option, index) => (
-                  <Fragment key={option.code}>
-                    {index > 0 && <span className="mobile-nav-language__divider" aria-hidden="true" />}
-                    <button
-                      type="button"
-                      onClick={() => onLanguageChange(option.code)}
-                      aria-pressed={language === option.code}
-                      data-active={language === option.code}
-                      className="mobile-nav-language__button"
-                    >
-                      {MOBILE_NAV_LANGUAGE_SHORT[option.code]}
-                    </button>
-                  </Fragment>
+                {LANGUAGE_OPTIONS.map(option => (
+                  <button
+                    key={option.code}
+                    type="button"
+                    aria-label={option.label}
+                    aria-pressed={language === option.code}
+                    onClick={() => onLanguageChange(option.code)}
+                  >
+                    {MOBILE_NAV_LANGUAGE_SHORT[option.code]}
+                  </button>
                 ))}
-              </div>
+              </SlidingToggle>
               <div className="mobile-nav-item" style={{ '--i': 1 } as React.CSSProperties}>
                 <ProductMenu language={language} mobile onNavigate={closeMenu} />
               </div>
@@ -1902,28 +1888,7 @@ function Pricing({ currency, language }: { currency: CurrencyCode; language: Lan
               <MotionLines lines={copy.heading} />
             </h2>
           </Reveal>
-          <div
-            className="billing-toggle"
-            role="group"
-            aria-label={copy.billingPeriodLabel}
-          >
-            <button
-              type="button"
-              aria-pressed={interval === 'month'}
-              data-active={interval === 'month'}
-              onClick={() => setInterval('month')}
-            >
-              {copy.monthlyToggle}
-            </button>
-            <button
-              type="button"
-              aria-pressed={interval === 'year'}
-              data-active={interval === 'year'}
-              onClick={() => setInterval('year')}
-            >
-              {copy.annualToggle}
-            </button>
-          </div>
+          <BillingToggle interval={interval} onChange={setInterval} />
         </div>
 
         <div className="mt-12">

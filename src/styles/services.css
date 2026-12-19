@@ -430,22 +430,6 @@
 .sv-rates > div {
   padding-bottom: 4vw;
 }
-.sv-switch {
-  display: flex;
-  padding: 5px;
-  border-radius: 12px;
-  background: #f7f5f0;
-}
-.sv-switch button {
-  padding: 0.7em 1.5em;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-}
-.sv-switch button[aria-pressed='true'] {
-  color: white;
-  background: var(--ink);
-}
 .sv-rates article {
   border-top: 1px solid #b8c2c1;
   padding: 3vw 0;

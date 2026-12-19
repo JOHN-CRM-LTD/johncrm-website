@@ -1,6 +1,7 @@
 import { usePageTranslation } from '../translations/language';
 import { PRODUCT_COPY } from '../translations/product';
 import { useState, type CSSProperties } from 'react';
+import { slideDiagramMarker } from './SlidingToggle';
 import { ArrowRight, BookOpen, Check, CodeXml, KeyRound, Mail, MessageSquare, Phone, RotateCcw, Workflow } from 'lucide-react';
 import johnLogo from '../../assets/johncrm.svg';
 import webchatIcon from '../../assets/integrations/webchat.png';
@@ -74,10 +75,11 @@ function KnowledgeMap({ channel, onChannelChange, updated }: {
   const channelNode = (name: Connection, className: string) => (
     <button type="button" className={`integration-node ${className}`} aria-pressed={name === 'Custom APIs' ? undefined : channel === name}
       aria-controls={name === 'Custom APIs' ? undefined : 'integration-answer'} onClick={() => playConnection(name)}>
-      {connectionIcon(name)}<strong>{t(name)}</strong>
+      {connectionIcon(name)}
+      <strong>{t(name)}{name !== 'Custom APIs' && <i className="toggle-marker" aria-hidden="true" />}</strong>
     </button>
   );
-  return <div className="integration-map" role="group" aria-label={t("Documents feed the Knowledge Base. JOHN uses this knowledge and connected APIs to answer on your selected channel.")}>
+  return <div className="integration-map" role="group" onClickCapture={slideDiagramMarker} aria-label={t("Documents feed the Knowledge Base. JOHN uses this knowledge and connected APIs to answer on your selected channel.")}>
     <svg className="integration-wires" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
       <g className="integration-wire-tracks">
         {Object.values(CONNECTION_WIRES).map(path => <g key={path}>
@@ -98,7 +100,14 @@ function KnowledgeMap({ channel, onChannelChange, updated }: {
       {DOCUMENTS.map((document, index) => <div className="integration-document" key={document.name} style={{ '--document-delay': `${index * 70}ms` } as CSSProperties}><img src={document.icon} alt="" width="54" height="70" /><strong>{document.name}</strong>{document.format && <small>{t(document.format)}</small>}</div>)}
     </div>
     <div className="integration-knowledge" data-updated={updated}><BookOpen size={22} strokeWidth={1.4} aria-hidden="true" /><strong>{t("Knowledge Base")}</strong><Check size={15} aria-hidden="true" /></div>
-    <div className="integration-extra-channels" role="group" aria-label={t("More channels")}>{(['Email', 'SMS', 'Voice'] as const).map(name => <button type="button" key={name} aria-pressed={channel === name} aria-controls="integration-answer" onClick={() => playConnection(name)}>{connectionIcon(name)}<span>{t(name)}</span></button>)}</div>
+    <div className="integration-extra-channels" role="group" aria-label={t("More channels")}>
+      {(['Email', 'SMS', 'Voice'] as const).map(name => (
+        <button type="button" key={name} aria-pressed={channel === name} aria-controls="integration-answer" onClick={() => playConnection(name)}>
+          {connectionIcon(name)}
+          <span>{t(name)}<i className="toggle-marker" aria-hidden="true" /></span>
+        </button>
+      ))}
+    </div>
     <div className="integration-map-hub"><img src={johnLogo} alt="JOHN CRM" width="370" height="50" /></div>
     <div className="integration-map-destinations" role="group" aria-label={t("Explore channels and connected APIs")}>
       {channelNode('Webchat', 'integration-node--webchat')}

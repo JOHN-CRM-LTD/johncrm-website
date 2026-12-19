@@ -103,33 +103,8 @@ html:has(.landing-site, .legal-site) {
 .landing-details h2.font-display { font-size: clamp(36px, 4.3vw, 62px); line-height: 1.08; }
 .landing-details .motion-label { color: var(--landing-muted); font-size: 12px; font-weight: 500; }
 
-/* Round both the track and the active segment, keeping a visible inset. */
 .pricing-heading-layout { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
-.billing-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid var(--landing-line);
-  border-radius: 12px;
-  background: #fffefa;
-}
-.billing-toggle button {
-  padding: 9px 18px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--landing-muted);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease;
-}
-.billing-toggle button:hover { color: var(--landing-ink); }
-.billing-toggle button[data-active='true'] {
-  background: var(--button-background);
-  color: #fff;
-}
+.billing-toggle { flex: none; }
 .pricing-grid { gap: 32px 16px; }
 .landing-site .pricing-card { min-width: 0; padding: 34px 24px 24px; border: 1px solid var(--landing-line); border-radius: var(--radius-panel); background: #fffefa; }
 .landing-site .pricing-card.bg-black { border-color: #102a32; background: #102a32; }

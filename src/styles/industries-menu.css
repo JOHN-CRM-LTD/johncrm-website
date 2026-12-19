@@ -6,7 +6,19 @@
 .industries-menu__bridge { position: absolute; top: 100%; left: -24px; padding-top: 10px; }
 .industries-menu__panel { width: 350px; padding: 10px; border: 1px solid #e8ebe7; border-radius: 18px; background: #fffefa; box-shadow: 0 22px 65px #102a3221, 0 4px 12px #102a3208; animation: industries-menu-enter 220ms cubic-bezier(.2,.7,.2,1) both; }
 .industries-menu__panel[hidden] { display: none; }
-.industries-menu:not(.support-menu) .industries-menu__panel > a + a { margin-top: 6px; }
+.industries-menu:not(.support-menu) .industries-menu__panel {
+  display: grid;
+  gap: 6px;
+}
+.industries-menu:not(.support-menu) .industries-menu__panel[hidden] { display: none; }
+.industries-menu:not(.support-menu, .industries-menu--mobile) .industries-menu__bridge { left: 50%; transform: translateX(-50%); }
+.industries-menu:not(.support-menu, .industries-menu--mobile) .industries-menu__panel {
+  grid-template-columns: 1fr 1fr;
+  width: min(600px, 86vw);
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 .landing-site .site-header .industries-menu__panel a { display: flex; align-items: center; gap: 15px; padding: 16px 12px; border-radius: 10px; color: #102a32; font: 400 14px/1.4 Inter, sans-serif; text-transform: none; letter-spacing: 0; transition: background 180ms ease; }
 .landing-site .site-header .industries-menu__panel a:is(:hover, :focus-visible, [aria-current='page']) { background: #edf3f1; }
 .industries-menu__panel a > svg { flex-shrink: 0; color: #216d89; }
@@ -20,6 +32,9 @@
 .industries-menu--mobile .industries-menu__bridge { position: static; padding: 0; }
 .industries-menu--mobile .industries-menu__panel { width: 100%; padding: 0 0 12px; border: 0; background: transparent; box-shadow: none; }
 .industries-menu--mobile .industries-menu__arrow { opacity: 1; }
+.landing-site .site-header .industries-menu:not(.support-menu) .industries-menu__panel a { gap: 12px; padding: 13px 12px; }
+.landing-site .site-header .industries-menu--mobile:not(.support-menu) .industries-menu__panel a { padding-block: 9px; }
+.industries-menu:not(.support-menu) .industries-menu__panel small { color: #53676c; }
 @keyframes industries-menu-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 /* Keep both dropdowns and the sales action comfortable on small laptops. */
 @media (min-width: 768px) and (max-width: 1050px) {

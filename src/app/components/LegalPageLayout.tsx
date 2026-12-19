@@ -3,6 +3,7 @@ import { LEGAL_COPY } from '../translations/legal';
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { ArrowLeft, ChevronDown } from 'lucide-react';
 import johnCrmLogo from '../../assets/johncrm.svg';
+import SlidingToggle from './SlidingToggle';
 import '../../styles/legal-pages.css';
 
 export type LegalPage = 'privacy' | 'terms';
@@ -105,10 +106,10 @@ export default function LegalPageLayout({
             <h1 id="legal-title">{title}</h1>
             <div className="legal-hero-bottom">
               <p className="legal-updated">{updated}</p>
-              <nav className="legal-tabs" data-page={page} aria-label={t("Legal documents")}>
+              <SlidingToggle as="nav" className="legal-tabs" index={page === 'terms' ? 1 : 0} aria-label={t("Legal documents")}>
                 <a href="/privacy-policy" aria-current={page === 'privacy' ? 'page' : undefined}>{t("Privacy Policy")}</a>
                 <a href="/terms-of-service" aria-current={page === 'terms' ? 'page' : undefined}>{t("Terms of Service")}</a>
-              </nav>
+              </SlidingToggle>
             </div>
           </div>
         </section>

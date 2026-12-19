@@ -9,6 +9,7 @@ import integrationsImage from '../../assets/products/integrations.webp';
 import sweatshirtImage from '../../assets/product-demo/red-sweatshirt.jpg';
 import '../../styles/product-pages.css';
 import IntegrationDetails from './IntegrationDetails';
+import SlidingToggle, { slideDiagramMarker } from './SlidingToggle';
 import pdfIcon from '../../assets/integrations/pdf.svg';
 
 const CONTENT = {
@@ -95,14 +96,14 @@ function AiDetails() {
     <section className="product-section product-split product-reveal">
       <div className="product-section-copy"><h2>{t("Knows your business.")}<br />{t("Speaks your language.")}</h2><p>{t("Your products. Your policies. Your tone of voice. JOHN AI uses your shared knowledge to help customers on your website and across connected channels.")}</p><p>{t("Let AI handle everyday questions, with your team ready to take over when a conversation needs a human touch.")}</p><TextLink href="/product/integrations">{t("See what JOHN can know")}</TextLink></div>
       <div className="conversation-demo">
-        <div className="demo-tabs" role="tablist" aria-label={t("Example conversation")}>
+        <SlidingToggle className="demo-tabs" index={selected} role="tablist" aria-label={t("Example conversation")}>
           {AI_EXAMPLES.map(({ label }, index) => <button key={label} role="tab" id={`ai-tab-${index}`} aria-controls="ai-conversation" aria-selected={selected === index} tabIndex={selected === index ? 0 : -1} onClick={() => setSelected(index)} onKeyDown={event => {
             if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
               event.preventDefault(); const next = event.key === 'Home' ? 0 : event.key === 'End' ? 2 : (selected + (event.key === 'ArrowRight' ? 1 : 2)) % 3;
               setSelected(next); document.getElementById(`ai-tab-${next}`)?.focus();
             }
           }}>{t(label)}</button>)}
-        </div>
+        </SlidingToggle>
         <div className="conversation-header"><JohnMark /><span>JOHN AI<small>{t(example.label)}</small></span><span className="demo-label">{t("Example")}</span></div>
         <div id="ai-conversation" role="tabpanel" aria-labelledby={`ai-tab-${selected}`} tabIndex={0} className="conversation-body" aria-live="polite">
           <div key={selected} className="conversation-turn"><p className="message-customer">{t(example.question)}</p><div className="message-john"><p>{t(example.answer)}</p>{selected === 1 && <div className="stock-result"><img src={sweatshirtImage} alt={t("Red sweatshirt")} loading="lazy" width="64" height="76" /><span>{t("Classic Sweatshirt")}<small>{t("Red / Medium / Central")}</small><strong><Check size={13} />{' '}{t("In stock")}</strong></span></div>}<small className="message-source"><ShieldCheck size={13} />{t(example.source)}</small></div></div>
@@ -126,8 +127,19 @@ function AutomationDetails() {
   return <>
     <section id="possibilities" className="product-section product-reveal">
       <div className="section-introduction"><h2>{t("One enquiry.")}<br />{t("A beautifully connected journey.")}</h2><p>{t("From online interest to an in-store visit. Here’s how a retail reservation can flow with JOHN.")}</p></div>
-      <div className="retail-journey" aria-label={t("Retail automation example")}>
-        {RETAIL_STEPS.map(({ icon: Icon, title, description }, index) => <button key={title} className="journey-step" aria-pressed={step === index} aria-controls="journey-detail" onClick={() => setStep(index)}><span className="journey-icon"><Icon size={25} strokeWidth={1.5} /></span><span className="journey-number">0{index + 1}</span><strong>{t(title)}</strong><span>{t(description)}</span>{index < 3 && <ArrowRight className="journey-arrow" size={27} strokeWidth={1} aria-hidden="true" />}</button>)}
+      <div className="retail-journey" role="group" aria-label={t("Retail automation example")} onClickCapture={slideDiagramMarker}>
+        {RETAIL_STEPS.map(({ icon: Icon, title, description }, index) => (
+          <button key={title} type="button" className="journey-step" aria-pressed={step === index} aria-controls="journey-detail" onClick={() => setStep(index)}>
+            <span className="journey-icon">
+              <span className="toggle-marker" aria-hidden="true" />
+              <Icon size={25} strokeWidth={1.5} />
+            </span>
+            <span className="journey-number">0{index + 1}</span>
+            <strong>{t(title)}</strong>
+            <span>{t(description)}</span>
+            {index < 3 && <ArrowRight className="journey-arrow" size={27} strokeWidth={1} aria-hidden="true" />}
+          </button>
+        ))}
       </div>
       <div id="journey-detail" className="journey-detail" aria-live="polite"><span>0{step + 1} / 04</span><p key={step}>{t(RETAIL_STEPS[step].detail)}</p></div>
     </section>

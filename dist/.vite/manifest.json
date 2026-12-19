@@ -1,18 +1,32 @@
 {
-  "_jsx-runtime-BFgTn5GK.js": {
-    "file": "assets/jsx-runtime-BFgTn5GK.js",
+  "_catalog-D3h4bNqa.js": {
+    "file": "assets/catalog-D3h4bNqa.js",
+    "name": "catalog",
+    "imports": [
+      "_jsx-runtime-7zq0Z-gE.js"
+    ]
+  },
+  "_johncrm-fS9vBZAr.js": {
+    "file": "assets/johncrm-fS9vBZAr.js",
+    "name": "johncrm",
+    "imports": [
+      "_jsx-runtime-7zq0Z-gE.js"
+    ],
+    "assets": [
+      "assets/johncrm-D2uUNfXs.svg"
+    ]
+  },
+  "_jsx-runtime-7zq0Z-gE.js": {
+    "file": "assets/jsx-runtime-7zq0Z-gE.js",
     "name": "jsx-runtime"
   },
-  "_main-BOAdA_ip.css": {
-    "file": "assets/main-BOAdA_ip.css",
-    "src": "_main-BOAdA_ip.css"
-  },
-  "_main-CVNZnaHI.js": {
-    "file": "assets/main-CVNZnaHI.js",
+  "_main-B-IABHb6.js": {
+    "file": "assets/main-B-IABHb6.js",
     "name": "main",
     "imports": [
-      "_jsx-runtime-BFgTn5GK.js",
-      "_shield-check-D2i2ugFg.js"
+      "_jsx-runtime-7zq0Z-gE.js",
+      "_johncrm-fS9vBZAr.js",
+      "_catalog-D3h4bNqa.js"
     ],
     "dynamicImports": [
       "src/app/docs/DocsPage.tsx",
@@ -20,10 +34,9 @@
       "src/app/components/IndustryPage.tsx"
     ],
     "css": [
-      "assets/main-BOAdA_ip.css"
+      "assets/main-qT_jldW-.css"
     ],
     "assets": [
-      "assets/johncrm-D2uUNfXs.svg",
       "assets/red-sweatshirt-C5CHuOdt.jpg",
       "assets/john-ai-DfQDHFvG.webp",
       "assets/automations-DxXBeqZj.webp",
@@ -33,76 +46,93 @@
       "assets/showroom-suv-DR5g3ND_.webp"
     ]
   },
-  "_plus-CKfek_fv.js": {
-    "file": "assets/plus-CKfek_fv.js",
+  "_main-qT_jldW-.css": {
+    "file": "assets/main-qT_jldW-.css",
+    "src": "_main-qT_jldW-.css"
+  },
+  "_plus-ekhRCL2g.js": {
+    "file": "assets/plus-ekhRCL2g.js",
     "name": "plus",
     "imports": [
-      "_jsx-runtime-BFgTn5GK.js"
+      "_jsx-runtime-7zq0Z-gE.js"
     ]
   },
-  "_shield-check-D2i2ugFg.js": {
-    "file": "assets/shield-check-D2i2ugFg.js",
-    "name": "shield-check",
+  "_presentation-X08eWT3m.js": {
+    "file": "assets/presentation-X08eWT3m.js",
+    "name": "presentation",
     "imports": [
-      "_jsx-runtime-BFgTn5GK.js"
+      "_jsx-runtime-7zq0Z-gE.js",
+      "_catalog-D3h4bNqa.js"
     ]
   },
-  "_users-UAunQGMb.js": {
-    "file": "assets/users-UAunQGMb.js",
+  "_users-DAYL2mB7.js": {
+    "file": "assets/users-DAYL2mB7.js",
     "name": "users",
     "imports": [
-      "_jsx-runtime-BFgTn5GK.js"
+      "_jsx-runtime-7zq0Z-gE.js"
     ]
   },
   "src/app/components/IndustryPage.tsx": {
-    "file": "assets/IndustryPage-DCzMEHoS.js",
+    "file": "assets/IndustryPage-BsGj3ha_.js",
     "name": "IndustryPage",
     "src": "src/app/components/IndustryPage.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_jsx-runtime-BFgTn5GK.js",
-      "_main-CVNZnaHI.js",
-      "_shield-check-D2i2ugFg.js",
-      "_users-UAunQGMb.js"
+      "_jsx-runtime-7zq0Z-gE.js",
+      "_main-B-IABHb6.js",
+      "_johncrm-fS9vBZAr.js",
+      "_catalog-D3h4bNqa.js",
+      "_users-DAYL2mB7.js",
+      "_presentation-X08eWT3m.js",
+      "_plus-ekhRCL2g.js"
     ],
     "css": [
-      "assets/IndustryPage-BbJAbXSh.css"
+      "assets/IndustryPage-UT8sPLRG.css"
     ],
     "assets": [
       "assets/retail-Bs14tP8Y.webp",
+      "assets/restaurants-DGaUSeR1.webp",
+      "assets/dining-room-DHkntT7D.webp",
+      "assets/hospitality-CRg1c8WE.webp",
       "assets/healthcare-BJMxc18x.webp",
       "assets/insurance-B_w8I4B7.webp",
-      "assets/education-BIS7bWUV.webp"
+      "assets/education-BIS7bWUV.webp",
+      "assets/automotive-s-StaOKI.webp",
+      "assets/blazer-CE3ufqC8.webp",
+      "assets/pasta-CgjwyUOX.webp",
+      "assets/coast-D9pjKmR3.webp"
     ]
   },
   "src/app/docs/DocsPage.tsx": {
-    "file": "assets/DocsPage-B6i_oCer.js",
+    "file": "assets/DocsPage-B33rmUg8.js",
     "name": "DocsPage",
     "src": "src/app/docs/DocsPage.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_jsx-runtime-BFgTn5GK.js",
-      "_main-CVNZnaHI.js",
-      "_shield-check-D2i2ugFg.js",
-      "_plus-CKfek_fv.js",
-      "_users-UAunQGMb.js"
+      "_jsx-runtime-7zq0Z-gE.js",
+      "_main-B-IABHb6.js",
+      "_johncrm-fS9vBZAr.js",
+      "_users-DAYL2mB7.js",
+      "_plus-ekhRCL2g.js"
     ],
     "css": [
       "assets/DocsPage-BmMo75pN.css"
     ]
   },
   "src/app/services/ServicePage.tsx": {
-    "file": "assets/ServicePage-B8e155JK.js",
+    "file": "assets/ServicePage-Dikz8GE-.js",
     "name": "ServicePage",
     "src": "src/app/services/ServicePage.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_jsx-runtime-BFgTn5GK.js",
-      "_main-CVNZnaHI.js",
-      "_plus-CKfek_fv.js"
+      "_jsx-runtime-7zq0Z-gE.js",
+      "_main-B-IABHb6.js",
+      "_catalog-D3h4bNqa.js",
+      "_presentation-X08eWT3m.js",
+      "_plus-ekhRCL2g.js"
     ],
     "css": [
-      "assets/ServicePage-BB-Q1Zi_.css"
+      "assets/ServicePage-xbRbiS8k.css"
     ]
   },
   "src/assets/crm-ai-content.png": {
@@ -121,6 +151,22 @@
     "file": "assets/crm-dashboard-Cn2NsFVU.png",
     "src": "src/assets/crm-dashboard.png"
   },
+  "src/assets/industries/automotive.webp": {
+    "file": "assets/automotive-s-StaOKI.webp",
+    "src": "src/assets/industries/automotive.webp"
+  },
+  "src/assets/industries/blazer.webp": {
+    "file": "assets/blazer-CE3ufqC8.webp",
+    "src": "src/assets/industries/blazer.webp"
+  },
+  "src/assets/industries/coast.webp": {
+    "file": "assets/coast-D9pjKmR3.webp",
+    "src": "src/assets/industries/coast.webp"
+  },
+  "src/assets/industries/dining-room.webp": {
+    "file": "assets/dining-room-DHkntT7D.webp",
+    "src": "src/assets/industries/dining-room.webp"
+  },
   "src/assets/industries/education.webp": {
     "file": "assets/education-BIS7bWUV.webp",
     "src": "src/assets/industries/education.webp"
@@ -129,9 +175,21 @@
     "file": "assets/healthcare-BJMxc18x.webp",
     "src": "src/assets/industries/healthcare.webp"
   },
+  "src/assets/industries/hospitality.webp": {
+    "file": "assets/hospitality-CRg1c8WE.webp",
+    "src": "src/assets/industries/hospitality.webp"
+  },
   "src/assets/industries/insurance.webp": {
     "file": "assets/insurance-B_w8I4B7.webp",
     "src": "src/assets/industries/insurance.webp"
+  },
+  "src/assets/industries/pasta.webp": {
+    "file": "assets/pasta-CgjwyUOX.webp",
+    "src": "src/assets/industries/pasta.webp"
+  },
+  "src/assets/industries/restaurants.webp": {
+    "file": "assets/restaurants-DGaUSeR1.webp",
+    "src": "src/assets/industries/restaurants.webp"
   },
   "src/assets/industries/retail.webp": {
     "file": "assets/retail-Bs14tP8Y.webp",

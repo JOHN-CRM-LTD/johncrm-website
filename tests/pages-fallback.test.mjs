@@ -147,18 +147,41 @@ test('production build emits a GitHub Pages fallback for deep links', async () =
     assert.match(html, /href="\/#pricing"/);
   }
 
-  for (const [slug, title, topic] of [
+  const industries = [
     ['retail', 'Retail', 'clothing reservations'],
+    ['restaurants', 'Restaurants', 'kitchen displays'],
+    ['hospitality', 'Hospitality', 'Airbnb'],
     ['healthcare', 'Healthcare', 'existing database'],
     ['insurance', 'Insurance', 'WhatsApp'],
     ['education', 'Education', 'payment updates'],
-  ]) {
+    ['automotive', 'Automotive', 'test drives'],
+  ];
+  for (const [index, [slug, title, topic]] of industries.entries()) {
+    assert.ok(urls.includes(`https://www.johncrm.com/industries/${slug}/`));
     const html = await readFile(new URL(`../dist/industries/${slug}/index.html`, import.meta.url), 'utf8');
     checkBlurPage(html, 'src/app/components/IndustryPage.tsx');
     assert.ok(html.includes(`class="industry-cinema" src="/${manifest[`src/assets/industries/${slug}.webp`].file}"`));
     assert.ok(html.includes(`href="/industries/${slug}/"`), 'links must open the static directory index');
     assert.ok(html.includes(`<title>${title} · JOHN CRM</title>`), `${slug} must have a dedicated page title`);
-    assert.ok(html.includes(topic), `${slug} must have its own search description`);
+    assert.ok(html.match(/<meta name="description" content="([^"]+)"/)?.[1].includes(topic),
+      `${slug} must have its own search description`);
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+    assert.equal((main.match(/role="tab"/g) ?? []).length, 3);
+    assert.equal((main.match(/aria-selected="true"/g) ?? []).length, 1);
+    assert.match(main, /role="tabpanel"[^>]*>[\s\S]*class="iw-window"[\s\S]*<h3[^>]*>[^<]+<\/h3>/);
+    assert.ok(main.includes(`src="/${manifest['src/assets/johncrm.svg'].file}"`));
+    const [next] = industries[(index + 1) % industries.length];
+    const banner = main.match(/<a class="industry-next"[^>]*>.*?<\/a>/s)?.[0] ?? '';
+    assert.ok(banner.includes(`href="/industries/${next}/"`));
+    assert.ok(banner.includes(`src="/${manifest[`src/assets/industries/${next}.webp`].file}"`));
+    if (slug === 'restaurants') {
+      assert.ok(main.includes('href="/services/kitchens/"'));
+      assert.ok(main.includes('Enterprise only in Australia and Hong Kong'));
+    }
+    if (slug === 'hospitality') {
+      assert.ok(main.includes('href="/services/airbnb/"'));
+      assert.ok(main.includes('approved Hospitable connection'));
+    }
     assert.match(html, /<script\b[^>]*type="module"[^>]*src="\/assets\//,
       'industry deep links must load the production app from the site root');
   }

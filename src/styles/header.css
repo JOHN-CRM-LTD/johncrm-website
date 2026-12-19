@@ -195,45 +195,10 @@
 }
 
 .mobile-nav-languages {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 52px;
-  border-bottom: 1px solid #e9eae4;
+  margin-bottom: 8px;
 }
 
-.mobile-nav-language__button {
-  padding: 8px 0;
-  border: 0;
-  background: transparent;
-  color: rgb(0 0 0 / 34%);
-  font: 500 11px/1.4 var(--font-mono, Inter, sans-serif);
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color 160ms ease;
-}
-
-.mobile-nav-language__button:hover {
-  color: rgb(0 0 0 / 65%);
-}
-
-.mobile-nav-language__button[data-active='true'] {
-  color: #000;
-  font-weight: 600;
-}
-
-.mobile-nav-language__button:focus-visible {
-  outline: 2px solid #102a32;
-  outline-offset: 3px;
-}
-
-.mobile-nav-language__divider {
-  width: 1px;
-  height: 12px;
-  background: rgb(0 0 0 / 16%);
-}
+.mobile-nav-languages button { padding-inline: 8px; }
 
 /* Keep the existing desktop controls comfortable on narrow tablets. */
 @media (min-width: 768px) and (max-width: 1023px) {

@@ -51,9 +51,8 @@ html:has(.product-site) { scroll-behavior: smooth; }
 .product-section-copy > p + p { margin-top: 16px; }
 .product-section-copy > .product-text-link { margin-top: 30px; }
 .conversation-demo { overflow: hidden; border: 1px solid #ffffff; border-radius: 20px; background: #fffefa; box-shadow: 0 18px 45px #19333a08; }
-.demo-tabs { display: flex; padding: 12px 15px 0; gap: 14px; border-bottom: 1px solid #e4e9e4; }
-.demo-tabs button { padding: 10px 0 14px; color: #738185; border-bottom: 2px solid transparent; background: transparent; font: 500 11px/1.4 Inter, sans-serif; }
-.demo-tabs button[aria-selected='true'] { color: #102a32; border-bottom-color: #216d89; }
+.demo-tabs { width: calc(100% - 24px); margin: 12px 12px 0; }
+.demo-tabs button { padding: 6px 4px; font-size: 12px; text-wrap: balance; }
 .conversation-header { display: flex; align-items: center; gap: 12px; padding: 20px; border-bottom: 1px solid #edf0eb; font-size: 12px; }
 .conversation-header small { display: block; margin-top: 4px; font-size: 10px; color: #6f7b81; }
 .conversation-header .demo-label { margin-left: auto; color: #76848a; font-size: 10px; }
@@ -72,9 +71,13 @@ html:has(.product-site) { scroll-behavior: smooth; }
 .section-introduction > p { max-width: 285px; font-size: 14px; }
 .retail-journey { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 55px; }
 .journey-step { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 12px 10px 18px; border-radius: 12px; background: transparent; color: #102a32; text-align: center; transition: background 200ms ease; }
-.journey-step:hover { background: #eeeee7; }
-.journey-icon { display: flex; justify-content: center; align-items: center; width: 68px; height: 68px; border: 1px solid #dde1da; border-radius: 50%; background: #f0f0e9; transition: background 300ms ease, color 300ms ease; }
-.journey-step[aria-pressed='true'] .journey-icon { background: #102a32; color: #f7f5f0; border-color: #102a32; }
+@media (hover: hover) {
+  .journey-step:hover { background: #eeeee7; }
+}
+.journey-icon { position: relative; display: flex; justify-content: center; align-items: center; width: 68px; height: 68px; border: 1px solid #dde1da; border-radius: 50%; background: #f0f0e9; transition: color 160ms ease; }
+.journey-icon .toggle-marker { inset: -1px; border-radius: 50%; z-index: 1; }
+.journey-icon svg { z-index: 2; }
+.journey-step[aria-pressed='true'] .journey-icon { color: #f7f5f0; }
 .journey-number { margin: 15px 0 6px; color: #73858a; font-size: 10px; letter-spacing: .06em; }
 .journey-step strong { font-size: 16px; font-weight: 500; letter-spacing: -.02em; }
 .journey-step > span:last-of-type { margin-top: 10px; max-width: 200px; color: #62747b; font-size: 12px; line-height: 1.6; }
@@ -180,8 +183,7 @@ html:has(.product-site) { scroll-behavior: smooth; }
   .preview-identity { font-size: 10px; gap: 8px; }
   .john-mark { width: 30px; height: 30px; }
   .preview-identity small { font-size: 8px; }
-  .demo-tabs { gap: 12px; }
-  .demo-tabs button { font-size: 10px; }
+  .demo-tabs button { padding-inline: 2px; font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.product-site) { scroll-behavior: auto; }

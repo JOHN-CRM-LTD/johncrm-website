@@ -11,8 +11,12 @@
 .integration-node { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; position: absolute; width: 20%; min-height: 100px; padding: 12px 6px; text-align: center; background: none; border: 0; border-radius: 10px; color: #566660; }
 .integration-node > img, .integration-node > svg { width: 36px; height: 36px; object-fit: contain; }
 .integration-node > strong { margin-top: 13px; font-size: 13px; line-height: 1.45; font-weight: 400; }
+.integration-node > strong, .integration-extra-channels button > span { position: relative; }
+.integration-map .toggle-marker { width: 18px; height: 2px; left: calc(50% - 9px); bottom: -5px; border-radius: 2px; }
 button.integration-node { padding-bottom: 23px; }
-button.integration-node:hover { background-color: #edf3f1; color: #216d89; }
+@media (hover: hover) {
+  button.integration-node:hover { background-color: #edf3f1; color: #216d89; }
+}
 .integration-node--webchat { left: 0; top: 40px; }
 .integration-node--business { right: 0; top: 40px; }
 .integration-node--whatsapp { left: 0; top: 260px; }
