@@ -6,6 +6,7 @@ import { SERVICES, languages, serviceTitle, type ServiceSlug } from './catalog';
 import outlines from './service-outlines.json';
 import { Action, Photo, crmOrigin, useScenes, useWords, useGallerySwipe } from './presentation';
 import { Website } from './Website';
+import { ServiceStories } from './ServiceStories';
 import '../../styles/services.css';
 
 type Chapter = [string, string, Parameters<typeof Photo>[0]['name'], string?];
@@ -149,6 +150,7 @@ function CRM() {
           ],
         ]}
       />
+      <ServiceStories service="john-crm" />
       <section className="sv-end" data-scene>
         <Photo name="crystal" />
         <div>
@@ -250,6 +252,7 @@ function Stays() {
           ],
         ]}
       />
+      <ServiceStories service="airbnb" />
       <section className="sv-rates" id="plans" data-scene>
         <div>
           <h2>{t('Hosting plans', '房东方案', '房東方案')}</h2>

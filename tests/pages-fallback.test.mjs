@@ -73,6 +73,28 @@ test('production build emits a GitHub Pages fallback for deep links', async () =
     assert.ok(html.includes('AI answers guests while you’re away'));
     assert.ok(html.includes('AI menu help and self-service ordering'));
 
+    // Stories must be readable in the pre-render, before the scroll effects start.
+    const cases = [...html.matchAll(/<section class="sv-case" data-story="([^"]+)"/g)];
+    const expected = {
+      airbnb: ['arrival', 'cleaner', 'repair', 'reservation'],
+      'john-crm': ['dinner', 'stock', 'points', 'cars'],
+    };
+    assert.deepEqual(cases.map(match => match[1]), expected[slug] ?? [], slug);
+    if (cases.length) {
+      const start = html.indexOf('<div class="sv-cases">');
+      const end = html.indexOf(slug === 'airbnb' ? 'class="sv-rates"' : 'class="sv-end"');
+      assert.ok(html.indexOf('id="explore"') > 0 && html.indexOf('id="explore"') < start);
+      assert.ok(start < cases[0].index && cases.at(-1).index < end);
+      const examples = html.slice(start, end);
+      assert.equal((examples.match(/class="sv-phone-bubble /g) ?? []).length, 12);
+      assert.equal((examples.match(/class="sv-story-result"/g) ?? []).length, 4);
+      assert.doesNotMatch(examples, /data-reveal="waiting"/);
+      for (const [, src] of examples.matchAll(/<img [^>]*src="([^"]+)"/g)) {
+        assert.match(src, /^\/(assets|services\/images)\//);
+        await readFile(new URL('../dist' + src, import.meta.url));
+      }
+    }
+
     const [nextSlug, nextName] = services[(index + 1) % services.length];
     const next = html.match(/<a [^>]*class="sv-next"[^>]*>.*?<\/a>/s)?.[0] ?? '';
     assert.ok(next.includes(`href="/services/${nextSlug}/"`));

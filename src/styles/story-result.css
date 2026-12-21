@@ -1,0 +1,83 @@
+.sv-story-result {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.sv-result-panel {
+  --u: calc(100cqw / 360);
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: calc(18 * var(--u));
+  background: #fff;
+  color: #102a32;
+  box-shadow: 0 calc(12 * var(--u)) calc(34 * var(--u)) rgb(11 41 43 / 16%);
+  font: 400 calc(15 * var(--u))/1.4 ServiceInter, Inter, Arial, sans-serif;
+  letter-spacing: normal;
+  white-space: pre;
+  text-align: left;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.sv-result-panel[data-dark="true"] {
+  background: #06333a;
+  color: #fff;
+}
+.sv-result-panel > * { position: absolute; }
+.sv-result-panel > svg { pointer-events: none; }
+.sv-result-panel > img {
+  object-fit: cover;
+  border-radius: calc(10 * var(--u));
+}
+.sv-result-label {
+  font-size: max(11px, calc(13 * var(--u)));
+  line-height: calc(18 * var(--u));
+  font-weight: 500;
+  letter-spacing: calc(-.1 * var(--u));
+}
+.sv-result-title {
+  font-weight: 600;
+  line-height: calc(30 * var(--u));
+  letter-spacing: calc(-.75 * var(--u));
+}
+.sv-result-gate {
+  font-size: calc(14 * var(--u));
+  line-height: calc(20 * var(--u));
+  font-weight: 600;
+  letter-spacing: calc(-.3 * var(--u));
+  text-align: center;
+}
+.sv-result-status, .sv-result-approved, .sv-result-budget, .sv-result-voucher {
+  font-size: calc(16 * var(--u));
+  line-height: calc(22 * var(--u));
+  letter-spacing: calc(-.2 * var(--u));
+}
+.sv-result-status {
+  color: #107467;
+  font-weight: 600;
+}
+.sv-result-approved {
+  color: #d8eeab;
+  font-weight: 500;
+}
+.sv-result-budget {
+  color: #52696c;
+  letter-spacing: calc(-.25 * var(--u));
+}
+.sv-result-reference {
+  color: #107467;
+  font-weight: 500;
+  line-height: calc(20 * var(--u));
+  letter-spacing: calc(-.15 * var(--u));
+}
+.sv-result-points {
+  font-size: calc(26 * var(--u));
+  line-height: calc(31 * var(--u));
+  font-weight: 500;
+  letter-spacing: calc(-.9 * var(--u));
+}
+.sv-result-voucher {
+  font-weight: 600;
+  line-height: calc(23 * var(--u));
+  letter-spacing: var(--u);
+}
