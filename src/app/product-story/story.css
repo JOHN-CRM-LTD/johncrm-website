@@ -194,6 +194,8 @@
  padding-bottom:min(4svh,44px);
 }
 .story-logos {
+ --logo-gap:1.05em;
+ --logo-duration:36s;
  display:flex;
  align-items:center;
  overflow:clip;
@@ -207,10 +209,10 @@
  justify-content:space-around;
  flex:none;
  min-width:100%;
- gap:1.05em;
- padding-inline:.525em;
+ gap:var(--logo-gap);
+ padding-inline:calc(var(--logo-gap) / 2);
  filter:url(#logo-ink);
- animation:story-marquee 36s linear -34s infinite;
+ animation:story-marquee var(--logo-duration) linear calc(2s - var(--logo-duration)) infinite;
 }
 .story-logo-set img { flex:none; height:auto; }
 @keyframes story-marquee {
@@ -264,9 +266,12 @@
 /* Balance the strip with space above the brand to preserve the headline and
    demo position. On short screens the top space can collapse completely. */
 .finale::before { content:""; }
-.finale::before, .finale .story-logos { flex:0 1 min(15svh,160px); }
+.finale::before, .finale .story-logos { flex:0 1 min(18svh,184px); }
 .finale .story-logos {
- width:min(880px,22em,100% + 48px);
+ --logo-gap:1.65em;
+ /* Keep the drift speed steady across the wider gaps. */
+ --logo-duration:40s;
+ width:min(820px,20em,100% + 48px);
  min-height:2em;
 }
 .story-plans { margin-top:18px; }
