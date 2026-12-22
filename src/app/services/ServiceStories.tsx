@@ -3,6 +3,9 @@ import { LanguageContext } from '../translations/language';
 import { stories, type ServiceStory, type StoryLanguage } from './storyData';
 import { StoryPhone } from './StoryPhone';
 import { StoryResult } from './StoryResult';
+import { kitchenStories, type KitchenId } from './kitchenData';
+import { KitchenDevice } from './KitchenDevice';
+import { KitchenResult } from './KitchenResult';
 import '../../styles/service-stories.css';
 
 // Coordinates on the 760 × 600 desktop illustration. The narrow version
@@ -11,8 +14,12 @@ type Layout = {
   photo: [number, number, number, number];
   phone: [number, number];
   result: [number, number];
+  deviceWidth?: number;
+  resultWidth?: number;
+  connector?: [number, number, string];
 };
-const layouts: Record<ServiceStory['id'], Layout> = {
+type Story = ServiceStory | (typeof kitchenStories)[number];
+const layouts: Record<ServiceStory['id'] | KitchenId, Layout> = {
   arrival:     { photo: [174, 24, 572, 496], phone: [22, 52],  result: [341, 374] },
   cleaner:     { photo: [12, 19, 539, 530],  phone: [453, 49], result: [38, 420] },
   repair:      { photo: [130, 74, 622, 463], phone: [6, 15],   result: [363, 371] },
@@ -21,6 +28,22 @@ const layouts: Record<ServiceStory['id'], Layout> = {
   stock:       { photo: [12, 31, 558, 547],  phone: [463, 8],  result: [52, 392] },
   points:      { photo: [166, 22, 535, 556], phone: [10, 38],  result: [385, 395] },
   cars:        { photo: [5, 64, 611, 445],   phone: [467, 18], result: [45, 402] },
+  menu: {
+    photo: [153, 13, 574, 532], phone: [12, 44], result: [378, 433], resultWidth: 366,
+    connector: [295, 441, 'M295 441 C316 441 314 401 351 401 H420 Q444 401 444 425 V445'],
+  },
+  table: {
+    photo: [7, 6, 535, 518], phone: [472, 53], result: [38, 359], resultWidth: 386,
+    connector: [459, 309, 'M459 309 H381 Q352 309 352 338 V370'],
+  },
+  pass: {
+    photo: [247, 9, 504, 494], phone: [1, 117], deviceWidth: 339, result: [374, 418], resultWidth: 372,
+    connector: [353, 265, 'M353 265 H376 Q402 265 402 291 V430'],
+  },
+  pickup: {
+    photo: [14, 45, 560, 521], phone: [463, 9], result: [69, 433], resultWidth: 362,
+    connector: [450, 235, 'M450 235 H413 Q387 235 387 262 V443'],
+  },
 };
 
 function position([x, y, width, height]: number[]) {
@@ -32,7 +55,7 @@ function position([x, y, width, height]: number[]) {
   } as CSSProperties;
 }
 
-function Connector({ phone, result }: Layout) {
+function chatConnector({ phone, result }: Layout): [number, number, string] {
   const right = phone[0] > result[0];
   const dx = right ? -1 : 1;
   const x = phone[0] + (right ? -11 : 281);
@@ -43,6 +66,11 @@ function Connector({ phone, result }: Layout) {
     `M${x} ${y} C${x + dx * 26} ${y} ${x + dx * 14} ${bend} ${x + dx * 55} ${bend}`,
     `H${end - dx * 24} Q${end} ${bend} ${end} ${bend + 24} V${result[1] + 8}`,
   ].join(' ');
+  return [x, y, path];
+}
+
+function Connector(layout: Layout) {
+  const [x, y, path] = layout.connector ?? chatConnector(layout);
   return (
     <svg className="sv-case-connector sv-case-reveal" viewBox="0 0 760 600" fill="none" aria-hidden="true">
       <path d={path} stroke="#123239" strokeOpacity=".2" strokeWidth="4" />
@@ -52,34 +80,37 @@ function Connector({ phone, result }: Layout) {
   );
 }
 
-function Illustration({ story, lang }: { story: ServiceStory; lang: StoryLanguage }) {
+function Illustration({ story, lang }: { story: Story; lang: StoryLanguage }) {
   const layout = layouts[story.id];
+  const kitchen = story.service === 'kitchens';
+  const photo = '/services/stories/' + (kitchen ? 'kitchens/' : '') + story.id;
   return (
     <div className="sv-case-art">
       <picture>
-        <source media="(max-width: 1099px)" srcSet={`/services/stories/${story.id}.mobile.webp`} />
+        <source media="(max-width: 1099px)" srcSet={photo + '.mobile.webp'} />
         <img
           className="sv-case-photo"
           style={position(layout.photo)}
-          src={`/services/stories/${story.id}.webp`}
+          src={photo + '.webp'}
           loading="lazy"
           decoding="async"
           alt=""
         />
       </picture>
       <Connector {...layout} />
-      <div className="sv-case-device" style={position([...layout.phone, 270])}>
-        <StoryPhone story={story} lang={lang} />
+      <div className="sv-case-device" style={position([...layout.phone, layout.deviceWidth ?? 270])}>
+        {kitchen ? <KitchenDevice id={story.id} lang={lang} /> : <StoryPhone story={story} lang={lang} />}
       </div>
-      <div className="sv-case-result sv-case-reveal" style={position([...layout.result, 360])}>
-        <StoryResult story={story} lang={lang} />
+      <div className="sv-case-result sv-case-reveal" style={position([...layout.result, layout.resultWidth ?? 360])}>
+        {kitchen ? <KitchenResult id={story.id} lang={lang} /> : <StoryResult story={story} lang={lang} />}
       </div>
     </div>
   );
 }
 
-export function ServiceStories({ service }: { service: ServiceStory['service'] }) {
+export function ServiceStories({ service }: { service: Story['service'] }) {
   const lang = useContext(LanguageContext).toLowerCase() as StoryLanguage;
+  const selected = service === 'kitchens' ? kitchenStories : stories.filter(story => story.service === service);
   const container = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -112,8 +143,8 @@ export function ServiceStories({ service }: { service: ServiceStory['service'] }
   }, [service]);
 
   return (
-    <div className="sv-cases" ref={container}>
-      {stories.filter(story => story.service === service).map((story, index) => (
+    <div className="sv-cases" data-service={service} ref={container}>
+      {selected.map((story, index) => (
         <section className="sv-case" data-story={story.id} id={story.id} key={story.id} aria-labelledby={story.id + '-title'}>
           <div className="sv-case-inner">
             <div className="sv-case-copy">

@@ -2,6 +2,7 @@ import { useCallback, useContext, useEffect, useRef, useState, type FormEvent } 
 import { ArrowLeft, ArrowRight, Check, FileUp, Images, X } from 'lucide-react';
 import { LanguageContext } from '../translations/language';
 import { Action, crmOrigin, Photo, useWords, useGallerySwipe } from './presentation';
+import { WebsitePrice, websitePrice } from './WebsitePrice';
 
 function Gallery() {
   const t = useWords();
@@ -84,6 +85,7 @@ function Gallery() {
       </div>
       <div className="sv-intro">
         <p>{t('One page. Designed around you.', '一页网站，为您量身打造。', '一頁網站，為您度身打造。')}</p>
+        <WebsitePrice />
         <Action href="#brief" light={slide === 2}>{t('Start your brief', '填写需求', '填寫需求')}</Action>
       </div>
       <div className="sv-controls">
@@ -151,7 +153,7 @@ export function Website() {
     t('Hello.', '您好。', '您好。'),
     t('Your idea.', '您的想法', '您的想法'),
     t('Inspiration', '设计灵感', '設計靈感'),
-    'USD 799',
+    websitePrice,
   ];
   // Focus the new heading as it mounts. A delayed focus can interrupt a
   // visitor who has already started typing in the next field.

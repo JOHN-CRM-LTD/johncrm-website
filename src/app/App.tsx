@@ -39,6 +39,7 @@ import ProductStory from './components/ProductStory';
 import ProductMenu, { PRODUCTS, type ProductSlug } from './components/ProductMenu';
 import ProductPage from './components/ProductPage';
 import { SERVICES, wording } from './services/catalog';
+import { WebsitePrice } from './services/WebsitePrice';
 import IndustriesMenu from './components/IndustriesMenu';
 import SupportMenu from './components/SupportMenu';
 import { INDUSTRIES } from './industries/catalog';
@@ -1873,6 +1874,7 @@ function Pricing({ currency, language }: { currency: CurrencyCode; language: Lan
   const [interval, setInterval] = useState<BillingInterval>('month');
   const pricing = CURRENCY_PRICING[currency];
   const copy = SITE_COPY[language].pricing;
+  const t = wording(language);
 
   return (
     <section id="pricing" tabIndex={-1} data-motion-section className="bg-[#F8F8F6] py-32">
@@ -1985,6 +1987,16 @@ function Pricing({ currency, language }: { currency: CurrencyCode; language: Lan
             })}
           </div>
           <p className="mt-8 text-center text-black/40">{copy.channelNote}</p>
+          <aside className="pricing-website">
+            <div>
+              <h3>{t('Custom Website', '定制网站', '訂製網站')}</h3>
+              <p>{t('One page. Designed around you.', '一页网站，为您量身打造。', '一頁網站，為您度身打造。')}</p>
+            </div>
+            <WebsitePrice />
+            <a className="site-action site-action--outline" href="/services/custom-website/">
+              {t('View designs', '查看设计', '查看設計')} <ArrowRight aria-hidden="true" />
+            </a>
+          </aside>
         </div>
       </div>
     </section>

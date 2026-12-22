@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import {
   AirVent, CalendarCheck, CalendarDays, Car, CheckCheck, ChevronLeft, EllipsisVertical,
   Images, Phone, Reply, ShoppingBag, Ticket, Wifi, type LucideIcon,
@@ -62,9 +62,25 @@ export function StoryPhone({ story, lang }: { story: ServiceStory; lang: StoryLa
   );
 
   return (
+    <ChatPhone lang={lang} name={name} avatar={avatar} hostReply={hostReply}>
+      {messages}
+    </ChatPhone>
+  );
+}
+
+export function ChatPhone({ lang, name, avatar, hostReply, clock = '9:41', children }: {
+  lang: StoryLanguage;
+  name: string;
+  avatar: string;
+  hostReply?: boolean;
+  clock?: string;
+  children: ReactNode;
+}) {
+  const t = (en: string, hk: string, cn = hk) => ({ en, hk, cn })[lang];
+  return (
     <div className="sv-story-phone" lang={t('en', 'zh-HK', 'zh-CN')}>
       <div className="sv-phone-shell" aria-hidden="true">
-        <span className="sv-phone-clock">9:41</span>
+        <span className="sv-phone-clock">{clock}</span>
         <div className="sv-phone-contact">
           <ChevronLeft strokeWidth={2.3} />
           <img src={`/services/images/avatar-${avatar}.webp`} alt="" width={30} height={30} loading="lazy" decoding="async" />
@@ -80,7 +96,7 @@ export function StoryPhone({ story, lang }: { story: ServiceStory; lang: StoryLa
         <span className="sv-phone-day">{t('Today', '今天')}</span>
       </div>
       <ol className="sv-phone-messages" role="list" aria-label={t(`Chat with ${name}`, `與 ${name} 的對話`, `与 ${name} 的对话`)}>
-        {messages}
+        {children}
       </ol>
     </div>
   );

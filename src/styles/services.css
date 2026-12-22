@@ -686,9 +686,12 @@
 }
 .sv-gallery .sv-intro {
   width: 26vw;
-  gap: 1.25em;
-  bottom: 6%;
+  gap: 6px;
+  bottom: 4%;
 }
+.sv-gallery .sv-intro .site-action { margin-top: 10px; }
+.sv-gallery .website-price small { font-size: 12px; }
+.sv-gallery[data-slide='2'] .website-price small { color: var(--paper); }
 .sv-gallery:not([data-slide='2']) .sv-intro p { color: var(--landing-muted); }
 .sv-controls {
   position: absolute;
@@ -945,13 +948,18 @@
   margin-left: 31vw;
 }
 @media (min-width: 768px) {
+  /* Reserve room for the caption, one-time price and brief link. */
+  .sv-gallery[data-slide] .sv-side {
+    height: auto;
+    bottom: max(32%, 4% + 188px);
+  }
+  .sv-gallery[data-slide='1'] .sv-side { bottom: max(34%, 4% + 188px); }
   .sv:lang(zh) .sv-gallery[data-slide='0'] .sv-lettering {
     top: 6%;
   }
   .sv:lang(zh) .sv-gallery[data-slide='0'] .sv-side {
     top: max(36%, 6% + 16.5vw);
-    height: auto;
-    bottom: 29%;
+    bottom: max(29%, 4% + 165px);
   }
   .sv:lang(zh) .sv-kitchen h1 {
     top: 7%;
@@ -1032,12 +1040,8 @@
 }
 
 @media (min-width: 768px) and (max-width: 1060px) {
-  .sv-gallery .sv-intro,
   .sv-kitchen .sv-intro {
     gap: 1em;
-  }
-  .sv-gallery .sv-intro {
-    bottom: 4%;
   }
   .sv-stays .sv-intro {
     width: 37vw;
@@ -1229,7 +1233,7 @@
     font-size: 11.28vw;
   }
   .sv-campaign {
-    bottom: 148px;
+    bottom: 183px;
     overflow: hidden;
   }
   .sv-gallery[data-slide] .sv-primary {
@@ -1282,12 +1286,8 @@
     font-size: min(23vw, 135px);
   }
   .sv-gallery .sv-intro {
-    bottom: 26px;
-    width: 50%;
-    gap: 0.85em;
-  }
-  .sv-gallery .sv-intro p {
-    max-width: 10em;
+    bottom: 21px;
+    width: 89.6%;
   }
   .sv-controls {
     width: 42%;

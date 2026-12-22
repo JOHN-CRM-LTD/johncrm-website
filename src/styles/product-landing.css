@@ -129,6 +129,33 @@ html:has(.landing-site, .legal-site) {
 .landing-site #pricing p[class*='text-white/'], .landing-site #pricing li span[class*='text-white/'] { color: #c1d0d2; }
 .landing-site #pricing li svg { color: var(--landing-accent); margin-top: 5px; }
 .landing-site #pricing .pricing-card.bg-black li svg { color: #aad5de; }
+.pricing-website {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  margin-top: 40px;
+  padding: 30px 24px;
+  border-block: 1px solid var(--landing-line);
+}
+.pricing-website > div:first-child { margin-right: auto; }
+.pricing-website h3, .website-price strong {
+  display: block;
+  font-size: clamp(19px, 1.65vw, 25px);
+  letter-spacing: -.035em;
+  line-height: 1.3;
+  font-weight: 500;
+}
+.website-price small, .pricing-website p {
+  display: block;
+  margin-top: 4px;
+  color: var(--landing-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+@media (max-width: 767px) {
+  .pricing-website { flex-direction: column; align-items: flex-start; gap: 18px; padding: 26px; }
+  .pricing-website .site-action { width: 100%; }
+}
 
 /* Full, softly outlined fields make the contact form feel part of the product. */
 .landing-site .contact-panel { padding: clamp(24px, 3.2vw, 44px); border: 1px solid #ffffff1a; border-radius: var(--radius-panel); background: #102a32; color: #f7f5f0; color-scheme: dark; }

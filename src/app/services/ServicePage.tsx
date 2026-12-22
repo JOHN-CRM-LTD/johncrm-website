@@ -372,6 +372,7 @@ function Kitchens() {
       >
         <Action href={sales}>{t('Contact Sales', '联系销售团队', '聯絡銷售團隊')}</Action>
       </Story>
+      <ServiceStories service="kitchens" />
     </>
   );
 }

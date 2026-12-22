@@ -4,6 +4,11 @@ import test from 'node:test';
 
 const appSource = await readFile(new URL('../src/app/App.tsx', import.meta.url), 'utf8');
 
+test('homepage pricing lists the one-time website offer separately and links to the designs', () => {
+  const pricing = appSource.split('<section id="pricing"')[1].split('</section>')[0];
+  assert.match(pricing, /<aside className="pricing-website">.*?Custom Website.*?<WebsitePrice \/>.*?href="\/services\/custom-website\/".*?<\/aside>/s);
+});
+
 test('enterprise pricing card shows custom pricing scoped by project', () => {
   assert.match(appSource, /name: 'Enterprise',\s*priceKey: 'enterprise',/);
   assert.match(appSource, /customPrice: 'Custom',/);

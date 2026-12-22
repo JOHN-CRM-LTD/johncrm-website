@@ -39,6 +39,17 @@ function checkStoryPhone(story, id) {
   assert.deepEqual(points.map(([, amount]) => amount), ['720', '−500', '220']);
 }
 
+function checkKitchenStories(examples) {
+  const [menu, table, pass, pickup] = examples.split('<section class="sv-case"').slice(1);
+  assert.equal((examples.match(/class="sv-kr-result"/g) ?? []).length, 4);
+  assert.match(menu, /data-outgoing="true"[^>]*>.*?Anything vegetarian.*?data-outgoing="false".*?HK\$128.*?Can I see a photo\?.*?dish\.webp/s);
+  assert.match(table, /Table 8.*?Order sent.*?HK\$352.*?Sparkling water.*?\$38.*?HK\$390/s);
+  assert.match(pass, /Ready for delivery.*?Table 8.*?#38.*?2 × Tomato bruschetta.*?More to come.*?Delivered/s);
+  assert.match(pass, /Kitchen ticket.*?Table 8.*?#38.*?Ready.*?2 × Mushroom tagliatelle.*?Cooking/s);
+  assert.match(pickup, /Pickup #57.*?Ready about 12:40.*?Pay at the counter.*?#57.*?Ready to collect/s);
+  assert.doesNotMatch(examples, /<(?:button|input|form|a)\b/, 'example orders are illustrations');
+}
+
 test('production build emits a GitHub Pages fallback for deep links', async () => {
   await execAsync('npm run build', {
     cwd: fileURLToPath(new URL('..', import.meta.url)),
@@ -110,16 +121,23 @@ test('production build emits a GitHub Pages fallback for deep links', async () =
     const expected = {
       airbnb: ['arrival', 'cleaner', 'repair', 'reservation'],
       'john-crm': ['dinner', 'stock', 'points', 'cars'],
+      kitchens: ['menu', 'table', 'pass', 'pickup'],
     };
     assert.deepEqual(cases.map(match => match[1]), expected[slug] ?? [], slug);
     if (cases.length) {
-      const start = html.indexOf('<div class="sv-cases">');
-      const end = html.indexOf(slug === 'airbnb' ? 'class="sv-rates"' : 'class="sv-end"');
+      const start = html.indexOf('<div class="sv-cases"');
+      const after = { airbnb: 'sv-rates', 'john-crm': 'sv-end', kitchens: 'sv-next' };
+      const end = html.indexOf('class="' + after[slug] + '"');
       assert.ok(html.indexOf('id="explore"') > 0 && html.indexOf('id="explore"') < start);
       assert.ok(start < cases[0].index && cases.at(-1).index < end);
-      const examples = html.slice(start, end);
-      assert.equal((examples.match(/class="sv-phone-bubble /g) ?? []).length, 12);
-      assert.equal((examples.match(/class="sv-story-result"/g) ?? []).length, 4);
+      const examples = html.slice(start, html.lastIndexOf('</section>', end));
+      if (slug === 'kitchens') {
+        assert.equal((html.slice(0, start).match(/href="\/\?service=kitchens#contact"/g) ?? []).length, 2);
+        checkKitchenStories(examples);
+      } else {
+        assert.equal((examples.match(/class="sv-phone-bubble /g) ?? []).length, 12);
+        assert.equal((examples.match(/class="sv-story-result"/g) ?? []).length, 4);
+      }
       assert.doesNotMatch(examples, /data-reveal="waiting"/);
       for (const match of cases) {
         const id = match[1];
@@ -128,9 +146,10 @@ test('production build emits a GitHub Pages fallback for deep links', async () =
         }
       }
       const mobilePhotos = [...examples.matchAll(/<source [^>]*srcset="([^"]+)"/gi)].map(match => match[1]);
-      assert.deepEqual(mobilePhotos, expected[slug].map(id => '/services/stories/' + id + '.mobile.webp'));
+      const base = slug === 'kitchens' ? '/services/stories/kitchens/' : '/services/stories/';
+      assert.deepEqual(mobilePhotos, expected[slug].map(id => base + id + '.mobile.webp'));
       for (const src of mobilePhotos) await readFile(new URL('../dist' + src, import.meta.url));
-      for (const id of expected[slug]) assert.ok(examples.includes('src="/services/stories/' + id + '.webp"'), id);
+      for (const id of expected[slug]) assert.ok(examples.includes('src="' + base + id + '.webp"'), id);
       assert.equal(examples.includes('src="/services/stories/jacket.webp"'), slug === 'john-crm');
       for (const [, src] of examples.matchAll(/<img [^>]*src="([^"]+)"/g)) {
         assert.match(src, /^\/(assets|services\/(images|stories))\//);
@@ -165,7 +184,9 @@ test('production build emits a GitHub Pages fallback for deep links', async () =
     for (const link of ['/product/john-ai','/product/automations','/product/integrations','/webchat/']) {
       assert.ok(html.includes('href="' + link + '"'), link);
     }
-    if (slug === 'custom-website') assert.doesNotMatch(html, /USD 799/);
+    if (slug === 'custom-website') {
+      assert.match(html, /Starts at USD 799\*.*?\* One payment after approval\..*?href="#brief"/s);
+    }
     if (slug === 'kitchens') assert.match(html, /Enterprise only in Australia and Hong Kong/);
     if (slug === 'airbnb') assert.match(html, /profile=hospitality&amp;plan=plus&amp;interval=month/);
   }
