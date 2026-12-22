@@ -14,3 +14,11 @@ The standalone brochure header is hidden because the site supplies one shared he
 Every event listener and animation frame belongs to the mounted controller and is released on cleanup. Preserve that lifecycle when editing: React StrictMode mounts the controller twice during development.
 
 The source brochure is an independent deliverable. Later edits to that file are not automatically synchronized into this website; apply content and timing changes to the files above as well.
+
+## Opening and closing logo strips
+
+List each logo once in `.story-logo-set` in `story.html`. The controller duplicates the row for the continuous loop, hides the repeat from assistive technology and reuses the strip below “Book a demo” in the last chapter. Reduced motion leaves one manually scrollable row in each chapter.
+
+The files in `public/brand/marquee/` are served locally. Transparent marks use the same `--muted` ink as the intro text. The Tom Lee and Puising originals have opaque backgrounds, so the SVG filters in `story.html` isolate their lettering first. Remove the individual filter when replacing either with transparent artwork.
+
+Artwork comes from [The Rink](https://therinkelements.com/logo-wordmark.png), [OnePile](https://www.onepiletech.com/), the Bookkin website’s open-book icon and Manrope 800 wordmark, [IGF Kenya](https://www.igf2026.ke/images/logo-igf2026-full.png), [Tom Lee Music](https://hkboss.com.hk/assets/img/logo/logo-tomlee.png), [University of Technology Sydney](https://www.uts.edu.au/globalassets/resizer/restricted/media/all-pages-sitewide/footer/restricteduts-logofooter.svg), [BOSS Software](https://hkboss.com.hk/assets/img/hkboss-logo@2x.png), the supplied Puising 培升 artwork and the [United Nations logo on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Logo_of_the_United_Nations.svg).

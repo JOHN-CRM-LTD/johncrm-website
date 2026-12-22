@@ -20,8 +20,8 @@
     "file": "assets/jsx-runtime-BSv-comE.js",
     "name": "jsx-runtime"
   },
-  "_main-4LKUvS_F.js": {
-    "file": "assets/main-4LKUvS_F.js",
+  "_main-D4Bc-BLo.js": {
+    "file": "assets/main-D4Bc-BLo.js",
     "name": "main",
     "imports": [
       "_jsx-runtime-BSv-comE.js",
@@ -73,13 +73,13 @@
     ]
   },
   "src/app/components/IndustryPage.tsx": {
-    "file": "assets/IndustryPage-CZvDXj6u.js",
+    "file": "assets/IndustryPage-CToVQwH4.js",
     "name": "IndustryPage",
     "src": "src/app/components/IndustryPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BSv-comE.js",
-      "_main-4LKUvS_F.js",
+      "_main-D4Bc-BLo.js",
       "_johncrm-CjPhpjyz.js",
       "_presentation-BjmNQ0_0.js",
       "_catalog-CWLemj75.js",
@@ -104,13 +104,13 @@
     ]
   },
   "src/app/docs/DocsPage.tsx": {
-    "file": "assets/DocsPage-CTZyih2I.js",
+    "file": "assets/DocsPage-Bwr4Ob4U.js",
     "name": "DocsPage",
     "src": "src/app/docs/DocsPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BSv-comE.js",
-      "_main-4LKUvS_F.js",
+      "_main-D4Bc-BLo.js",
       "_johncrm-CjPhpjyz.js",
       "_plus-B9BgxicA.js",
       "_users-BT1Dlw4J.js"
@@ -120,13 +120,13 @@
     ]
   },
   "src/app/services/ServicePage.tsx": {
-    "file": "assets/ServicePage-CX_M-a6r.js",
+    "file": "assets/ServicePage-CHR2nAwy.js",
     "name": "ServicePage",
     "src": "src/app/services/ServicePage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BSv-comE.js",
-      "_main-4LKUvS_F.js",
+      "_main-D4Bc-BLo.js",
       "_presentation-BjmNQ0_0.js",
       "_catalog-CWLemj75.js",
       "_plus-B9BgxicA.js"

@@ -13,6 +13,13 @@ export function mountProductStory(root, {host, language: initialLanguage='en', o
 
  const $ = id => root.getElementById(id);
  const all = selector => [...root.querySelectorAll(selector)];
+ // Each set travels exactly its own width. Only announce the originals.
+ const strip = root.querySelector('.story-logos');
+ const repeat = strip.querySelector('.story-logo-set').cloneNode(true);
+ repeat.setAttribute('aria-hidden', 'true');
+ strip.append(repeat);
+ root.querySelector('#demo .cta').after(strip.cloneNode(true));
+
  const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
  const logo = root.querySelector('.brand .light').src;
  const tick = root.querySelector('#knowledge-ready img').src;
@@ -446,6 +453,27 @@ export function mountProductStory(root, {host, language: initialLanguage='en', o
   const layoutKey=`${mobile}:${compact}`;
   if(layoutKey!==networkLayoutKey){networkLayoutKey=layoutKey;makeNetwork(mobile,compact)}
   dimensions={w,h,mobile,top:host.getBoundingClientRect().top+scrollY,total:Math.max(1,$('story').offsetHeight-h)};
+  // When the intro spans the page, fit both previews below the tour button.
+  // Use layout dimensions so the scroll transforms never affect the measurement.
+  const stacked = overviewEl.offsetWidth > w / 2;
+  const heroTop = stacked
+   ? Math.max(325, overviewEl.offsetTop + overviewEl.offsetHeight + 26)
+   : Math.max(Math.min(122, h * .23), h * .13);
+  const heroBottom = stacked ? 125 : Math.min(110, h * .23);
+  const heroScale = stacked
+   ? Math.min((w - 20) / 720, (h - heroTop - heroBottom - 5) / 570, .60)
+   : Math.min(w * .84 / 1120, (h - heroTop - heroBottom) / 570, 1.30);
+  const phoneScale = stacked
+   ? Math.min(.50, (h - heroTop - 105) / 612)
+   : Math.min(.84, (570 * heroScale - Math.min(92, h * .16)) / 612);
+  dimensions.hero = {
+   scale: heroScale,
+   x: stacked ? Math.max(80, 24 + 560 * heroScale - w / 2) : w * .45 + 560 * heroScale - w / 2,
+   y: h / 2 - heroBottom - 285 * heroScale,
+   phoneScale,
+   phoneX: Math.min(w * (stacked ? .29 : .35), w / 2 - 153 * phoneScale - (stacked ? 12 : 24)),
+   phoneY: h / 2 - (stacked ? 105 : 88) - 306 * phoneScale,
+  };
   dimensions.phoneScale=Math.min((w-52)/306,(h-157)/612,1.04);
   const retailThreadStyle=getComputedStyle(retailThread),retailSpace=retailThread.clientHeight-parseFloat(retailThreadStyle.paddingTop)-parseFloat(retailThreadStyle.paddingBottom);
   // Each arrival scrolls enough to fit its content, including the product photo.
@@ -493,13 +521,11 @@ export function mountProductStory(root, {host, language: initialLanguage='en', o
  }
  show(overviewEl,1-entry);overviewEl.style.transform=`translateY(${-entry*35}px)`;accessibility(overviewEl,entry<.5);
   // The opening app exits before the phone conversation settles in the centre.
-  const heroScale=mobile?Math.min((w-20)/720,(h-455)/570,.60):Math.min(w*.84/1120,(h-Math.max(122,h*.13)-110)/570,1.30);
-  const hx=mobile?Math.max(80,24+1120*heroScale/2-w/2):w*.45+1120*heroScale/2-w/2,hy=mobile?h/2-125-570*heroScale/2:h/2-110-570*heroScale/2;
- pose(heroCrm,hx+entry*(mobile?200:200),hy+entry*35,heroScale*(1-.06*entry),1-ease(10,16,p));
- accessibility(heroCrm,p<14);
-  const heroPhoneScale=mobile?Math.min(.50,(h-430)/612):Math.min(.84,(570*heroScale-92)/612);
-  const phoneEnter=ease(10,19,p),phoneScale=lerp(heroPhoneScale,dimensions.phoneScale,phoneEnter)*(1-.72*retailOut);
-  const px=lerp(mobile?Math.min(w*.29,w/2-306*heroPhoneScale/2-12):Math.min(w*.35,w/2-306*heroPhoneScale/2-24),0,phoneEnter),py=lerp(mobile?h/2-105-612*heroPhoneScale/2:h/2-88-612*heroPhoneScale/2,12,phoneEnter)-retailOut*35;
+  const {hero}=dimensions;
+  pose(heroCrm,hero.x+entry*200,hero.y+entry*35,hero.scale*(1-.06*entry),1-ease(10,16,p));
+  accessibility(heroCrm,p<14);
+  const phoneEnter=ease(10,19,p),phoneScale=lerp(hero.phoneScale,dimensions.phoneScale,phoneEnter)*(1-.72*retailOut);
+  const px=lerp(hero.phoneX,0,phoneEnter),py=lerp(hero.phoneY,12,phoneEnter)-retailOut*35;
  pose(retailPhone,px,py,phoneScale,1-retailOut);
  accessibility(retailPhone,p>=14&&p<34);
   const retailArrivals=retailEntranceRanges.map(([from,to])=>ease(from,to,p));
