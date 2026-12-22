@@ -91,6 +91,14 @@
 }
 .sv-case-result { --case-delay: 1050ms; }
 
+/* Give the member time to read both replies before the illustrated tap. */
+.sv-case[data-story="points"] .sv-phone-bubble:first-child { --case-delay: 80ms; }
+.sv-case[data-story="points"] .sv-phone-bubble:nth-child(2) { --case-delay: 1930ms; }
+.sv-case[data-story="points"] .sv-phone-bubble:nth-child(3) { --case-delay: 2480ms; }
+.sv-case[data-story="points"] .sv-phone-ticket { --case-delay: 2690ms; }
+.sv-case[data-story="points"] .sv-case-connector { --case-delay: 2760ms; }
+.sv-case[data-story="points"] .sv-case-result { --case-delay: 2890ms; }
+
 /* Keep the phone and receipt legible beside the copy on small laptops. */
 @media (min-width: 768px) and (max-width: 1099px) {
   .sv-case .sv-case-inner, .sv-case:nth-child(even) .sv-case-inner {
@@ -151,6 +159,14 @@
   .sv-case-art[data-reveal="playing"] .sv-case-reveal {
     animation: sv-case-in 480ms var(--ease) var(--case-delay, 0ms) backwards;
   }
+  .sv-case-art[data-reveal="playing"] .sv-phone-replies > span:first-child {
+    animation: sv-phone-tap 380ms ease-out 1550ms backwards;
+  }
+}
+@keyframes sv-phone-tap {
+  from { background: white; color: #107467; }
+  45% { background: #0b584f; color: white; transform: scale(.92); }
+  to { transform: scale(1); }
 }
 @keyframes sv-case-in {
   from { opacity: 0; translate: 0 10px; }

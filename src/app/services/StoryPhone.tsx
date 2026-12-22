@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import {
   AirVent, CalendarCheck, CalendarDays, Car, CheckCheck, ChevronLeft, EllipsisVertical,
-  Images, Phone, ShoppingBag, Ticket, Wifi, type LucideIcon,
+  Images, Phone, Reply, ShoppingBag, Ticket, Wifi, type LucideIcon,
 } from 'lucide-react';
 import type { ServiceStory, StoryLanguage } from './storyData';
 import '../../styles/story-phone.css';
@@ -16,7 +16,7 @@ export function StoryPhone({ story, lang }: { story: ServiceStory; lang: StoryLa
     arrival: ['Seaside House', 'villa', t('Private guest guide', '私人住客指南'), t('Wi-Fi from 3 pm', '下午 3 時開放 Wi-Fi', '下午 3 点开放 Wi-Fi'), Wifi],
     cleaner: ['Seaside House', 'villa', t('Spill in the bedroom', '睡房有污漬', '卧室有污渍'), t('Photo received', '已收到相片', '已收到照片'), Images],
     repair: ['Seaside House', 'villa', t('Bedroom AC', '睡房冷氣', '卧室空调'), t('Service request', '維修要求', '维修请求'), AirVent],
-    reservation: ['Sophie', 'education', t('Reservation', '預訂紀錄', '预订记录'), t('Seaside House  ·  3 nights', '海邊小屋  ·  3 晚', '海边小屋  ·  3 晚'), CalendarDays],
+    reservation: ['Seaside House', 'villa', t('Reservation', '預訂紀錄', '预订记录'), t('Sophie  ·  3 nights', 'Sophie  ·  3 晚'), CalendarDays],
     dinner: ['Juniper', 'dining', t('Table confirmed', '訂座成功', '订座成功'), t('4 guests  ·  #JR384', '4 位  ·  #JR384'), CalendarCheck],
     stock: ['West End', 'retail', t('Pickup at Central', '中環店取貨', '中环店取货'), t('Today at 5  ·  #CL52', '今日 5 時  ·  #CL52', '今天 5 点  ·  #CL52'), ShoppingBag],
     points: ['Maison', 'parfum', t('View coupon', '查看優惠券', '查看优惠券'), 'MAY22  ↗', Ticket],
@@ -24,23 +24,29 @@ export function StoryPhone({ story, lang }: { story: ServiceStory; lang: StoryLa
   };
   const { id } = story;
   const [name, avatar, title, detail, Icon] = conversations[id];
-  const hostView = id === 'reservation';
+  const hostReply = id === 'reservation';
+  const rewards = id === 'points';
   const guest = ['arrival', 'cleaner', 'repair', 'reservation'].includes(id);
   const customer = guest ? t('Guest', '住客', '房客') : t('Customer', '顧客', '顾客');
-  const business = hostView ? t('Host', '房東', '房东') : 'John';
+  const business = hostReply ? t('Host', '房東', '房东') : 'John';
 
   const messages = story.chat[lang].map((message, i) => {
     const fromBusiness = (i % 2 === 0) === story.startsJohn;
-    // Only the connected reservation is shown from the host's inbox.
-    const outgoing = hostView ? fromBusiness : !fromBusiness;
+    const outgoing = !fromBusiness;
     return (
-      <li className="sv-phone-bubble sv-case-reveal" data-outgoing={outgoing} key={i} style={delay(80 + i * 275)}>
+      <li className="sv-phone-bubble sv-case-reveal" data-outgoing={outgoing} key={i} style={rewards ? undefined : delay(80 + i * 275)}>
         <span className="sr-only">{fromBusiness ? business : customer}{t(': ', '：')}</span>
         {message}
         <span className="sv-phone-time" aria-hidden="true">
           9:{37 + i}
           {outgoing && <CheckCheck />}
         </span>
+        {rewards && i === 0 && (
+          <span className="sv-phone-replies" aria-hidden="true">
+            <span><Reply />{story.chat[lang][1]}</span>
+            <span><Reply />{t('No', '不兌換', '不兑换')}</span>
+          </span>
+        )}
       </li>
     );
   });
@@ -49,7 +55,7 @@ export function StoryPhone({ story, lang }: { story: ServiceStory; lang: StoryLa
   // before the buyer's choice. Confirmations follow the last message.
   const position = ['cleaner', 'repair', 'reservation'].includes(id) ? 0 : id === 'cars' ? 2 : messages.length;
   messages.splice(position, 0,
-    <li className="sv-phone-ticket sv-case-reveal" key="ticket" style={delay(position ? 880 : 0)}>
+    <li className="sv-phone-ticket sv-case-reveal" key="ticket" style={rewards ? undefined : delay(position ? 880 : 0)}>
       <span className="sv-phone-icon" aria-hidden="true"><Icon strokeWidth={1.7} /></span>
       <span>{title}<span className="sv-phone-detail">{detail}</span></span>
     </li>,
@@ -65,7 +71,7 @@ export function StoryPhone({ story, lang }: { story: ServiceStory; lang: StoryLa
           <span>
             {name}
             <span className="sv-phone-channel">
-              {hostView ? t('Airbnb guest', 'Airbnb 住客', 'Airbnb 房客') : t('Business account', '商業帳戶', '企业账户')}
+              {hostReply ? t('Airbnb host', 'Airbnb 房東', 'Airbnb 房东') : t('Business account', '商業帳戶', '企业账户')}
             </span>
           </span>
           <Phone strokeWidth={1.7} />

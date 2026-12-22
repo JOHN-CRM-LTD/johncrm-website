@@ -7,6 +7,38 @@ import { fileURLToPath } from 'node:url';
 
 const execAsync = promisify(exec);
 
+function checkStoryPhone(story, id) {
+  const messages = story.match(/<li\b[^>]*class="sv-phone-bubble [^"]*"[^>]*>.*?<\/li>/gs) ?? [];
+  const senders = id === 'reservation' ? ['Guest', 'Host', 'Guest'] : ['John', 'Customer', 'John'];
+  assert.equal(messages.length, senders.length, id + ' conversation');
+  for (const [i, message] of messages.entries()) {
+    const outgoing = ['Guest', 'Customer'].includes(senders[i]);
+    assert.ok(message.includes('class="sr-only">' + senders[i] + ':'), id + ' speaker ' + (i + 1));
+    assert.ok(message.includes('data-outgoing="' + outgoing + '"'), id + ' bubble side ' + (i + 1));
+    assert.equal(message.includes('lucide-check-check'), outgoing, 'only outgoing messages have delivery ticks');
+  }
+
+  if (id === 'reservation') {
+    const contact = story.match(/class="sv-phone-contact"[^>]*>(.*?)<\/div>/s)?.[1] ?? '';
+    assert.match(contact, /Seaside House.*Airbnb host/s);
+    assert.match(messages[0], /\bcot\b/i);
+    assert.match(story, /approved Hospitable connection/i);
+    return;
+  }
+
+  const [offer, answer, receipt] = messages;
+  assert.match(offer, /500.*sv-phone-replies.*\bYes\b.*\bNo\b/s);
+  assert.match(answer, />\s*Yes\s*</);
+  assert.match(receipt, /coupon/i);
+  assert.doesNotMatch(story, /\bCONFIRM\b|L-…/);
+  assert.doesNotMatch(story, /<(?:a|button|input|select|textarea|form)\b|\s(?:tabindex=|role="(?:button|link|radio)")/i,
+    'coupon replies illustrate a completed exchange without asking the visitor to act');
+  const outcome = story.slice(story.indexOf(receipt) + receipt.length);
+  assert.match(outcome, /sv-phone-ticket.*sv-story-result.*Coupon link sent/s, 'show the coupon after acceptance');
+  const points = [...outcome.matchAll(/class="sv-result-points"[^>]*>([^<]+)</g)];
+  assert.deepEqual(points.map(([, amount]) => amount), ['720', '−500', '220']);
+}
+
 test('production build emits a GitHub Pages fallback for deep links', async () => {
   await execAsync('npm run build', {
     cwd: fileURLToPath(new URL('..', import.meta.url)),
@@ -89,6 +121,12 @@ test('production build emits a GitHub Pages fallback for deep links', async () =
       assert.equal((examples.match(/class="sv-phone-bubble /g) ?? []).length, 12);
       assert.equal((examples.match(/class="sv-story-result"/g) ?? []).length, 4);
       assert.doesNotMatch(examples, /data-reveal="waiting"/);
+      for (const match of cases) {
+        const id = match[1];
+        if (id === 'reservation' || id === 'points') {
+          checkStoryPhone(html.slice(match.index, html.indexOf('</section>', match.index)), id);
+        }
+      }
       const mobilePhotos = [...examples.matchAll(/<source [^>]*srcset="([^"]+)"/gi)].map(match => match[1]);
       assert.deepEqual(mobilePhotos, expected[slug].map(id => '/services/stories/' + id + '.mobile.webp'));
       for (const src of mobilePhotos) await readFile(new URL('../dist' + src, import.meta.url));

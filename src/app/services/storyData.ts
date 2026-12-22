@@ -232,9 +232,9 @@ export const stories = [
       cn: '兑换前，John 会向已验证身份的会员说明需要 500 积分，余额会从 720 减至 220。会员确认后就能收到优惠券链接。',
     },
     chat: {
-      en: ['Use 500 points for a coupon? Reply CONFIRM L-…D4', 'CONFIRM L-…D4', 'Here’s your coupon. You have 220 points left.'],
-      hk: ['用 500 積分換優惠券？請回覆「確認 L-…D4」', '確認 L-…D4', '這是你的優惠券，積分結餘為 220 分。'],
-      cn: ['用 500 积分兑换优惠券？请回复“确认 L-…D4”', '确认 L-…D4', '这是你的优惠券，还剩 220 积分。'],
+      en: ['Use 500 points for a coupon?', 'Yes', 'Here’s your coupon. 220 points left.'],
+      hk: ['用 500 積分換優惠券？', '確認兌換', '這是你的優惠券，還有 220 積分。'],
+      cn: ['用 500 积分兑换优惠券？', '确认兑换', '这是你的优惠券，还剩 220 积分。'],
     },
     outcome: {
       en: 'Coupon link sent',

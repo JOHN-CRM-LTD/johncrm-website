@@ -146,6 +146,33 @@
   height: auto;
   color: #1d839f;
 }
+.sv-case[data-story="points"] .sv-phone-bubble:first-child {
+  width: calc(199 * var(--phone-unit));
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.sv-case[data-story="points"] .sv-phone-bubble:first-child .sv-phone-time {
+  bottom: calc(40 * var(--phone-unit));
+}
+.sv-phone-replies {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: calc(36 * var(--phone-unit));
+  margin: calc(22 * var(--phone-unit)) calc(-14 * var(--phone-unit)) 0 calc(-12 * var(--phone-unit));
+  border-top: 1px solid #dce6e2;
+  color: #107467;
+  font-size: calc(14 * var(--phone-unit));
+  font-weight: 600;
+}
+.sv-phone-replies > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(5 * var(--phone-unit));
+}
+.sv-phone-replies > span:first-child { background: #107467; color: white; }
+.sv-phone-replies > span + span { border-left: 1px solid #dce6e2; }
+.sv-phone-replies svg { width: calc(15 * var(--phone-unit)); height: auto; }
 .sv-phone-ticket {
   display: flex;
   align-items: center;
