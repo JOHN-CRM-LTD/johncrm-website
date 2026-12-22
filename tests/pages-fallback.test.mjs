@@ -89,8 +89,13 @@ test('production build emits a GitHub Pages fallback for deep links', async () =
       assert.equal((examples.match(/class="sv-phone-bubble /g) ?? []).length, 12);
       assert.equal((examples.match(/class="sv-story-result"/g) ?? []).length, 4);
       assert.doesNotMatch(examples, /data-reveal="waiting"/);
+      const mobilePhotos = [...examples.matchAll(/<source [^>]*srcset="([^"]+)"/gi)].map(match => match[1]);
+      assert.deepEqual(mobilePhotos, expected[slug].map(id => '/services/stories/' + id + '.mobile.webp'));
+      for (const src of mobilePhotos) await readFile(new URL('../dist' + src, import.meta.url));
+      for (const id of expected[slug]) assert.ok(examples.includes('src="/services/stories/' + id + '.webp"'), id);
+      assert.equal(examples.includes('src="/services/stories/jacket.webp"'), slug === 'john-crm');
       for (const [, src] of examples.matchAll(/<img [^>]*src="([^"]+)"/g)) {
-        assert.match(src, /^\/(assets|services\/images)\//);
+        assert.match(src, /^\/(assets|services\/(images|stories))\//);
         await readFile(new URL('../dist' + src, import.meta.url));
       }
     }

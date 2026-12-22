@@ -67,6 +67,7 @@
   width: 100%;
   isolation: isolate;
 }
+.sv-case-art > picture { display: block; }
 .sv-case-photo, .sv-case-device, .sv-case-result {
   position: absolute;
   left: var(--art-x);
@@ -79,12 +80,7 @@
   background-color: #dee4de;
   border-radius: 6px;
 }
-.sv-case[data-story="cleaner"] .sv-case-photo {
-  object-position: 98% center;
-  border-top-right-radius: 34%;
-}
-.sv-case[data-story="dinner"] .sv-case-photo { object-position: 90% center; }
-.sv-case[data-story="stock"] .sv-case-photo { object-position: 74% center; }
+.sv-case[data-story="cleaner"] .sv-case-photo { border-top-right-radius: 34%; }
 .sv-case[data-story="points"] .sv-case-photo { border-radius: 44% 44% 5px 5px; }
 .sv-case-connector {
   position: absolute;
@@ -117,10 +113,6 @@
     border-radius: 4px;
   }
   .sv-case:nth-child(even) .sv-case-photo { left: 0; right: auto; }
-  .sv-case[data-story="dinner"] .sv-case-photo { object-position: 76% center; }
-  .sv-case[data-story="stock"] .sv-case-photo { object-position: right center; }
-  .sv-case[data-story="reservation"] .sv-case-photo { object-position: 84% center; }
-  .sv-case[data-story="points"] .sv-case-photo { object-position: 12% center; }
   .sv-case-connector { display: none; }
   .sv-case-device {
     inset: 0 auto auto 0;

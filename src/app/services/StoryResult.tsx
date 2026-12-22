@@ -61,18 +61,6 @@ function RouteMap() {
   );
 }
 
-function Jacket() {
-  return (
-    <svg aria-hidden="true" style={box(24, 28, 92, 110)} viewBox="0 0 92 110">
-      <path d="M33 6h26l6 8 17 8 8 68-15 4-9-45 5 52-23 3-3-9-4 9-21-3 5-52-9 45-15-4 8-68 17-8Z" fill="#21304a" />
-      <path d="M34 6 46 54 58 6Z" fill="#0e1c34" />
-      <path d="m33 6-9 14 9 1-6 9 19 25Zm26 0 9 14-9 1 6 9-19 25Z" fill="#3c4a61" />
-      <path d="M46 55v40M24 74l14-4M54 70l14 4M55 44h11" fill="none" stroke="#617089" strokeWidth="1.4" />
-      <g fill="#c5b58b"><circle cx="43" cy="62" r="1.6" /><circle cx="43" cy="77" r="1.6" /></g>
-    </svg>
-  );
-}
-
 export function StoryResult({ story, lang }: { story: ServiceStory; lang: StoryLanguage }) {
   const t = (en: string, hk: string, cn = hk) => ({ en, hk, cn })[lang];
   const outcome = story.outcome[lang];
@@ -152,8 +140,13 @@ export function StoryResult({ story, lang }: { story: ServiceStory; lang: StoryL
     case 'stock':
       return (
         <Panel height={171}>
-          {shape(16, 16, 108, 139, '#eeede7', 12)}
-          <Jacket />
+          <img
+            src="/services/stories/jacket.webp"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            style={{ ...box(16, 16, 108, 139), borderRadius: unit(12) }}
+          />
           {label(t('Navy jacket  /  M', '深藍色外套  /  M', '深蓝色外套  /  M'), 140, 20)}
           {title(outcome, 139, 43, 19)}
           {divider(140, 88, 197)}

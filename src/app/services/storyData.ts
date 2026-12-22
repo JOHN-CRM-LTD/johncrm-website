@@ -1,12 +1,3 @@
-import arrivalPhoto from '../../assets/product-demo/seaside-stay.webp';
-import cleanerPhoto from '../../assets/industries/education.webp';
-import repairPhoto from '../../assets/industries/hospitality.webp';
-import reservationPhoto from '../../assets/industries/insurance.webp';
-import dinnerPhoto from '../../assets/industries/restaurants.webp';
-import stockPhoto from '../../assets/industries/retail.webp';
-import pointsPhoto from '../../assets/product-demo/red-sweatshirt.jpg';
-import carsPhoto from '../../assets/industries/automotive.webp';
-
 export type StoryLanguage = 'en' | 'cn' | 'hk';
 export type ServiceStory = (typeof stories)[number];
 
@@ -14,7 +5,6 @@ export const stories = [
   {
     id: 'arrival',
     service: 'airbnb',
-    image: arrivalPhoto,
     startsJohn: false,
     title: {
       en: 'Help guests find your door.',
@@ -50,7 +40,6 @@ export const stories = [
   {
     id: 'cleaner',
     service: 'airbnb',
-    image: cleanerPhoto,
     startsJohn: true,
     title: {
       en: 'Let guests pick a better time.',
@@ -86,7 +75,6 @@ export const stories = [
   {
     id: 'repair',
     service: 'airbnb',
-    image: repairPhoto,
     startsJohn: false,
     title: {
       en: 'You have the final say on fees.',
@@ -122,7 +110,6 @@ export const stories = [
   {
     id: 'reservation',
     service: 'airbnb',
-    image: reservationPhoto,
     startsJohn: false,
     title: {
       en: 'Reply right from the booking.',
@@ -158,7 +145,6 @@ export const stories = [
   {
     id: 'dinner',
     service: 'john-crm',
-    image: dinnerPhoto,
     startsJohn: false,
     title: {
       en: 'Book a table in one chat.',
@@ -194,7 +180,6 @@ export const stories = [
   {
     id: 'stock',
     service: 'john-crm',
-    image: stockPhoto,
     startsJohn: false,
     title: {
       en: 'Set it aside before they set out.',
@@ -230,7 +215,6 @@ export const stories = [
   {
     id: 'points',
     service: 'john-crm',
-    image: pointsPhoto,
     startsJohn: true,
     title: {
       en: 'Turn points into a coupon.',
@@ -266,7 +250,6 @@ export const stories = [
   {
     id: 'cars',
     service: 'john-crm',
-    image: carsPhoto,
     startsJohn: false,
     title: {
       en: 'Step in when a buyer is ready.',

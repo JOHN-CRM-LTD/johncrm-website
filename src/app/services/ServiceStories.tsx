@@ -56,14 +56,17 @@ function Illustration({ story, lang }: { story: ServiceStory; lang: StoryLanguag
   const layout = layouts[story.id];
   return (
     <div className="sv-case-art">
-      <img
-        className="sv-case-photo"
-        style={position(layout.photo)}
-        src={story.image}
-        loading="lazy"
-        decoding="async"
-        alt=""
-      />
+      <picture>
+        <source media="(max-width: 1099px)" srcSet={`/services/stories/${story.id}.mobile.webp`} />
+        <img
+          className="sv-case-photo"
+          style={position(layout.photo)}
+          src={`/services/stories/${story.id}.webp`}
+          loading="lazy"
+          decoding="async"
+          alt=""
+        />
+      </picture>
       <Connector {...layout} />
       <div className="sv-case-device" style={position([...layout.phone, 270])}>
         <StoryPhone story={story} lang={lang} />
