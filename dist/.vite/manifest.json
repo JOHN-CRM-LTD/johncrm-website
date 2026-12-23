@@ -20,12 +20,8 @@
     "file": "assets/jsx-runtime-BSv-comE.js",
     "name": "jsx-runtime"
   },
-  "_main-Bymfrgpn.css": {
-    "file": "assets/main-Bymfrgpn.css",
-    "src": "_main-Bymfrgpn.css"
-  },
-  "_main-mWAhIy0X.js": {
-    "file": "assets/main-mWAhIy0X.js",
+  "_main-Cc9xplZf.js": {
+    "file": "assets/main-Cc9xplZf.js",
     "name": "main",
     "imports": [
       "_jsx-runtime-BSv-comE.js",
@@ -38,7 +34,7 @@
       "src/app/components/IndustryPage.tsx"
     ],
     "css": [
-      "assets/main-Bymfrgpn.css"
+      "assets/main-bFATwgP7.css"
     ],
     "assets": [
       "assets/red-sweatshirt-C5CHuOdt.jpg",
@@ -49,6 +45,10 @@
       "assets/seaside-stay-Bfj_0Qkc.webp",
       "assets/showroom-suv-DR5g3ND_.webp"
     ]
+  },
+  "_main-bFATwgP7.css": {
+    "file": "assets/main-bFATwgP7.css",
+    "src": "_main-bFATwgP7.css"
   },
   "_plus-znTgrjd7.js": {
     "file": "assets/plus-znTgrjd7.js",
@@ -73,13 +73,13 @@
     ]
   },
   "src/app/components/IndustryPage.tsx": {
-    "file": "assets/IndustryPage-W7paV20h.js",
+    "file": "assets/IndustryPage-DcdEl8eq.js",
     "name": "IndustryPage",
     "src": "src/app/components/IndustryPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BSv-comE.js",
-      "_main-mWAhIy0X.js",
+      "_main-Cc9xplZf.js",
       "_johncrm-CjPhpjyz.js",
       "_presentation-CnAeYb7a.js",
       "_catalog-CWLemj75.js",
@@ -104,13 +104,13 @@
     ]
   },
   "src/app/docs/DocsPage.tsx": {
-    "file": "assets/DocsPage-DK2omJLL.js",
+    "file": "assets/DocsPage-WPn7hhQZ.js",
     "name": "DocsPage",
     "src": "src/app/docs/DocsPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BSv-comE.js",
-      "_main-mWAhIy0X.js",
+      "_main-Cc9xplZf.js",
       "_johncrm-CjPhpjyz.js",
       "_plus-znTgrjd7.js",
       "_users-DUJJX7Xj.js"
@@ -120,13 +120,13 @@
     ]
   },
   "src/app/services/ServicePage.tsx": {
-    "file": "assets/ServicePage-BUWCvDPk.js",
+    "file": "assets/ServicePage-CjyCuPc-.js",
     "name": "ServicePage",
     "src": "src/app/services/ServicePage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-BSv-comE.js",
-      "_main-mWAhIy0X.js",
+      "_main-Cc9xplZf.js",
       "_presentation-CnAeYb7a.js",
       "_catalog-CWLemj75.js",
       "_plus-znTgrjd7.js"

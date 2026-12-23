@@ -29,6 +29,14 @@
   background: white;
 }
 
+.product-menu__bridge,
+.industries-menu__bridge {
+  position: absolute;
+  top: 100%;
+  left: -24px;
+  padding-top: 10px;
+}
+
 .header-selector {
   --selector-surface: #fffefa;
   --selector-text: #40555d;

@@ -3,7 +3,6 @@
 .site-header .industries-menu__trigger:hover, .industries-menu[data-open='true'] .industries-menu__trigger { color: var(--header-ink, #102a32); }
 .industries-menu__trigger svg { transition: transform 220ms ease; }
 .industries-menu[data-open='true'] .industries-menu__trigger svg { transform: rotate(180deg); }
-.industries-menu__bridge { position: absolute; top: 100%; left: -24px; padding-top: 10px; }
 .industries-menu__panel { width: 350px; padding: 10px; border: 1px solid #e8ebe7; border-radius: 18px; background: #fffefa; box-shadow: 0 22px 65px #102a3221, 0 4px 12px #102a3208; animation: industries-menu-enter 220ms cubic-bezier(.2,.7,.2,1) both; }
 .industries-menu__panel[hidden] { display: none; }
 .industries-menu:not(.support-menu) .industries-menu__panel {
@@ -11,10 +10,9 @@
   gap: 6px;
 }
 .industries-menu:not(.support-menu) .industries-menu__panel[hidden] { display: none; }
-.industries-menu:not(.support-menu, .industries-menu--mobile) .industries-menu__bridge { left: 50%; transform: translateX(-50%); }
 .industries-menu:not(.support-menu, .industries-menu--mobile) .industries-menu__panel {
   grid-template-columns: 1fr 1fr;
-  width: min(600px, 86vw);
+  width: min(600px, 55vw);
   max-height: calc(100dvh - 100px);
   overflow-y: auto;
   overscroll-behavior: contain;
